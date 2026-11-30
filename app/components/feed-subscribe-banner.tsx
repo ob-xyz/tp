@@ -37,7 +37,7 @@ export default function FeedSubscribeBanner({
     >
       <div className="feed-banner-inner">
         <div className="feed-banner-title">
-          Get thepoast for free
+          Subscribe for free
         </div>
 
         {!expanded ? (
