@@ -9,10 +9,10 @@ export const MEDIA_KIT = {
   // Only add stats you can defend. A third stat like
   // { value: "X", label: "Clicks per issue" } is more credible than open rate.
   stats: [
-    { value: "7,500", label: "daily readers" },
+    { value: "8,000", label: "daily readers" },
     { value: "27,400", label: "subscribers" },
-    { value: "3.1%", label: "CTR" },
-    { value: "14.1%", label: "CTOR" },
+    { value: "3.25%", label: "CTR" },
+    { value: "16.5%", label: "CTOR" },
   ],
 
   // Who reads it, in one line. Leave empty to hide the line entirely.

@@ -13,6 +13,7 @@ export const CAMPAIGN_MAP: Record<string, number> = {
   algolia: 565,
   wisprflow: 799,
   aspiriant: 608,
+  micro1: 343,
 };
 
 /** Returns the campaign ID for a slug, or undefined if unknown. */
