@@ -10,7 +10,7 @@ const HIDE_EXTRANEOUS_STYLES = `
   .storyboard {
     display: none !important;
   }
-  .storyboard:nth-of-type(3) {
+  .storyboard:nth-of-type(2) {
     display: block !important;
   }
 
