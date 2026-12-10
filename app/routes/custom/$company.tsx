@@ -203,7 +203,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
       <main className="feed-stream">
         <div className={`mk-promo-wrap${scrolled ? " is-scrolled" : ""}`}>
           <Link to={promoHref} className="mk-promo">
-            Get $500 in Ad Credit when you spend $500*! Get Started →
+            Get $500 in Ad Credit when you spend $500! Get Started →
           </Link>
         </div>
 
