@@ -2036,6 +2036,7 @@ body:has(.ad-booking-page) .feed-topbar {
 
 .about-section {
   width: 100%;
+  text-align: center;
   margin-bottom: 1.5rem;
 }
 
@@ -2047,17 +2048,14 @@ body:has(.ad-booking-page) .feed-topbar {
   font-weight: normal;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  text-align: left;
+  text-align: center;
   color: var(--feed-heading);
 }
 
 .about-text {
-  margin: 0 0 1rem;
-  padding: 0 0.5rem;
   font-family: "kl";
   font-size: 1.05rem;
-  line-height: 1.7;
-  text-align: left;
+  text-align: center;
   color: var(--feed-text);
 }
 
@@ -3668,6 +3666,14 @@ body:has(.subscribe-page) .feed-topbar {
   color: #32d74b;
   font-size: 0.74rem;
 }
+.bk .bk-pkg-orig {
+  color: #7a7a80;
+  font-size: 0.92rem;
+  text-decoration: line-through;
+}
+.bk .bk-hint-credit {
+  color: #32d74b;
+}
 .bk .bk-weeks {
   display: flex;
   flex-direction: column;
@@ -3728,6 +3734,10 @@ body:has(.subscribe-page) .feed-topbar {
   gap: 1rem;
   padding: 0.95rem 0;
   border-top: 1px solid #1c1c1c;
+}
+.bk .bk-row.is-credit dd {
+  color: #32d74b;
+  font-family: bold;
 }
 .bk .bk-row:first-child {
   border-top: 0;
@@ -4258,6 +4268,13 @@ body:has(.subscribe-page) .feed-topbar {
   border-left: 2px solid var(--feed-hairline);
   border-right: 2px solid var(--feed-hairline);
   transition: top 0.25s ease, transform 0.25s ease, opacity 0.25s ease, visibility 0s;
+}
+.mk-promo-wrap.is-scrolled {
+  transform: translateY(-150%);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s 0.25s;
 }
 
 body:has(.feed-topbar.is-hidden) .mk-promo-wrap {

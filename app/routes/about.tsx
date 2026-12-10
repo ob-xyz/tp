@@ -18,6 +18,7 @@ const AUDIENCE = [
   "Founders",
   "Executives",
   "Builders",
+  "Futurists",
 ];
 
 const PRINCIPLES = [
@@ -153,19 +154,12 @@ export default function About() {
           className="about-section"
           aria-labelledby="about-what"
         >
-          <h2
-            className="about-section-title"
-            id="about-what"
-          >
-            What's thepoast?
-          </h2>
-
           <p className="about-text">
-            We're a curated news feed of the best conversations in tech, delivered by email, daily.
+            thepoast is a newsfeed you subscribe to.
           </p>
         </section>
 
-        <section
+        {/* <section
           className="about-section"
           aria-labelledby="about-who"
         >
@@ -175,11 +169,6 @@ export default function About() {
           >
             Who reads it?
           </h2>
-
-          <p className="about-text">
-            We're frequently read by people who like to get things
-            done.
-          </p>
 
           <div className="about-chips">
             {AUDIENCE.map((group) => (
@@ -191,31 +180,7 @@ export default function About() {
               </span>
             ))}
           </div>
-        </section>
-
-        <section
-          className="about-section"
-          aria-labelledby="about-expect"
-        >
-          <h2
-            className="about-section-title"
-            id="about-expect"
-          >
-            What to expect
-          </h2>
-
-          <div className="about-grid">
-            {PRINCIPLES.map((item) => (
-              <article
-                className="about-item"
-                key={item.title}
-              >
-                <h3>{item.title}</h3>
-                <p>{item.body}</p>
-              </article>
-            ))}
-          </div>
-        </section>
+        </section> */}
 
         <div className="about-cta">
           <Link

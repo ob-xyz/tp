@@ -525,6 +525,16 @@ $bp-sm: 480px;
     font-size: 0.74rem;
   }
 
+  .bk-pkg-orig {
+    color: $text-3;
+    font-size: 0.92rem;
+    text-decoration: line-through;
+  }
+
+  .bk-hint-credit {
+    color: #32d74b;
+  }
+
   // ---------- Per-week categories ----------
 
   .bk-weeks {
@@ -596,6 +606,11 @@ $bp-sm: 480px;
     gap: 1rem;
     padding: 0.95rem 0;
     border-top: 1px solid #1c1c1c;
+
+    &.is-credit dd {
+      color: #32d74b;
+      font-family: $font-bold;
+    }
 
     &:first-child {
       border-top: 0;
@@ -1143,8 +1158,16 @@ $bp-sm: 480px;
   background: var(--feed-bg);  // so posts don't show through while scrolling
   border-left: 2px solid var(--feed-hairline);
   border-right: 2px solid var(--feed-hairline);
-    transition: top 0.25s ease, transform 0.25s ease, opacity 0.25s ease,
+  transition: top 0.25s ease, transform 0.25s ease, opacity 0.25s ease,
     visibility 0s;
+
+  &.is-scrolled {
+    transform: translateY(-150%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s 0.25s;
+  }
 }
 
 // Slide away together with the topbar when the bottom banner shows up

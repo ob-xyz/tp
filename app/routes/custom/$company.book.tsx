@@ -28,6 +28,8 @@ import { CAMPAIGN_MAP } from "~/data/campaigns";
 
 
 const BANNER_TRIGGER = 0.85;
+const AD_CREDIT_AMOUNT = 500;
+const MIN_SPEND_FOR_CREDIT = 500;
 
 const STEPS = ["Preview", "Schedule", "Confirm"] as const;
 const CATEGORIES = ["Best Fit", "Technology", "Business"] as const;
@@ -41,7 +43,6 @@ const PACKAGES = [
     price: 600,
     weeks: 1,
     placements: 2,
-    savings: 0,
     recommended: false,
   },
   {
@@ -51,7 +52,6 @@ const PACKAGES = [
     price: 2000,
     weeks: 4,
     placements: 8,
-    savings: 400,
     recommended: true,
   },
   {
@@ -61,29 +61,28 @@ const PACKAGES = [
     price: 4800,
     weeks: 12,
     placements: 24,
-    savings: 2400,
     recommended: false,
   },
 ] as const;
 const MAX_WEEKS = Math.max(...PACKAGES.map((p) => p.weeks));
-const PAYMENT_METHODS = ["Credit Card", "Insertion Order", "Free"] as const;
+const PAYMENT_METHODS = ["Credit Card", "Insertion Order"] as const;
 
-const FREE_TERMS: { q: string; a: string }[] = [
+const CREDIT_TERMS: { q: string; a: string }[] = [
   {
-    q: "Is it really free?",
-    a: "Yes. Your first ad with thepoast is on us. No card or payment details required.",
+    q: "How does the $500 Ad Credit work?",
+    a: "Your $500 Ad Credit is automatically applied at checkout to any campaign package of $500 or more—bringing our Weekly campaign (2 ads) from $600 down to $100, Monthly from $2,000 down to $1,500, or Quarterly from $4,800 down to $4,300.",
   },
   {
-    q: "Is it free forever?",
-    a: "No. This is a one-time offer. Every ad after your first is billed at our standard rates.",
+    q: "Is this a recurring discount?",
+    a: "No. This is a one-time promotional credit applied to your initial campaign booking. Subsequent campaigns or renewals are billed at standard rates.",
   },
   {
     q: "Who qualifies?",
-    a: "New advertisers. One free ad per company, and it can't be combined with other offers or exchanged for cash.",
+    a: "New advertisers booking an eligible campaign of $500 or more. Limit one $500 Ad Credit per company; cannot be combined with other offers or redeemed for cash.",
   },
   {
     q: "What's included?",
-    a: "One single placement for free. Just choose which category you want it in: Technology, Markets, or Politics.",
+    a: "Full placement access across your selected campaign package (starting with 2 placements in the Weekly package). Choose Best Fit, Technology, or Business.",
   },
   {
     q: "Any catches?",
@@ -116,6 +115,8 @@ type CampaignLead = {
   package: string;
   categories: string[];
   placements: { week: number; date: string; category: string; ads: number }[];
+  subtotalPrice: number;
+  creditApplied: number;
   totalPrice: number;
   paymentMethod: string;
   notes: string;
@@ -144,6 +145,18 @@ function addDays(value: string, days: number): string {
 
 function formatPrice(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
+}
+
+function calculateCreditPricing(basePrice: number, hasCredit: boolean) {
+  const eligible = hasCredit && basePrice >= MIN_SPEND_FOR_CREDIT;
+  const creditApplied = eligible ? Math.min(basePrice, AD_CREDIT_AMOUNT) : 0;
+  const totalPrice = Math.max(0, basePrice - creditApplied);
+
+  return {
+    subtotalPrice: basePrice,
+    creditApplied,
+    totalPrice,
+  };
 }
 
 function listmonkConfig() {
@@ -202,6 +215,8 @@ async function saveCampaignBooking(lead: CampaignLead, companySlug: string) {
     placement_count: totalPlacements,
     placement: lead.categories,
     placements: lead.placements,
+    subtotal_price: lead.subtotalPrice,
+    credit_applied: lead.creditApplied,
     total_price: lead.totalPrice,
     payment_method: lead.paymentMethod,
     notes: lead.notes,
@@ -217,6 +232,8 @@ async function saveCampaignBooking(lead: CampaignLead, companySlug: string) {
     placement_count: totalPlacements,
     placement: lead.categories,
     placements: lead.placements,
+    subtotal_price: lead.subtotalPrice,
+    credit_applied: lead.creditApplied,
     total_price: lead.totalPrice,
     payment_method: lead.paymentMethod,
     notes: lead.notes,
@@ -333,6 +350,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const packageId = str(formData.get("package"), 50);
   const categories = formData.getAll("categories").map((v) => str(v, 50));
   const paymentMethod = str(formData.get("paymentMethod"), 50);
+  const creditParam = str(formData.get("credit"), 20);
+  const hasCredit = creditParam === String(AD_CREDIT_AMOUNT) || creditParam === "1";
   const notes = str(formData.get("notes"), 5000);
   const altcha = str(formData.get("altcha"), 20000);
 
@@ -351,11 +370,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
     if (categories.length !== pkg.weeks || !validCategories) {
       fieldErrors.categories = "Please select a category for every week.";
     }
-    if (paymentMethod === "Free" && pkg.id !== "Weekly") {
-      fieldErrors.package = "The free offer applies to a single placement.";
-    }
   }
-  if (!["Credit Card", "Insertion Order", "Free"].includes(paymentMethod)) {
+  if (!(PAYMENT_METHODS as readonly string[]).includes(paymentMethod)) {
     fieldErrors.paymentMethod = "Please select a payment method.";
   }
 
@@ -372,13 +388,17 @@ export async function action({ request, params }: ActionFunctionArgs) {
 
   const campaignId = CAMPAIGN_MAP[companySlug] || 0;
 
-  // Price is computed here from the package, never taken from the browser.
-  const totalPrice = paymentMethod === "Free" ? 0 : pkg.price;
+  // Price and credit are computed authoritatively on the server from the selected package.
+  const { subtotalPrice, creditApplied, totalPrice } = calculateCreditPricing(
+    pkg.price,
+    hasCredit
+  );
+
   const placements = categories.map((category, i) => ({
     week: i + 1,
     date: addDays(startDate, i * 7),
     category,
-    ads: paymentMethod === "Free" ? 1 : 2,
+    ads: 2,
   }));
 
   try {
@@ -389,6 +409,8 @@ export async function action({ request, params }: ActionFunctionArgs) {
         package: pkg.id,
         categories,
         placements,
+        subtotalPrice,
+        creditApplied,
         totalPrice,
         paymentMethod,
         notes,
@@ -579,22 +601,22 @@ export default function AdvertiserBookPage() {
   const { endRef, reached } = useReachedEndOfFeed();
   const navigation = useNavigation();
 
-  // ?free=1 (from the "Run your first ad for free" banner) opens step 2 with Free selected
+  // ?credit=500 (or legacy ?free=1) opens step 2 on Weekly ($600) with $500 Ad Credit applied
   const [searchParams] = useSearchParams();
-  const startFree = searchParams.get("free") === "1";
+  const hasCredit =
+    searchParams.get("credit") === String(AD_CREDIT_AMOUNT) ||
+    searchParams.get("free") === "1";
 
-  const [step, setStep] = useState<1 | 2 | 3>(startFree ? 2 : 1);
+  const [step, setStep] = useState<1 | 2 | 3>(hasCredit ? 2 : 1);
 
   // Form State
   const [startDate, setStartDate] = useState("");
-  const [packageId, setPackageId] = useState<PackageId>(startFree ? "Weekly" : "Monthly");
+  const [packageId, setPackageId] = useState<PackageId>(hasCredit ? "Weekly" : "Monthly");
   const [categories, setCategories] = useState<Category[]>(
     Array(MAX_WEEKS).fill("Best Fit")
   );
   const [customize, setCustomize] = useState(false);
-  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>(
-    startFree ? "Free" : "Credit Card"
-  );
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Credit Card");
   const [notes, setNotes] = useState("");
   const [stepError, setStepError] = useState("");
   const [minDate, setMinDate] = useState("");
@@ -629,11 +651,13 @@ export default function AdvertiserBookPage() {
   };
 
   const pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0];
-  const isFree = paymentMethod === "Free";
   const isMultiWeek = pkg.weeks > 1;
   const showWeekly = customize && isMultiWeek;
   const activeCategories = categories.slice(0, pkg.weeks);
-  const total = isFree ? 0 : pkg.price;
+  const { subtotalPrice, creditApplied, totalPrice } = calculateCreditPricing(
+    pkg.price,
+    hasCredit
+  );
 
   const setAllCategories = (next: Category) =>
     setCategories(Array(MAX_WEEKS).fill(next));
@@ -651,42 +675,27 @@ export default function AdvertiserBookPage() {
       setAllCategories(categories[0]);
     }
   };
-  const handlePaymentChange = (next: PaymentMethod) => {
-    setPaymentMethod(next);
-    // The free offer covers a single placement only
-    if (next === "Free") {
-      setPackageId("Weekly");
-      setCustomize(false);
-      setAllCategories(categories[0]);
-    }
-  };
 
-  const categoryCounts = CATEGORIES.map(
-    (c) => [c, activeCategories.filter((x) => x === c).length] as const
-  ).filter(([, n]) => n > 0);
-  const categorySummary =
-    categoryCounts.length === 1
-      ? categoryCounts[0][0]
-      : categoryCounts.map(([c, n]) => `${c} ×${n} wk${n > 1 ? "s" : ""}`).join(" · ");
-
-  const summaryRows: { label: string; value: string; total?: boolean }[] = [
+  const summaryRows: {
+    label: string;
+    value: string;
+    total?: boolean;
+    credit?: boolean;
+  }[] = [
     {
       label: "Campaign",
       value: pkg.id,
     },
     {
       label: "Placements",
-      value: isFree
-        ? "1 placement"
-        : `${pkg.placements} total`,
+      value: `${pkg.placements} total`,
     },
-    // { label: "Category", value: categorySummary },
     {
       label: isMultiWeek ? "First Week" : "Target Date",
       value: startDate ? formatDate(startDate) : "Earliest Available",
     },
     ...(isMultiWeek && startDate
-      ? [ 
+      ? [
           {
             label: "Final Week",
             value: formatDate(addDays(startDate, (pkg.weeks - 1) * 7)),
@@ -694,7 +703,17 @@ export default function AdvertiserBookPage() {
         ]
       : []),
     { label: "Payment Method", value: paymentMethod },
-    { label: "Total", value: isFree ? "Free" : formatPrice(total), total: true },
+    ...(creditApplied > 0
+      ? [
+          { label: "Subtotal", value: formatPrice(subtotalPrice) },
+          {
+            label: "Ad Credit",
+            value: `-${formatPrice(creditApplied)}`,
+            credit: true,
+          },
+        ]
+      : []),
+    { label: "Total", value: formatPrice(totalPrice), total: true },
   ];
 
   const serverFieldMessages = Object.entries(errors)
@@ -705,8 +724,6 @@ export default function AdvertiserBookPage() {
     ? "Submitting..."
     : paymentMethod === "Insertion Order"
     ? "Lock In Insertion Order →"
-    : paymentMethod === "Free"
-    ? "Lock In Free Campaign →"
     : "Proceed with Credit Card →";
 
 
@@ -812,14 +829,13 @@ export default function AdvertiserBookPage() {
                 <div className="bk-pkgs" role="radiogroup" aria-labelledby="bk-pkg-label">
                   {PACKAGES.map((p) => {
                     const active = p.id === packageId;
-                    const locked = isFree && p.id !== "Weekly";
+                    const pkgPricing = calculateCreditPricing(p.price, hasCredit);
                     return (
                       <button
                         type="button"
                         key={p.id}
                         role="radio"
                         aria-checked={active}
-                        disabled={locked}
                         className={`bk-pkg${active ? " is-active" : ""}`}
                         onClick={() => handlePackageChange(p.id)}
                       >
@@ -829,18 +845,31 @@ export default function AdvertiserBookPage() {
                           <span className="bk-pkg-detail">{p.detail}</span>
                         </span>
                         <span className="bk-pkg-side">
-                          <span className="bk-pkg-price">
-                            {isFree && p.id === "Weekly" ? "Free" : formatPrice(p.price)}
-                          </span>
-                          {p.savings > 0 && (
-                            <span className="bk-pkg-save">Save {formatPrice(p.savings)}</span>
+                          {pkgPricing.creditApplied > 0 ? (
+                            <>
+                              <span className="bk-pkg-price">
+                                <span className="bk-pkg-orig">
+                                  {formatPrice(p.price)}
+                                </span>{" "}
+                                {formatPrice(pkgPricing.totalPrice)}
+                              </span>
+                              <span className="bk-pkg-save">
+                                {formatPrice(pkgPricing.creditApplied)} Ad Credit
+                              </span>
+                            </>
+                          ) : (
+                            <span className="bk-pkg-price">{formatPrice(p.price)}</span>
                           )}
                         </span>
                       </button>
                     );
                   })}
                 </div>
-                {isFree && <p className="bk-hint">The free offer covers a single placement.</p>}
+                {creditApplied > 0 && (
+                  <p className="bk-hint bk-hint-credit">
+                    {formatPrice(creditApplied)} Ad Credit applied automatically.
+                  </p>
+                )}
                 {errors.package && (
                   <span className="bk-error" role="alert">{errors.package}</span>
                 )}
@@ -934,7 +963,7 @@ export default function AdvertiserBookPage() {
                   label="Payment method"
                   options={PAYMENT_METHODS}
                   value={paymentMethod}
-                  onChange={handlePaymentChange}
+                  onChange={setPaymentMethod}
                 />
               </div>
 
@@ -959,13 +988,13 @@ export default function AdvertiserBookPage() {
             </div>
           </div>
 
-          {paymentMethod === "Free" && (
+          {hasCredit && (
             <section className="bk-terms" aria-labelledby="bk-terms-title">
               <h2 className="bk-label" id="bk-terms-title">
-                Run Your First Ad Risk-Free · Terms
+                $500 Ad Credit · Terms
               </h2>
               <dl className="bk-terms-list">
-                {FREE_TERMS.map((item) => (
+                {CREDIT_TERMS.map((item) => (
                   <div key={item.q} className="bk-terms-item">
                     <dt>{item.q}</dt>
                     <dd>{item.a}</dd>
@@ -1004,6 +1033,9 @@ export default function AdvertiserBookPage() {
               <input key={i} type="hidden" name="categories" value={c} />
             ))}
             <input type="hidden" name="paymentMethod" value={paymentMethod} />
+            {hasCredit && (
+              <input type="hidden" name="credit" value={String(AD_CREDIT_AMOUNT)} />
+            )}
             <input
               type="text"
               name="nonce"
@@ -1031,7 +1063,12 @@ export default function AdvertiserBookPage() {
 
             <dl className="bk-summary">
               {summaryRows.map((row) => (
-                <div key={row.label} className={`bk-row${row.total ? " is-total" : ""}`}>
+                <div
+                  key={row.label}
+                  className={`bk-row${row.total ? " is-total" : ""}${
+                    row.credit ? " is-credit" : ""
+                  }`}
+                >
                   <dt>{row.label}</dt>
                   <dd
                     style={
@@ -1088,9 +1125,9 @@ export default function AdvertiserBookPage() {
               </button>
             </div>
 
-            {isFree && (
+            {creditApplied > 0 && (
               <p className="bk-note" style={{ margin: "0 0 1.25rem" }}>
-                Free applies to your first ad only. Later ads are billed at standard rates.
+                Includes {formatPrice(creditApplied)} one-time Ad Credit ({formatPrice(subtotalPrice)} − {formatPrice(creditApplied)} = {formatPrice(totalPrice)}). Subsequent campaigns are billed at standard rates.
               </p>
             )}
 

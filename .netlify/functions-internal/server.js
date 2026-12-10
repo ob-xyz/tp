@@ -57,7 +57,7 @@ __export(root_exports, {
 var import_react9 = require("react"), import_react10 = require("@remix-run/react"), import_react_router_dom = require("react-router-dom");
 
 // app/style/global/global.css
-var global_default = "/build/_assets/global-BRYDARDE.css";
+var global_default = "/build/_assets/global-H44YN4N6.css";
 
 // app/routes/$.tsx
 var __exports = {};
@@ -288,7 +288,7 @@ function FeedSubscribeBanner({
       "aria-hidden": !visible,
       inert: !visible,
       children: /* @__PURE__ */ (0, import_jsx_dev_runtime5.jsxDEV)("div", { className: "feed-banner-inner", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime5.jsxDEV)("div", { className: "feed-banner-title", children: "Get thepoast for free" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime5.jsxDEV)("div", { className: "feed-banner-title", children: "Subscribe for free" }, void 0, !1, {
           fileName: "app/components/feed-subscribe-banner.tsx",
           lineNumber: 39,
           columnNumber: 9
@@ -776,7 +776,7 @@ var import_jsx_dev_runtime8 = require("react/jsx-dev-runtime"), links2 = () => [
 ], meta2 = () => ({
   charset: "utf-8",
   title: "thepoast - no log in. no sign up.",
-  description: "No log in. No sign up. Just the best posts, curated for you.",
+  description: "Start seeing a bigger world. No log in, no sign up, and no account required.",
   viewport: "width=device-width,initial-scale=1"
 });
 function ScrollToTop() {
@@ -1569,7 +1569,8 @@ var CAMPAIGN_MAP = {
   airwallex: 612,
   algolia: 565,
   wisprflow: 799,
-  aspiriant: 608
+  aspiriant: 608,
+  micro1: 343
 };
 
 // app/routes/custom/$company.storyboard.tsx
@@ -1665,7 +1666,7 @@ __export(company_results_exports, {
 var import_react11 = require("react"), import_react12 = require("@remix-run/react"), import_node2 = require("@remix-run/node");
 
 // app/style/scss/custom/custom.css
-var custom_default = "/build/_assets/custom-FE55BMBF.css";
+var custom_default = "/build/_assets/custom-HQGPN4YI.css";
 
 // app/style/scss/custom/results.css
 var results_default = "/build/_assets/results-OCJ5QQSL.css";
@@ -3199,10 +3200,10 @@ var import_react13 = require("react"), import_jsx_dev_runtime10 = require("react
   // Only add stats you can defend. A third stat like
   // { value: "X", label: "Clicks per issue" } is more credible than open rate.
   stats: [
-    { value: "7,500", label: "daily readers" },
+    { value: "8,000", label: "daily readers" },
     { value: "27,400", label: "subscribers" },
-    { value: "3.1%", label: "CTR" },
-    { value: "14.1%", label: "CTOR" }
+    { value: "3.25%", label: "CTR" },
+    { value: "16.5%", label: "CTOR" }
   ],
   // Who reads it, in one line. Leave empty to hide the line entirely.
   audience: "",
@@ -3486,7 +3487,7 @@ function MediaKit({ open, onClose, ctaLabel, onCta }) {
 }
 
 // app/routes/custom/$company.book.tsx
-var import_jsx_dev_runtime11 = require("react/jsx-dev-runtime"), BANNER_TRIGGER3 = 0.85, STEPS2 = ["Preview", "Schedule", "Confirm"], CATEGORIES = ["Best Fit", "Technology", "Business"], PACKAGES = [
+var import_jsx_dev_runtime11 = require("react/jsx-dev-runtime"), BANNER_TRIGGER3 = 0.85, AD_CREDIT_AMOUNT = 500, MIN_SPEND_FOR_CREDIT = 500, STEPS2 = ["Preview", "Schedule", "Confirm"], CATEGORIES = ["Best Fit", "Technology", "Business"], PACKAGES = [
   {
     id: "Weekly",
     label: "Weekly campaign",
@@ -3494,7 +3495,6 @@ var import_jsx_dev_runtime11 = require("react/jsx-dev-runtime"), BANNER_TRIGGER3
     price: 600,
     weeks: 1,
     placements: 2,
-    savings: 0,
     recommended: !1
   },
   {
@@ -3504,7 +3504,6 @@ var import_jsx_dev_runtime11 = require("react/jsx-dev-runtime"), BANNER_TRIGGER3
     price: 2e3,
     weeks: 4,
     placements: 8,
-    savings: 400,
     recommended: !0
   },
   {
@@ -3514,25 +3513,24 @@ var import_jsx_dev_runtime11 = require("react/jsx-dev-runtime"), BANNER_TRIGGER3
     price: 4800,
     weeks: 12,
     placements: 24,
-    savings: 2400,
     recommended: !1
   }
-], MAX_WEEKS = Math.max(...PACKAGES.map((p) => p.weeks)), PAYMENT_METHODS3 = ["Credit Card", "Insertion Order", "Free"], FREE_TERMS = [
+], MAX_WEEKS = Math.max(...PACKAGES.map((p) => p.weeks)), PAYMENT_METHODS3 = ["Credit Card", "Insertion Order"], CREDIT_TERMS = [
   {
-    q: "Is it really free?",
-    a: "Yes. Your first ad with thepoast is on us. No card or payment details required."
+    q: "How does the $500 Ad Credit work?",
+    a: "Your $500 Ad Credit is automatically applied at checkout to any campaign package of $500 or more\u2014bringing our Weekly campaign (2 ads) from $600 down to $100, Monthly from $2,000 down to $1,500, or Quarterly from $4,800 down to $4,300."
   },
   {
-    q: "Is it free forever?",
-    a: "No. This is a one-time offer. Every ad after your first is billed at our standard rates."
+    q: "Is this a recurring discount?",
+    a: "No. This is a one-time promotional credit applied to your initial campaign booking. Subsequent campaigns or renewals are billed at standard rates."
   },
   {
     q: "Who qualifies?",
-    a: "New advertisers. One free ad per company, and it can't be combined with other offers or exchanged for cash."
+    a: "New advertisers booking an eligible campaign of $500 or more. Limit one $500 Ad Credit per company; cannot be combined with other offers or redeemed for cash."
   },
   {
     q: "What's included?",
-    a: "One single placement for free. Just choose which category you want it in: Technology, Markets, or Politics."
+    a: "Full placement access across your selected campaign package (starting with 2 placements in the Weekly package). Choose Best Fit, Technology, or Business."
   },
   {
     q: "Any catches?",
@@ -3554,6 +3552,14 @@ function addDays(value, days) {
 }
 function formatPrice(amount) {
   return `$${amount.toLocaleString("en-US")}`;
+}
+function calculateCreditPricing(basePrice, hasCredit) {
+  let creditApplied = hasCredit && basePrice >= MIN_SPEND_FOR_CREDIT ? Math.min(basePrice, AD_CREDIT_AMOUNT) : 0, totalPrice = Math.max(0, basePrice - creditApplied);
+  return {
+    subtotalPrice: basePrice,
+    creditApplied,
+    totalPrice
+  };
 }
 function listmonkConfig() {
   let baseUrl = (process.env.LISTMONK_URL || "https://app.thepoast.com").replace(/\/+$/, ""), apiUser = process.env.LISTMONK_API_USER || process.env.LISTMONK_USERNAME, apiToken = process.env.LISTMONK_API_TOKEN || process.env.LISTMONK_TOKEN, listId = Number(process.env.LISTMONK_ADVERTISER_LIST_ID || 31), missing = [];
@@ -3586,6 +3592,8 @@ async function saveCampaignBooking(lead, companySlug) {
     placement_count: totalPlacements,
     placement: lead.categories,
     placements: lead.placements,
+    subtotal_price: lead.subtotalPrice,
+    credit_applied: lead.creditApplied,
     total_price: lead.totalPrice,
     payment_method: lead.paymentMethod,
     notes: lead.notes,
@@ -3599,6 +3607,8 @@ async function saveCampaignBooking(lead, companySlug) {
     placement_count: totalPlacements,
     placement: lead.categories,
     placements: lead.placements,
+    subtotal_price: lead.subtotalPrice,
+    credit_applied: lead.creditApplied,
     total_price: lead.totalPrice,
     payment_method: lead.paymentMethod,
     notes: lead.notes,
@@ -3678,7 +3688,7 @@ async function action2({ request, params }) {
   let formData = await request.formData(), companySlug = ((_a2 = params.company) == null ? void 0 : _a2.toLowerCase()) || "unknown";
   if (str3(formData.get("nonce"), 200))
     return (0, import_node3.redirect)("/thank-you");
-  let company = str3(formData.get("company"), 200), startDate = str3(formData.get("startDate"), 50), packageId = str3(formData.get("package"), 50), categories = formData.getAll("categories").map((v) => str3(v, 50)), paymentMethod = str3(formData.get("paymentMethod"), 50), notes = str3(formData.get("notes"), 5e3), altcha = str3(formData.get("altcha"), 2e4), fieldErrors = {};
+  let company = str3(formData.get("company"), 200), startDate = str3(formData.get("startDate"), 50), packageId = str3(formData.get("package"), 50), categories = formData.getAll("categories").map((v) => str3(v, 50)), paymentMethod = str3(formData.get("paymentMethod"), 50), creditParam = str3(formData.get("credit"), 20), hasCredit = creditParam === String(AD_CREDIT_AMOUNT) || creditParam === "1", notes = str3(formData.get("notes"), 5e3), altcha = str3(formData.get("altcha"), 2e4), fieldErrors = {};
   company || (fieldErrors.company = "Company name is required."), startDate || (fieldErrors.startDate = "Please select a target start date.");
   let pkg = PACKAGES.find((p) => p.id === packageId);
   if (!pkg)
@@ -3687,18 +3697,21 @@ async function action2({ request, params }) {
     let validCategories = categories.every(
       (c) => CATEGORIES.includes(c)
     );
-    (categories.length !== pkg.weeks || !validCategories) && (fieldErrors.categories = "Please select a category for every week."), paymentMethod === "Free" && pkg.id !== "Weekly" && (fieldErrors.package = "The free offer applies to a single placement.");
+    (categories.length !== pkg.weeks || !validCategories) && (fieldErrors.categories = "Please select a category for every week.");
   }
-  if (["Credit Card", "Insertion Order", "Free"].includes(paymentMethod) || (fieldErrors.paymentMethod = "Please select a payment method."), process.env.ALTCHA_REQUIRED !== "false" && !altcha && (fieldErrors.altcha = "Please complete the verification check."), Object.keys(fieldErrors).length > 0 || !pkg)
+  if (PAYMENT_METHODS3.includes(paymentMethod) || (fieldErrors.paymentMethod = "Please select a payment method."), process.env.ALTCHA_REQUIRED !== "false" && !altcha && (fieldErrors.altcha = "Please complete the verification check."), Object.keys(fieldErrors).length > 0 || !pkg)
     return (0, import_node3.json)(
       { error: "Please fix the highlighted fields.", fieldErrors },
       { status: 400 }
     );
-  let campaignId = CAMPAIGN_MAP[companySlug] || 0, totalPrice = paymentMethod === "Free" ? 0 : pkg.price, placements = categories.map((category, i) => ({
+  let campaignId = CAMPAIGN_MAP[companySlug] || 0, { subtotalPrice, creditApplied, totalPrice } = calculateCreditPricing(
+    pkg.price,
+    hasCredit
+  ), placements = categories.map((category, i) => ({
     week: i + 1,
     date: addDays(startDate, i * 7),
     category,
-    ads: paymentMethod === "Free" ? 1 : 2
+    ads: 2
   }));
   try {
     await saveCampaignBooking(
@@ -3708,6 +3721,8 @@ async function action2({ request, params }) {
         package: pkg.id,
         categories,
         placements,
+        subtotalPrice,
+        creditApplied,
         totalPrice,
         paymentMethod,
         notes,
@@ -3742,7 +3757,7 @@ function CatchBoundary3() {
   if (caught.status === 404)
     return /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(NotFound, {}, void 0, !1, {
       fileName: "app/routes/custom/$company.book.tsx",
-      lineNumber: 437,
+      lineNumber: 459,
       columnNumber: 12
     }, this);
   throw new Error(`Unexpected response: ${caught.status}`);
@@ -3784,12 +3799,12 @@ function CalendarIcon2() {
       children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("rect", { x: "3", y: "4.5", width: "18", height: "16.5", rx: "3" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 502,
+          lineNumber: 524,
           columnNumber: 7
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("path", { d: "M3 9.5h18M8 2.5v4M16 2.5v4" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 503,
+          lineNumber: 525,
           columnNumber: 7
         }, this)
       ]
@@ -3798,7 +3813,7 @@ function CalendarIcon2() {
     !0,
     {
       fileName: "app/routes/custom/$company.book.tsx",
-      lineNumber: 490,
+      lineNumber: 512,
       columnNumber: 5
     },
     this
@@ -3819,7 +3834,7 @@ function CheckIcon2() {
       "aria-hidden": "true",
       children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("path", { d: "M5 12.5l4.5 4.5L19 7.5" }, void 0, !1, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 521,
+        lineNumber: 543,
         columnNumber: 7
       }, this)
     },
@@ -3827,7 +3842,7 @@ function CheckIcon2() {
     !1,
     {
       fileName: "app/routes/custom/$company.book.tsx",
-      lineNumber: 510,
+      lineNumber: 532,
       columnNumber: 5
     },
     this
@@ -3852,7 +3867,7 @@ function Segmented2({
       children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-seg-thumb", "aria-hidden": "true" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 551,
+          lineNumber: 573,
           columnNumber: 7
         }, this),
         options.map((option, i) => {
@@ -3870,7 +3885,7 @@ function Segmented2({
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 556,
+              lineNumber: 578,
               columnNumber: 11
             },
             this
@@ -3882,18 +3897,16 @@ function Segmented2({
     !0,
     {
       fileName: "app/routes/custom/$company.book.tsx",
-      lineNumber: 545,
+      lineNumber: 567,
       columnNumber: 5
     },
     this
   );
 }
 function AdvertiserBookPage() {
-  let { company, companyName } = (0, import_react15.useLoaderData)(), actionData = (0, import_react15.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, { endRef, reached } = useReachedEndOfFeed2(), navigation = (0, import_react15.useNavigation)(), [searchParams] = (0, import_react15.useSearchParams)(), startFree = searchParams.get("free") === "1", [step, setStep] = (0, import_react14.useState)(startFree ? 2 : 1), [startDate, setStartDate] = (0, import_react14.useState)(""), [packageId, setPackageId] = (0, import_react14.useState)(startFree ? "Weekly" : "Monthly"), [categories, setCategories] = (0, import_react14.useState)(
+  let { company, companyName } = (0, import_react15.useLoaderData)(), actionData = (0, import_react15.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, { endRef, reached } = useReachedEndOfFeed2(), navigation = (0, import_react15.useNavigation)(), [searchParams] = (0, import_react15.useSearchParams)(), hasCredit = searchParams.get("credit") === String(AD_CREDIT_AMOUNT) || searchParams.get("free") === "1", [step, setStep] = (0, import_react14.useState)(hasCredit ? 2 : 1), [startDate, setStartDate] = (0, import_react14.useState)(""), [packageId, setPackageId] = (0, import_react14.useState)(hasCredit ? "Weekly" : "Monthly"), [categories, setCategories] = (0, import_react14.useState)(
     Array(MAX_WEEKS).fill("Best Fit")
-  ), [customize, setCustomize] = (0, import_react14.useState)(!1), [paymentMethod, setPaymentMethod] = (0, import_react14.useState)(
-    startFree ? "Free" : "Credit Card"
-  ), [notes, setNotes] = (0, import_react14.useState)(""), [stepError, setStepError] = (0, import_react14.useState)(""), [minDate, setMinDate] = (0, import_react14.useState)(""), [isEditingCreative, setIsEditingCreative] = (0, import_react14.useState)(!1), [kitOpen, setKitOpen] = (0, import_react14.useState)(!1), isSubmitting = navigation.state === "submitting";
+  ), [customize, setCustomize] = (0, import_react14.useState)(!1), [paymentMethod, setPaymentMethod] = (0, import_react14.useState)("Credit Card"), [notes, setNotes] = (0, import_react14.useState)(""), [stepError, setStepError] = (0, import_react14.useState)(""), [minDate, setMinDate] = (0, import_react14.useState)(""), [isEditingCreative, setIsEditingCreative] = (0, import_react14.useState)(!1), [kitOpen, setKitOpen] = (0, import_react14.useState)(!1), isSubmitting = navigation.state === "submitting";
   (0, import_react14.useEffect)(() => {
     let d = /* @__PURE__ */ new Date(), pad = (n) => String(n).padStart(2, "0");
     setMinDate(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
@@ -3913,24 +3926,22 @@ function AdvertiserBookPage() {
       return;
     }
     setStepError(""), setStep(3);
-  }, pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0], isFree = paymentMethod === "Free", isMultiWeek = pkg.weeks > 1, showWeekly = customize && isMultiWeek, activeCategories = categories.slice(0, pkg.weeks), total = isFree ? 0 : pkg.price, setAllCategories = (next) => setCategories(Array(MAX_WEEKS).fill(next)), setWeekCategory = (index, next) => setCategories((prev) => prev.map((c, i) => i === index ? next : c)), toggleCustomize = () => {
+  }, pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0], isMultiWeek = pkg.weeks > 1, showWeekly = customize && isMultiWeek, activeCategories = categories.slice(0, pkg.weeks), { subtotalPrice, creditApplied, totalPrice } = calculateCreditPricing(
+    pkg.price,
+    hasCredit
+  ), setAllCategories = (next) => setCategories(Array(MAX_WEEKS).fill(next)), setWeekCategory = (index, next) => setCategories((prev) => prev.map((c, i) => i === index ? next : c)), toggleCustomize = () => {
     customize && setAllCategories(categories[0]), setCustomize(!customize);
   }, handlePackageChange = (next) => {
     setPackageId(next), next === "Weekly" && (setCustomize(!1), setAllCategories(categories[0]));
-  }, handlePaymentChange = (next) => {
-    setPaymentMethod(next), next === "Free" && (setPackageId("Weekly"), setCustomize(!1), setAllCategories(categories[0]));
-  }, categoryCounts = CATEGORIES.map(
-    (c) => [c, activeCategories.filter((x) => x === c).length]
-  ).filter(([, n]) => n > 0), categorySummary = categoryCounts.length === 1 ? categoryCounts[0][0] : categoryCounts.map(([c, n]) => `${c} \xD7${n} wk${n > 1 ? "s" : ""}`).join(" \xB7 "), summaryRows = [
+  }, summaryRows = [
     {
       label: "Campaign",
       value: pkg.id
     },
     {
       label: "Placements",
-      value: isFree ? "1 placement" : `${pkg.placements} total`
+      value: `${pkg.placements} total`
     },
-    // { label: "Category", value: categorySummary },
     {
       label: isMultiWeek ? "First Week" : "Target Date",
       value: startDate ? formatDate3(startDate) : "Earliest Available"
@@ -3942,8 +3953,16 @@ function AdvertiserBookPage() {
       }
     ] : [],
     { label: "Payment Method", value: paymentMethod },
-    { label: "Total", value: isFree ? "Free" : formatPrice(total), total: !0 }
-  ], serverFieldMessages = Object.entries(errors).filter(([key, message]) => key !== "altcha" && message).map(([, message]) => message), submitLabel = isSubmitting ? "Submitting..." : paymentMethod === "Insertion Order" ? "Lock In Insertion Order \u2192" : paymentMethod === "Free" ? "Lock In Free Campaign \u2192" : "Proceed with Credit Card \u2192";
+    ...creditApplied > 0 ? [
+      { label: "Subtotal", value: formatPrice(subtotalPrice) },
+      {
+        label: "Ad Credit",
+        value: `-${formatPrice(creditApplied)}`,
+        credit: !0
+      }
+    ] : [],
+    { label: "Total", value: formatPrice(totalPrice), total: !0 }
+  ], serverFieldMessages = Object.entries(errors).filter(([key, message]) => key !== "altcha" && message).map(([, message]) => message), submitLabel = isSubmitting ? "Submitting..." : paymentMethod === "Insertion Order" ? "Lock In Insertion Order \u2192" : "Proceed with Credit Card \u2192";
   return /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "feed-page bk", children: [
     /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
       "header",
@@ -3952,11 +3971,11 @@ function AdvertiserBookPage() {
         style: { borderLeft: "none", borderRight: "none" },
         children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("img", { src: "/img/tp.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 721,
+          lineNumber: 738,
           columnNumber: 11
         }, this) }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 720,
+          lineNumber: 737,
           columnNumber: 9
         }, this)
       },
@@ -3964,7 +3983,7 @@ function AdvertiserBookPage() {
       !1,
       {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 716,
+        lineNumber: 733,
         columnNumber: 7
       },
       this
@@ -3983,7 +4002,7 @@ function AdvertiserBookPage() {
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 735,
+              lineNumber: 752,
               columnNumber: 17
             },
             this
@@ -4003,16 +4022,16 @@ function AdvertiserBookPage() {
                   children: [
                     /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-step-dot", children: state === "done" ? /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(CheckIcon2, {}, void 0, !1, {
                       fileName: "app/routes/custom/$company.book.tsx",
-                      lineNumber: 751,
+                      lineNumber: 768,
                       columnNumber: 43
                     }, this) : n }, void 0, !1, {
                       fileName: "app/routes/custom/$company.book.tsx",
-                      lineNumber: 750,
+                      lineNumber: 767,
                       columnNumber: 21
                     }, this),
                     /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-step-label", children: label }, void 0, !1, {
                       fileName: "app/routes/custom/$company.book.tsx",
-                      lineNumber: 753,
+                      lineNumber: 770,
                       columnNumber: 21
                     }, this)
                   ]
@@ -4021,7 +4040,7 @@ function AdvertiserBookPage() {
                 !0,
                 {
                   fileName: "app/routes/custom/$company.book.tsx",
-                  lineNumber: 744,
+                  lineNumber: 761,
                   columnNumber: 19
                 },
                 this
@@ -4031,25 +4050,25 @@ function AdvertiserBookPage() {
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 740,
+              lineNumber: 757,
               columnNumber: 17
             },
             this
           )
         ] }, label, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 733,
+          lineNumber: 750,
           columnNumber: 15
         }, this);
       }) }, void 0, !1, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 728,
+        lineNumber: 745,
         columnNumber: 9
       }, this),
       step === 1 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-card", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("h1", { className: "bk-label", style: { marginBottom: "0.5rem" }, children: "We'll run this ad" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 764,
+          lineNumber: 781,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "feed-embed loaded bk-preview", children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4066,13 +4085,13 @@ function AdvertiserBookPage() {
           !1,
           {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 767,
+            lineNumber: 784,
             columnNumber: 15
           },
           this
         ) }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 766,
+          lineNumber: 783,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4087,14 +4106,14 @@ function AdvertiserBookPage() {
           !1,
           {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 777,
+            lineNumber: 794,
             columnNumber: 13
           },
           this
         ),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { style: { textAlign: "center", marginBottom: "1.25rem" }, children: isEditingCreative ? /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { style: { marginTop: "1rem", padding: "0.75rem", background: "#161616", borderRadius: "12px", border: "1px solid #2a2a2a", fontSize: "0.85rem", color: "#fafafa" }, children: "No problem! Add a link to the ad you want to run in the final step." }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 794,
+          lineNumber: 811,
           columnNumber: 13
         }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
           "button",
@@ -4108,18 +4127,18 @@ function AdvertiserBookPage() {
           !1,
           {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 786,
+            lineNumber: 803,
             columnNumber: 13
           },
           this
         ) }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 784,
+          lineNumber: 801,
           columnNumber: 13
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 763,
+        lineNumber: 780,
         columnNumber: 9
       }, this),
       step === 2 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_jsx_dev_runtime11.Fragment, { children: [
@@ -4128,59 +4147,74 @@ function AdvertiserBookPage() {
             /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-group", children: [
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-label", id: "bk-pkg-label", children: "Campaign" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 811,
+                lineNumber: 828,
                 columnNumber: 17
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-pkgs", role: "radiogroup", "aria-labelledby": "bk-pkg-label", children: PACKAGES.map((p) => {
-                let active3 = p.id === packageId, locked = isFree && p.id !== "Weekly";
+                let active3 = p.id === packageId, pkgPricing = calculateCreditPricing(p.price, hasCredit);
                 return /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
                   "button",
                   {
                     type: "button",
                     role: "radio",
                     "aria-checked": active3,
-                    disabled: locked,
                     className: `bk-pkg${active3 ? " is-active" : ""}`,
                     onClick: () => handlePackageChange(p.id),
                     children: [
                       p.recommended && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-badge", children: "Recommended" }, void 0, !1, {
                         fileName: "app/routes/custom/$company.book.tsx",
-                        lineNumber: 826,
+                        lineNumber: 842,
                         columnNumber: 43
                       }, this),
                       /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-main", children: [
                         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-name", children: p.label }, void 0, !1, {
                           fileName: "app/routes/custom/$company.book.tsx",
-                          lineNumber: 828,
+                          lineNumber: 844,
                           columnNumber: 27
                         }, this),
                         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-detail", children: p.detail }, void 0, !1, {
                           fileName: "app/routes/custom/$company.book.tsx",
-                          lineNumber: 829,
+                          lineNumber: 845,
                           columnNumber: 27
                         }, this)
                       ] }, void 0, !0, {
                         fileName: "app/routes/custom/$company.book.tsx",
-                        lineNumber: 827,
+                        lineNumber: 843,
                         columnNumber: 25
                       }, this),
-                      /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-side", children: [
-                        /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-price", children: isFree && p.id === "Weekly" ? "Free" : formatPrice(p.price) }, void 0, !1, {
-                          fileName: "app/routes/custom/$company.book.tsx",
-                          lineNumber: 832,
-                          columnNumber: 27
-                        }, this),
-                        p.savings > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-save", children: [
-                          "Save ",
-                          formatPrice(p.savings)
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-side", children: pkgPricing.creditApplied > 0 ? /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_jsx_dev_runtime11.Fragment, { children: [
+                        /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-price", children: [
+                          /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-orig", children: formatPrice(p.price) }, void 0, !1, {
+                            fileName: "app/routes/custom/$company.book.tsx",
+                            lineNumber: 851,
+                            columnNumber: 33
+                          }, this),
+                          " ",
+                          formatPrice(pkgPricing.totalPrice)
                         ] }, void 0, !0, {
                           fileName: "app/routes/custom/$company.book.tsx",
-                          lineNumber: 836,
-                          columnNumber: 27
+                          lineNumber: 850,
+                          columnNumber: 31
+                        }, this),
+                        /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-save", children: [
+                          formatPrice(pkgPricing.creditApplied),
+                          " Ad Credit"
+                        ] }, void 0, !0, {
+                          fileName: "app/routes/custom/$company.book.tsx",
+                          lineNumber: 856,
+                          columnNumber: 31
                         }, this)
                       ] }, void 0, !0, {
                         fileName: "app/routes/custom/$company.book.tsx",
-                        lineNumber: 831,
+                        lineNumber: 849,
+                        columnNumber: 27
+                      }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-pkg-price", children: formatPrice(p.price) }, void 0, !1, {
+                        fileName: "app/routes/custom/$company.book.tsx",
+                        lineNumber: 861,
+                        columnNumber: 27
+                      }, this) }, void 0, !1, {
+                        fileName: "app/routes/custom/$company.book.tsx",
+                        lineNumber: 847,
                         columnNumber: 25
                       }, this)
                     ]
@@ -4189,35 +4223,38 @@ function AdvertiserBookPage() {
                   !0,
                   {
                     fileName: "app/routes/custom/$company.book.tsx",
-                    lineNumber: 817,
+                    lineNumber: 834,
                     columnNumber: 23
                   },
                   this
                 );
               }) }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 812,
+                lineNumber: 829,
                 columnNumber: 17
               }, this),
-              isFree && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "bk-hint", children: "The free offer covers a single placement." }, void 0, !1, {
+              creditApplied > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "bk-hint bk-hint-credit", children: [
+                formatPrice(creditApplied),
+                " Ad Credit applied automatically."
+              ] }, void 0, !0, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 843,
-                columnNumber: 28
+                lineNumber: 869,
+                columnNumber: 17
               }, this),
               errors.package && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-error", role: "alert", children: errors.package }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 845,
+                lineNumber: 874,
                 columnNumber: 17
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 810,
+              lineNumber: 827,
               columnNumber: 15
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-group", children: [
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-label", children: "Select Category" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 851,
+                lineNumber: 880,
                 columnNumber: 17
               }, this),
               showWeekly ? /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-weeks", children: activeCategories.map(
@@ -4228,7 +4265,7 @@ function AdvertiserBookPage() {
                     startDate ? ` \xB7 ${formatDate3(addDays(startDate, i * 7))}` : ""
                   ] }, void 0, !0, {
                     fileName: "app/routes/custom/$company.book.tsx",
-                    lineNumber: 863,
+                    lineNumber: 892,
                     columnNumber: 25
                   }, this),
                   /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4244,19 +4281,19 @@ function AdvertiserBookPage() {
                     !1,
                     {
                       fileName: "app/routes/custom/$company.book.tsx",
-                      lineNumber: 867,
+                      lineNumber: 896,
                       columnNumber: 25
                     },
                     this
                   )
                 ] }, i, !0, {
                   fileName: "app/routes/custom/$company.book.tsx",
-                  lineNumber: 862,
+                  lineNumber: 891,
                   columnNumber: 19
                 }, this)
               ) }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 860,
+                lineNumber: 889,
                 columnNumber: 17
               }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
                 Segmented2,
@@ -4270,45 +4307,45 @@ function AdvertiserBookPage() {
                 !1,
                 {
                   fileName: "app/routes/custom/$company.book.tsx",
-                  lineNumber: 853,
+                  lineNumber: 882,
                   columnNumber: 17
                 },
                 this
               ),
               isMultiWeek && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { style: { textAlign: "center" }, children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("button", { type: "button", className: "back-btn", onClick: toggleCustomize, children: showWeekly ? "Use one category for every week" : "Choose a category for each week" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 880,
+                lineNumber: 909,
                 columnNumber: 21
               }, this) }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 879,
+                lineNumber: 908,
                 columnNumber: 17
               }, this),
               errors.categories && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-error", role: "alert", children: errors.categories }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 888,
+                lineNumber: 917,
                 columnNumber: 17
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 850,
+              lineNumber: 879,
               columnNumber: 15
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-group", children: [
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-label", id: "bk-date-label", children: isMultiWeek ? "First Placement Date" : "Target Start Date" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 894,
+                lineNumber: 923,
                 columnNumber: 17
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("label", { className: "bk-date", children: [
                 /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: `bk-date-text${startDate ? "" : " is-empty"}`, children: startDate ? formatDate3(startDate) : "Select launch date" }, void 0, !1, {
                   fileName: "app/routes/custom/$company.book.tsx",
-                  lineNumber: 899,
+                  lineNumber: 928,
                   columnNumber: 19
                 }, this),
                 /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(CalendarIcon2, {}, void 0, !1, {
                   fileName: "app/routes/custom/$company.book.tsx",
-                  lineNumber: 902,
+                  lineNumber: 931,
                   columnNumber: 19
                 }, this),
                 /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4328,35 +4365,35 @@ function AdvertiserBookPage() {
                   !1,
                   {
                     fileName: "app/routes/custom/$company.book.tsx",
-                    lineNumber: 903,
+                    lineNumber: 932,
                     columnNumber: 19
                   },
                   this
                 )
               ] }, void 0, !0, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 898,
+                lineNumber: 927,
                 columnNumber: 17
               }, this),
               isMultiWeek && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "bk-hint", children: "Your first week starts on this date (2 ads per week)." }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 918,
+                lineNumber: 947,
                 columnNumber: 17
               }, this),
               (stepError || errors.startDate) && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-error", role: "alert", children: stepError || errors.startDate }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 924,
+                lineNumber: 953,
                 columnNumber: 17
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 893,
+              lineNumber: 922,
               columnNumber: 15
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-group", children: [
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-label", children: "Payment Method" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 932,
+                lineNumber: 961,
                 columnNumber: 17
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4365,25 +4402,25 @@ function AdvertiserBookPage() {
                   label: "Payment method",
                   options: PAYMENT_METHODS3,
                   value: paymentMethod,
-                  onChange: handlePaymentChange
+                  onChange: setPaymentMethod
                 },
                 void 0,
                 !1,
                 {
                   fileName: "app/routes/custom/$company.book.tsx",
-                  lineNumber: 933,
+                  lineNumber: 962,
                   columnNumber: 17
                 },
                 this
               )
             ] }, void 0, !0, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 931,
+              lineNumber: 960,
               columnNumber: 15
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 807,
+            lineNumber: 824,
             columnNumber: 13
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-actions", children: [
@@ -4399,7 +4436,7 @@ function AdvertiserBookPage() {
               !1,
               {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 944,
+                lineNumber: 973,
                 columnNumber: 15
               },
               this
@@ -4416,70 +4453,70 @@ function AdvertiserBookPage() {
               !1,
               {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 952,
+                lineNumber: 981,
                 columnNumber: 15
               },
               this
             )
           ] }, void 0, !0, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 943,
+            lineNumber: 972,
             columnNumber: 13
           }, this)
         ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 805,
+          lineNumber: 822,
           columnNumber: 11
         }, this),
-        paymentMethod === "Free" && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("section", { className: "bk-terms", "aria-labelledby": "bk-terms-title", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("h2", { className: "bk-label", id: "bk-terms-title", children: "Run Your First Ad Risk-Free \xB7 Terms" }, void 0, !1, {
+        hasCredit && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("section", { className: "bk-terms", "aria-labelledby": "bk-terms-title", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("h2", { className: "bk-label", id: "bk-terms-title", children: "$500 Ad Credit \xB7 Terms" }, void 0, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 964,
+            lineNumber: 993,
             columnNumber: 15
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dl", { className: "bk-terms-list", children: FREE_TERMS.map(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dl", { className: "bk-terms-list", children: CREDIT_TERMS.map(
             (item) => /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-terms-item", children: [
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dt", { children: item.q }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 970,
+                lineNumber: 999,
                 columnNumber: 21
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dd", { children: item.a }, void 0, !1, {
                 fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 971,
+                lineNumber: 1e3,
                 columnNumber: 21
               }, this)
             ] }, item.q, !0, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 969,
+              lineNumber: 998,
               columnNumber: 15
             }, this)
           ) }, void 0, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 967,
+            lineNumber: 996,
             columnNumber: 15
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "bk-terms-foot", children: [
             "Full details in our ",
             /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 976,
+              lineNumber: 1005,
               columnNumber: 37
             }, this),
             "."
           ] }, void 0, !0, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 975,
+            lineNumber: 1004,
             columnNumber: 15
           }, this)
         ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 963,
+          lineNumber: 992,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 804,
+        lineNumber: 821,
         columnNumber: 9
       }, this),
       step === 3 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Form, { method: "post", className: "bk-card", children: [
@@ -4488,50 +4525,55 @@ function AdvertiserBookPage() {
           serverFieldMessages.length > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("ul", { children: serverFieldMessages.map(
             (message) => /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("li", { children: message }, message, !1, {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 992,
+              lineNumber: 1021,
               columnNumber: 15
             }, this)
           ) }, void 0, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 990,
+            lineNumber: 1019,
             columnNumber: 13
           }, this),
           actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("code", { children: actionData.debug }, void 0, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 996,
+            lineNumber: 1025,
             columnNumber: 38
           }, this)
         ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 987,
+          lineNumber: 1016,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("input", { type: "hidden", name: "company", value: companyName }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1e3,
+          lineNumber: 1029,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("input", { type: "hidden", name: "startDate", value: startDate }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1001,
+          lineNumber: 1030,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("input", { type: "hidden", name: "package", value: packageId }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1002,
+          lineNumber: 1031,
           columnNumber: 13
         }, this),
         activeCategories.map(
           (c, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("input", { type: "hidden", name: "categories", value: c }, i, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 1004,
+            lineNumber: 1033,
             columnNumber: 11
           }, this)
         ),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("input", { type: "hidden", name: "paymentMethod", value: paymentMethod }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1006,
+          lineNumber: 1035,
           columnNumber: 13
+        }, this),
+        hasCredit && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("input", { type: "hidden", name: "credit", value: String(AD_CREDIT_AMOUNT) }, void 0, !1, {
+          fileName: "app/routes/custom/$company.book.tsx",
+          lineNumber: 1037,
+          columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
           "input",
@@ -4548,7 +4590,7 @@ function AdvertiserBookPage() {
           !1,
           {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 1007,
+            lineNumber: 1039,
             columnNumber: 13
           },
           this
@@ -4560,7 +4602,7 @@ function AdvertiserBookPage() {
             "'s Ad"
           ] }, void 0, !0, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 1019,
+            lineNumber: 1051,
             columnNumber: 15
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "feed-embed loaded bk-preview", style: { maxHeight: "220px", overflow: "hidden", marginBottom: 0 }, children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4577,56 +4619,66 @@ function AdvertiserBookPage() {
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 1021,
+              lineNumber: 1053,
               columnNumber: 17
             },
             this
           ) }, void 0, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 1020,
+            lineNumber: 1052,
             columnNumber: 15
           }, this)
         ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1018,
+          lineNumber: 1050,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dl", { className: "bk-summary", children: summaryRows.map(
-          (row) => /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: `bk-row${row.total ? " is-total" : ""}`, children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dt", { children: row.label }, void 0, !1, {
+          (row) => /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
+            "div",
+            {
+              className: `bk-row${row.total ? " is-total" : ""}${row.credit ? " is-credit" : ""}`,
+              children: [
+                /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("dt", { children: row.label }, void 0, !1, {
+                  fileName: "app/routes/custom/$company.book.tsx",
+                  lineNumber: 1072,
+                  columnNumber: 19
+                }, this),
+                /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
+                  "dd",
+                  {
+                    style: row.total ? { fontSize: "1.35rem", fontWeight: 700 } : void 0,
+                    children: row.value
+                  },
+                  void 0,
+                  !1,
+                  {
+                    fileName: "app/routes/custom/$company.book.tsx",
+                    lineNumber: 1073,
+                    columnNumber: 19
+                  },
+                  this
+                )
+              ]
+            },
+            row.label,
+            !0,
+            {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 1035,
-              columnNumber: 19
-            }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
-              "dd",
-              {
-                style: row.total ? { fontSize: "1.35rem", fontWeight: 700 } : void 0,
-                children: row.value
-              },
-              void 0,
-              !1,
-              {
-                fileName: "app/routes/custom/$company.book.tsx",
-                lineNumber: 1036,
-                columnNumber: 19
-              },
-              this
-            )
-          ] }, row.label, !0, {
-            fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 1034,
-            columnNumber: 13
-          }, this)
+              lineNumber: 1066,
+              columnNumber: 13
+            },
+            this
+          )
         ) }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1032,
+          lineNumber: 1064,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-group", style: { marginBottom: "1.5rem" }, children: [
           /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("label", { className: "bk-label", htmlFor: "bk-notes", children: "Additional Notes (Optional)" }, void 0, !1, {
             fileName: "app/routes/custom/$company.book.tsx",
-            lineNumber: 1050,
+            lineNumber: 1087,
             columnNumber: 15
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4644,28 +4696,28 @@ function AdvertiserBookPage() {
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 1053,
+              lineNumber: 1090,
               columnNumber: 15
             },
             this
           )
         ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1049,
+          lineNumber: 1086,
           columnNumber: 13
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-altcha", children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1065,
+          lineNumber: 1102,
           columnNumber: 15
         }, this) }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1064,
+          lineNumber: 1101,
           columnNumber: 13
         }, this),
         errors.altcha && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("span", { className: "bk-error", role: "alert", style: { marginBottom: "1.25rem" }, children: errors.altcha }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1068,
+          lineNumber: 1105,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "bk-actions", children: [
@@ -4681,7 +4733,7 @@ function AdvertiserBookPage() {
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 1074,
+              lineNumber: 1111,
               columnNumber: 15
             },
             this
@@ -4698,95 +4750,105 @@ function AdvertiserBookPage() {
             !1,
             {
               fileName: "app/routes/custom/$company.book.tsx",
-              lineNumber: 1082,
+              lineNumber: 1119,
               columnNumber: 15
             },
             this
           )
         ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1073,
+          lineNumber: 1110,
           columnNumber: 13
         }, this),
-        isFree && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "bk-note", style: { margin: "0 0 1.25rem" }, children: "Free applies to your first ad only. Later ads are billed at standard rates." }, void 0, !1, {
+        creditApplied > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "bk-note", style: { margin: "0 0 1.25rem" }, children: [
+          "Includes ",
+          formatPrice(creditApplied),
+          " one-time Ad Credit (",
+          formatPrice(subtotalPrice),
+          " \u2212 ",
+          formatPrice(creditApplied),
+          " = ",
+          formatPrice(totalPrice),
+          "). Subsequent campaigns are billed at standard rates."
+        ] }, void 0, !0, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1092,
+          lineNumber: 1129,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 985,
+        lineNumber: 1014,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 1100,
+        lineNumber: 1137,
         columnNumber: 9
       }, this),
       step === 1 && /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { style: { textAlign: "center" }, children: /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: `/${company}`, className: "back-btn", style: { marginTop: "0" }, children: "\u2190 Back to Sample" }, void 0, !1, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 1103,
+        lineNumber: 1140,
         columnNumber: 13
       }, this) }, void 0, !1, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 1102,
+        lineNumber: 1139,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/custom/$company.book.tsx",
-      lineNumber: 725,
+      lineNumber: 742,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("footer", { className: "feed-footer", children: [
       /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("div", { className: "feed-footer-links", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/about", children: "about" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1112,
+          lineNumber: 1149,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/archive", children: "archive" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1113,
+          lineNumber: 1150,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1114,
+          lineNumber: 1151,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1115,
+          lineNumber: 1152,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1116,
+          lineNumber: 1153,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/book", children: "advertise" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1117,
+          lineNumber: 1154,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(import_react15.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
           fileName: "app/routes/custom/$company.book.tsx",
-          lineNumber: 1118,
+          lineNumber: 1155,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 1111,
+        lineNumber: 1148,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 1120,
+        lineNumber: 1157,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/custom/$company.book.tsx",
-      lineNumber: 1110,
+      lineNumber: 1147,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime11.jsxDEV)(
@@ -4801,14 +4863,14 @@ function AdvertiserBookPage() {
       !1,
       {
         fileName: "app/routes/custom/$company.book.tsx",
-        lineNumber: 1123,
+        lineNumber: 1160,
         columnNumber: 7
       },
       this
     )
   ] }, void 0, !0, {
     fileName: "app/routes/custom/$company.book.tsx",
-    lineNumber: 714,
+    lineNumber: 731,
     columnNumber: 5
   }, this);
 }
@@ -7136,6 +7198,19 @@ function CatchBoundary5() {
   throw new Error(`Unexpected response: ${caught.status}`);
 }
 var BANNER_TRIGGER6 = 0.85;
+function useScrolled(threshold = 12) {
+  let [scrolled, setScrolled] = (0, import_react22.useState)(!1);
+  return (0, import_react22.useEffect)(() => {
+    let frame = 0, check = () => {
+      frame = 0, setScrolled(window.scrollY > threshold);
+    }, schedule3 = () => {
+      frame || (frame = requestAnimationFrame(check));
+    };
+    return check(), window.addEventListener("scroll", schedule3, { passive: !0 }), () => {
+      window.removeEventListener("scroll", schedule3), frame && cancelAnimationFrame(frame);
+    };
+  }, [threshold]), scrolled;
+}
 function useReachedEndOfFeed5() {
   let endRef = (0, import_react22.useRef)(null), [reached, setReached] = (0, import_react22.useState)(!1);
   return (0, import_react22.useEffect)(() => {
@@ -7162,38 +7237,38 @@ function CompanyPage() {
   let data = (0, import_react23.useLoaderData)();
   return data.mode === "results" ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(AdResults, { data: data.results }, void 0, !1, {
     fileName: "app/routes/custom/$company.tsx",
-    lineNumber: 149,
+    lineNumber: 175,
     columnNumber: 12
   }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(SamplePage, { company: data.company, companyName: data.companyName }, void 0, !1, {
     fileName: "app/routes/custom/$company.tsx",
-    lineNumber: 152,
+    lineNumber: 178,
     columnNumber: 10
   }, this);
 }
 function SamplePage({ company, companyName }) {
-  let { endRef, reached } = useReachedEndOfFeed5(), navigate = (0, import_react23.useNavigate)(), footerRef = (0, import_react22.useRef)(null), [kitOpen, setKitOpen] = (0, import_react22.useState)(!1), bannerVisible = reached;
+  let { endRef, reached } = useReachedEndOfFeed5(), scrolled = useScrolled(12), navigate = (0, import_react23.useNavigate)(), footerRef = (0, import_react22.useRef)(null), [kitOpen, setKitOpen] = (0, import_react22.useState)(!1), bannerVisible = reached, promoHref = `/${company}/book?credit=500`;
   return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-page", children: [
     /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("img", { src: "/img/tp.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
       fileName: "app/routes/custom/$company.tsx",
-      lineNumber: 167,
-      columnNumber: 5
+      lineNumber: 195,
+      columnNumber: 11
     }, this) }, void 0, !1, {
       fileName: "app/routes/custom/$company.tsx",
-      lineNumber: 166,
-      columnNumber: 3
+      lineNumber: 194,
+      columnNumber: 9
     }, this) }, void 0, !1, {
       fileName: "app/routes/custom/$company.tsx",
-      lineNumber: 165,
+      lineNumber: 193,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("main", { className: "feed-stream", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "mk-promo-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: `/${company}/book?free=1`, className: "mk-promo", children: "Book your first ad for free! Get started \u2192" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: `mk-promo-wrap${scrolled ? " is-scrolled" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: promoHref, className: "mk-promo", children: "Get $500 in Ad Credit when you spend $500*! Get Started \u2192" }, void 0, !1, {
         fileName: "app/routes/custom/$company.tsx",
-        lineNumber: 177,
+        lineNumber: 205,
         columnNumber: 11
       }, this) }, void 0, !1, {
         fileName: "app/routes/custom/$company.tsx",
-        lineNumber: 176,
+        lineNumber: 204,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
@@ -7211,18 +7286,18 @@ function SamplePage({ company, companyName }) {
         !1,
         {
           fileName: "app/routes/custom/$company.tsx",
-          lineNumber: 183,
+          lineNumber: 211,
           columnNumber: 11
         },
         this
       ) }, void 0, !1, {
         fileName: "app/routes/custom/$company.tsx",
-        lineNumber: 182,
+        lineNumber: 210,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/custom/$company.tsx",
-        lineNumber: 194,
+        lineNumber: 222,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
@@ -7234,47 +7309,47 @@ function SamplePage({ company, companyName }) {
             /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-footer-links", children: [
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/about", children: "about" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 201,
-                columnNumber: 11
+                lineNumber: 229,
+                columnNumber: 13
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/archive", children: "archive" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 202,
-                columnNumber: 11
+                lineNumber: 230,
+                columnNumber: 13
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 203,
-                columnNumber: 11
+                lineNumber: 231,
+                columnNumber: 13
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 204,
-                columnNumber: 11
+                lineNumber: 232,
+                columnNumber: 13
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 205,
-                columnNumber: 11
+                lineNumber: 233,
+                columnNumber: 13
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/book", children: "advertise" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 206,
-                columnNumber: 11
+                lineNumber: 234,
+                columnNumber: 13
               }, this),
               /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 207,
-                columnNumber: 11
+                lineNumber: 235,
+                columnNumber: 13
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/custom/$company.tsx",
-              lineNumber: 200,
+              lineNumber: 228,
               columnNumber: 11
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
               fileName: "app/routes/custom/$company.tsx",
-              lineNumber: 209,
+              lineNumber: 237,
               columnNumber: 11
             }, this)
           ]
@@ -7283,7 +7358,7 @@ function SamplePage({ company, companyName }) {
         !0,
         {
           fileName: "app/routes/custom/$company.tsx",
-          lineNumber: 196,
+          lineNumber: 224,
           columnNumber: 9
         },
         this
@@ -7297,7 +7372,7 @@ function SamplePage({ company, companyName }) {
           children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-banner-inner", children: [
             /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-banner-title", children: "Better business performance, fueled by email" }, void 0, !1, {
               fileName: "app/routes/custom/$company.tsx",
-              lineNumber: 218,
+              lineNumber: 246,
               columnNumber: 13
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
@@ -7305,14 +7380,14 @@ function SamplePage({ company, companyName }) {
               {
                 type: "button",
                 className: "feed-banner-btn",
-                onClick: () => navigate(`/${company}/book`),
-                children: "Get Started"
+                onClick: () => navigate(promoHref),
+                children: "Claim $500 Ad Credit"
               },
               void 0,
               !1,
               {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 222,
+                lineNumber: 250,
                 columnNumber: 13
               },
               this
@@ -7331,19 +7406,19 @@ function SamplePage({ company, companyName }) {
               !1,
               {
                 fileName: "app/routes/custom/$company.tsx",
-                lineNumber: 230,
+                lineNumber: 258,
                 columnNumber: 13
               },
               this
             ),
             /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("br", {}, void 0, !1, {
               fileName: "app/routes/custom/$company.tsx",
-              lineNumber: 240,
+              lineNumber: 267,
               columnNumber: 13
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/custom/$company.tsx",
-            lineNumber: 217,
+            lineNumber: 245,
             columnNumber: 11
           }, this)
         },
@@ -7351,14 +7426,14 @@ function SamplePage({ company, companyName }) {
         !1,
         {
           fileName: "app/routes/custom/$company.tsx",
-          lineNumber: 212,
+          lineNumber: 240,
           columnNumber: 9
         },
         this
       )
     ] }, void 0, !0, {
       fileName: "app/routes/custom/$company.tsx",
-      lineNumber: 175,
+      lineNumber: 203,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
@@ -7366,21 +7441,21 @@ function SamplePage({ company, companyName }) {
       {
         open: kitOpen,
         onClose: () => setKitOpen(!1),
-        ctaLabel: "Get Started",
-        onCta: () => navigate(`/${company}/book`)
+        ctaLabel: "Claim $500 Ad Credit",
+        onCta: () => navigate(promoHref)
       },
       void 0,
       !1,
       {
         fileName: "app/routes/custom/$company.tsx",
-        lineNumber: 245,
+        lineNumber: 272,
         columnNumber: 7
       },
       this
     )
   ] }, void 0, !0, {
     fileName: "app/routes/custom/$company.tsx",
-    lineNumber: 164,
+    lineNumber: 192,
     columnNumber: 5
   }, this);
 }
@@ -9373,14 +9448,14 @@ var CAMPAIGNS = [
     name: "Monthly campaign",
     detail: "8 ads \xB7 4 weeks",
     price: "$2,000",
-    save: "Save $400",
+    save: "",
     recommended: !0
   },
   {
     name: "Quarterly campaign",
     detail: "24 ads \xB7 12 weeks",
     price: "$4,800",
-    save: "Save $2,400"
+    save: ""
   }
 ], PARTNER_PATH = "/partner", BANNER_TRIGGER9 = 0.75;
 function useReachedEndOfPage4() {
@@ -9408,125 +9483,125 @@ function MediaKit2() {
   return /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-page ad-booking-page mk-page", children: [
     /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.PrefetchPageLinks, { page: PARTNER_PATH }, void 0, !1, {
       fileName: "app/routes/media-kit.tsx",
-      lineNumber: 122,
+      lineNumber: 125,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("img", { src: "/img/tp.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 126,
+        lineNumber: 129,
         columnNumber: 11
       }, this) }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 125,
+        lineNumber: 128,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { className: "feed-subscribe", to: PARTNER_PATH, prefetch: "intent", children: "Get Started" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 129,
+        lineNumber: 132,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/media-kit.tsx",
-      lineNumber: 124,
+      lineNumber: 127,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("main", { className: "ad-booking-card mk-card", children: [
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-badge", children: "Media Kit" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 136,
+        lineNumber: 139,
         columnNumber: 11
       }, this) }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 135,
+        lineNumber: 138,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-stats-title", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-stats-title", children: "By the numbers" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 140,
+          lineNumber: 143,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-stats", children: STATS.map((stat) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-stat", children: [
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-stat-value", children: stat.value }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 146,
+            lineNumber: 149,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-stat-label", children: stat.label }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 147,
+            lineNumber: 150,
             columnNumber: 17
           }, this)
         ] }, stat.label, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 145,
+          lineNumber: 148,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 143,
+          lineNumber: 146,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 139,
+        lineNumber: 142,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-audience-title", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-audience-title", children: "Who reads us" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 154,
+          lineNumber: 157,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-chips", children: AUDIENCE.map((group) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-chip", children: group }, group, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 159,
+          lineNumber: 162,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 157,
+          lineNumber: 160,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 153,
+        lineNumber: 156,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-formats-title", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-formats-title", children: "Advertise with us" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 167,
+          lineNumber: 170,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-formats", children: FORMATS.map((format) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("article", { className: "mk-format", children: [
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h3", { children: format.title }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 173,
+            lineNumber: 176,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { children: format.body }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 174,
+            lineNumber: 177,
             columnNumber: 17
           }, this)
         ] }, format.title, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 172,
+          lineNumber: 175,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 170,
+          lineNumber: 173,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 166,
+        lineNumber: 169,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-pricing-title", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-pricing-title", children: "Pricing" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 181,
+          lineNumber: 184,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-price", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("ul", { className: "mk-price-list", children: CAMPAIGNS.map((campaign) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("li", { className: "mk-price-row", children: [
@@ -9535,160 +9610,160 @@ function MediaKit2() {
               campaign.name,
               campaign.recommended && /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-badge", children: "Recommended" }, void 0, !1, {
                 fileName: "app/routes/media-kit.tsx",
-                lineNumber: 192,
+                lineNumber: 195,
                 columnNumber: 25
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 189,
+              lineNumber: 192,
               columnNumber: 21
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-detail", children: campaign.detail }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 195,
+              lineNumber: 198,
               columnNumber: 21
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 188,
+            lineNumber: 191,
             columnNumber: 19
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-price-cost", children: [
             /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-amount", children: campaign.price }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 198,
+              lineNumber: 201,
               columnNumber: 21
             }, this),
             campaign.save && /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-save", children: campaign.save }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 199,
+              lineNumber: 202,
               columnNumber: 39
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 197,
+            lineNumber: 200,
             columnNumber: 19
           }, this)
         ] }, campaign.name, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 187,
+          lineNumber: 190,
           columnNumber: 17
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 185,
+          lineNumber: 188,
           columnNumber: 13
         }, this) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 184,
+          lineNumber: 187,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 180,
+        lineNumber: 183,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-steps-title", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-steps-title", children: "How it works" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 208,
+          lineNumber: 211,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-success-steps", children: STEPS4.map((step, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "step-item", children: [
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "step-num", children: i + 1 }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 214,
+            lineNumber: 217,
             columnNumber: 17
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "step-content", children: [
             /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("strong", { children: step.title }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 216,
+              lineNumber: 219,
               columnNumber: 19
             }, this),
             /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { children: step.body }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 217,
+              lineNumber: 220,
               columnNumber: 19
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 215,
+            lineNumber: 218,
             columnNumber: 17
           }, this)
         ] }, step.title, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 213,
+          lineNumber: 216,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 211,
+          lineNumber: 214,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 207,
+        lineNumber: 210,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 224,
+        lineNumber: 227,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/media-kit.tsx",
-      lineNumber: 134,
+      lineNumber: 137,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("footer", { className: `feed-footer${reached ? " is-covered" : ""}`, children: [
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-footer-links", children: [
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/about", children: "about" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 229,
+          lineNumber: 232,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/archive", children: "archive" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 230,
+          lineNumber: 233,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 231,
+          lineNumber: 234,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 232,
+          lineNumber: 235,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 233,
+          lineNumber: 236,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/book", children: "advertise" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 234,
+          lineNumber: 237,
           columnNumber: 11
         }, this),
         /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 235,
+          lineNumber: 238,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 228,
+        lineNumber: 231,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 237,
+        lineNumber: 240,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/media-kit.tsx",
-      lineNumber: 227,
+      lineNumber: 230,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(
@@ -9700,7 +9775,7 @@ function MediaKit2() {
         children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-banner-inner", children: [
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-banner-title", children: "Better business performance, fueled by email" }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 246,
+            lineNumber: 249,
             columnNumber: 11
           }, this),
           /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(
@@ -9716,14 +9791,14 @@ function MediaKit2() {
             !1,
             {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 250,
+              lineNumber: 253,
               columnNumber: 11
             },
             this
           )
         ] }, void 0, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 245,
+          lineNumber: 248,
           columnNumber: 9
         }, this)
       },
@@ -9731,14 +9806,14 @@ function MediaKit2() {
       !1,
       {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 240,
+        lineNumber: 243,
         columnNumber: 7
       },
       this
     )
   ] }, void 0, !0, {
     fileName: "app/routes/media-kit.tsx",
-    lineNumber: 120,
+    lineNumber: 123,
     columnNumber: 5
   }, this);
 }
@@ -9766,12 +9841,12 @@ function Subscribe() {
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("main", { className: "subscribe-card-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "subscribe-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h1", { className: "subscribe-title", children: "Get The Poast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h1", { className: "subscribe-title", children: "Get thepoast for free" }, void 0, !1, {
         fileName: "app/routes/subscribe.tsx",
         lineNumber: 29,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("p", { className: "subscribe-sub", children: "Get the top stories from across the business world delivered to your inbox daily." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("p", { className: "subscribe-sub", children: "Subscibe for a curated feed of what's new every day." }, void 0, !1, {
         fileName: "app/routes/subscribe.tsx",
         lineNumber: 30,
         columnNumber: 11
@@ -11145,24 +11220,8 @@ var import_react37 = require("react"), import_react38 = require("@remix-run/reac
 var import_jsx_dev_runtime26 = require("react/jsx-dev-runtime"), meta17 = () => ({
   title: "About / thepoast",
   description: "Learn more about thepoast."
-}), AUDIENCE2 = [
-  "Founders",
-  "Executives",
-  "Builders"
-], PRINCIPLES = [
-  {
-    title: "Read it for free",
-    body: "Read it every day at thepoast.com"
-  },
-  {
-    title: "Subscribe for free",
-    body: "Get it in your inbox daily"
-  },
-  {
-    title: "Submit a post",
-    body: "Wanna submit a post? Just send it our way"
-  }
-], BANNER_TRIGGER10 = 0.75;
+});
+var BANNER_TRIGGER10 = 0.75;
 function useReachedEndOfPage5() {
   let endRef = (0, import_react37.useRef)(null), [reached, setReached] = (0, import_react37.useState)(!1);
   return (0, import_react37.useEffect)(() => {
@@ -11211,7 +11270,7 @@ function About() {
       !1,
       {
         fileName: "app/routes/about.tsx",
-        lineNumber: 140,
+        lineNumber: 141,
         columnNumber: 7
       },
       this
@@ -11219,11 +11278,11 @@ function About() {
     /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("main", { className: "ad-booking-card about-card", children: [
       /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-badge", children: "About Us" }, void 0, !1, {
         fileName: "app/routes/about.tsx",
-        lineNumber: 147,
+        lineNumber: 148,
         columnNumber: 11
       }, this) }, void 0, !1, {
         fileName: "app/routes/about.tsx",
-        lineNumber: 146,
+        lineNumber: 147,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
@@ -11231,155 +11290,17 @@ function About() {
         {
           className: "about-section",
           "aria-labelledby": "about-what",
-          children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-              "h2",
-              {
-                className: "about-section-title",
-                id: "about-what",
-                children: "What's thepoast?"
-              },
-              void 0,
-              !1,
-              {
-                fileName: "app/routes/about.tsx",
-                lineNumber: 156,
-                columnNumber: 11
-              },
-              this
-            ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("p", { className: "about-text", children: "We're a curated news feed of the best conversations in tech, delivered by email, daily." }, void 0, !1, {
-              fileName: "app/routes/about.tsx",
-              lineNumber: 163,
-              columnNumber: 11
-            }, this)
-          ]
+          children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("p", { className: "about-text", children: "thepoast is a newsfeed you subscribe to." }, void 0, !1, {
+            fileName: "app/routes/about.tsx",
+            lineNumber: 157,
+            columnNumber: 11
+          }, this)
         },
         void 0,
-        !0,
+        !1,
         {
           fileName: "app/routes/about.tsx",
-          lineNumber: 152,
-          columnNumber: 9
-        },
-        this
-      ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-        "section",
-        {
-          className: "about-section",
-          "aria-labelledby": "about-who",
-          children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-              "h2",
-              {
-                className: "about-section-title",
-                id: "about-who",
-                children: "Who reads it?"
-              },
-              void 0,
-              !1,
-              {
-                fileName: "app/routes/about.tsx",
-                lineNumber: 172,
-                columnNumber: 11
-              },
-              this
-            ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("p", { className: "about-text", children: "We're frequently read by people who like to get things done." }, void 0, !1, {
-              fileName: "app/routes/about.tsx",
-              lineNumber: 179,
-              columnNumber: 11
-            }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "about-chips", children: AUDIENCE2.map((group) => /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-              "span",
-              {
-                className: "about-chip",
-                children: group
-              },
-              group,
-              !1,
-              {
-                fileName: "app/routes/about.tsx",
-                lineNumber: 186,
-                columnNumber: 15
-              },
-              this
-            )) }, void 0, !1, {
-              fileName: "app/routes/about.tsx",
-              lineNumber: 184,
-              columnNumber: 11
-            }, this)
-          ]
-        },
-        void 0,
-        !0,
-        {
-          fileName: "app/routes/about.tsx",
-          lineNumber: 168,
-          columnNumber: 9
-        },
-        this
-      ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-        "section",
-        {
-          className: "about-section",
-          "aria-labelledby": "about-expect",
-          children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-              "h2",
-              {
-                className: "about-section-title",
-                id: "about-expect",
-                children: "What to expect"
-              },
-              void 0,
-              !1,
-              {
-                fileName: "app/routes/about.tsx",
-                lineNumber: 200,
-                columnNumber: 11
-              },
-              this
-            ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "about-grid", children: PRINCIPLES.map((item) => /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-              "article",
-              {
-                className: "about-item",
-                children: [
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("h3", { children: item.title }, void 0, !1, {
-                    fileName: "app/routes/about.tsx",
-                    lineNumber: 213,
-                    columnNumber: 17
-                  }, this),
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("p", { children: item.body }, void 0, !1, {
-                    fileName: "app/routes/about.tsx",
-                    lineNumber: 214,
-                    columnNumber: 17
-                  }, this)
-                ]
-              },
-              item.title,
-              !0,
-              {
-                fileName: "app/routes/about.tsx",
-                lineNumber: 209,
-                columnNumber: 15
-              },
-              this
-            )) }, void 0, !1, {
-              fileName: "app/routes/about.tsx",
-              lineNumber: 207,
-              columnNumber: 11
-            }, this)
-          ]
-        },
-        void 0,
-        !0,
-        {
-          fileName: "app/routes/about.tsx",
-          lineNumber: 196,
+          lineNumber: 153,
           columnNumber: 9
         },
         this
@@ -11396,7 +11317,7 @@ function About() {
           !1,
           {
             fileName: "app/routes/about.tsx",
-            lineNumber: 221,
+            lineNumber: 186,
             columnNumber: 11
           },
           this
@@ -11412,14 +11333,14 @@ function About() {
           !1,
           {
             fileName: "app/routes/about.tsx",
-            lineNumber: 228,
+            lineNumber: 193,
             columnNumber: 11
           },
           this
         )
       ] }, void 0, !0, {
         fileName: "app/routes/about.tsx",
-        lineNumber: 220,
+        lineNumber: 185,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
@@ -11433,23 +11354,23 @@ function About() {
         !1,
         {
           fileName: "app/routes/about.tsx",
-          lineNumber: 236,
+          lineNumber: 201,
           columnNumber: 9
         },
         this
       )
     ] }, void 0, !0, {
       fileName: "app/routes/about.tsx",
-      lineNumber: 145,
+      lineNumber: 146,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/about.tsx",
-      lineNumber: 244,
+      lineNumber: 209,
       columnNumber: 9
     }, this) }, void 0, !1, {
       fileName: "app/routes/about.tsx",
-      lineNumber: 243,
+      lineNumber: 208,
       columnNumber: 7
     }, this),
     /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
@@ -11462,14 +11383,14 @@ function About() {
       !1,
       {
         fileName: "app/routes/about.tsx",
-        lineNumber: 247,
+        lineNumber: 212,
         columnNumber: 7
       },
       this
     )
   ] }, void 0, !0, {
     fileName: "app/routes/about.tsx",
-    lineNumber: 139,
+    lineNumber: 140,
     columnNumber: 5
   }, this);
 }
@@ -13246,7 +13167,7 @@ body {
 }
 
 // server-assets-manifest:@remix-run/dev/assets-manifest
-var assets_manifest_default = { entry: { module: "/build/entry.client-QH6ZIJBN.js", imports: ["/build/_shared/chunk-FZOAUUQ7.js", "/build/_shared/chunk-IU43IUTG.js"] }, routes: { root: { id: "root", parentId: void 0, path: "", index: void 0, caseSensitive: void 0, module: "/build/root-RJJA2RFG.js", imports: ["/build/_shared/chunk-JG65HFF3.js", "/build/_shared/chunk-YXZUJTC2.js", "/build/_shared/chunk-SQF23LBC.js", "/build/_shared/chunk-4276AIGL.js", "/build/_shared/chunk-3G6G2NLL.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !0, hasErrorBoundary: !0 }, "routes/$": { id: "routes/$", parentId: "root", path: "*", index: void 0, caseSensitive: void 0, module: "/build/routes/$-QUXFAJHD.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/about": { id: "routes/about", parentId: "root", path: "about", index: void 0, caseSensitive: void 0, module: "/build/routes/about-OUVBLDSM.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/archive/feeds.$id": { id: "routes/archive/feeds.$id", parentId: "root", path: "archive/feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/archive/feeds.$id-PFDQIJPA.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/archive/index": { id: "routes/archive/index", parentId: "root", path: "archive", index: !0, caseSensitive: void 0, module: "/build/routes/archive/index-YZRNBTRB.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/book": { id: "routes/book", parentId: "root", path: "book", index: void 0, caseSensitive: void 0, module: "/build/routes/book-S6S3NP7O.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company": { id: "routes/custom/$company", parentId: "root", path: "/:company", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company-KY2RQ3SN.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-YYXXH6HP.js", "/build/_shared/chunk-B2PERYGF.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.ad": { id: "routes/custom/$company.ad", parentId: "root", path: "custom/:company/ad", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.ad-QSIZ724S.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.book": { id: "routes/custom/$company.book", parentId: "root", path: "/:company/book", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.book-342X7NVB.js", imports: ["/build/_shared/chunk-YYXXH6HP.js", "/build/_shared/chunk-B2PERYGF.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.preview": { id: "routes/custom/$company.preview", parentId: "root", path: "/custom/:company/preview", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.preview-TIZV4EMJ.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.results": { id: "routes/custom/$company.results", parentId: "root", path: "custom/:company/results", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.results-VIC65PIY.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-B2PERYGF.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.storyboard": { id: "routes/custom/$company.storyboard", parentId: "root", path: "/custom/:company/storyboard", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.storyboard-VACMWJ34.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds": { id: "routes/feeds", parentId: "root", path: "feeds", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds-E634XAWB.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.$id": { id: "routes/feeds.$id", parentId: "root", path: "feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.$id-N4BPATRC.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.full.$id": { id: "routes/feeds.full.$id", parentId: "root", path: "feeds/full/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.full.$id-PPNRNRLN.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.preview.$id": { id: "routes/feeds.preview.$id", parentId: "root", path: "feeds/preview/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.preview.$id-TSSBU4VE.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/get-started": { id: "routes/get-started", parentId: "root", path: "get-started", index: void 0, caseSensitive: void 0, module: "/build/routes/get-started-HPXL5N7A.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/index": { id: "routes/index", parentId: "root", path: void 0, index: !0, caseSensitive: void 0, module: "/build/routes/index-NWPMXXHL.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/link": { id: "routes/link", parentId: "root", path: "link", index: void 0, caseSensitive: void 0, module: "/build/routes/link-YH4JBAB6.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/live": { id: "routes/live", parentId: "root", path: "live", index: void 0, caseSensitive: void 0, module: "/build/routes/live-Q6E2GHNA.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/manager": { id: "routes/manager", parentId: "root", path: "manager", index: void 0, caseSensitive: void 0, module: "/build/routes/manager-XUJYTSVA.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/media-kit": { id: "routes/media-kit", parentId: "root", path: "media-kit", index: void 0, caseSensitive: void 0, module: "/build/routes/media-kit-PN6ILYRH.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/partner": { id: "routes/partner", parentId: "root", path: "partner", index: void 0, caseSensitive: void 0, module: "/build/routes/partner-GNTPLH2G.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/privacy": { id: "routes/policies/privacy", parentId: "root", path: "policies/privacy", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/privacy-UM3DU3JI.js", imports: ["/build/_shared/chunk-ISYUTFJC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/terms": { id: "routes/policies/terms", parentId: "root", path: "policies/terms", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/terms-TXQC2ZOD.js", imports: ["/build/_shared/chunk-ISYUTFJC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/submit-post": { id: "routes/submit-post", parentId: "root", path: "submit-post", index: void 0, caseSensitive: void 0, module: "/build/routes/submit-post-MHCHLCFB.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/subscribe": { id: "routes/subscribe", parentId: "root", path: "subscribe", index: void 0, caseSensitive: void 0, module: "/build/routes/subscribe-ATLU54P2.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/thank-you": { id: "routes/thank-you", parentId: "root", path: "thank-you", index: void 0, caseSensitive: void 0, module: "/build/routes/thank-you-KSVARFGL.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 } }, version: "219aea86", hmr: void 0, url: "/build/manifest-219AEA86.js" };
+var assets_manifest_default = { entry: { module: "/build/entry.client-QH6ZIJBN.js", imports: ["/build/_shared/chunk-FZOAUUQ7.js", "/build/_shared/chunk-IU43IUTG.js"] }, routes: { root: { id: "root", parentId: void 0, path: "", index: void 0, caseSensitive: void 0, module: "/build/root-7HXYSTWA.js", imports: ["/build/_shared/chunk-ZRCS435J.js", "/build/_shared/chunk-YXZUJTC2.js", "/build/_shared/chunk-JEI2726Q.js", "/build/_shared/chunk-4276AIGL.js", "/build/_shared/chunk-3G6G2NLL.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !0, hasErrorBoundary: !0 }, "routes/$": { id: "routes/$", parentId: "root", path: "*", index: void 0, caseSensitive: void 0, module: "/build/routes/$-BIJVCITZ.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/about": { id: "routes/about", parentId: "root", path: "about", index: void 0, caseSensitive: void 0, module: "/build/routes/about-2JNLUEND.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/archive/feeds.$id": { id: "routes/archive/feeds.$id", parentId: "root", path: "archive/feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/archive/feeds.$id-ADSMEAAT.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/archive/index": { id: "routes/archive/index", parentId: "root", path: "archive", index: !0, caseSensitive: void 0, module: "/build/routes/archive/index-4ZWHZDWZ.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/book": { id: "routes/book", parentId: "root", path: "book", index: void 0, caseSensitive: void 0, module: "/build/routes/book-S6S3NP7O.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company": { id: "routes/custom/$company", parentId: "root", path: "/:company", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company-SXULQRD4.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-D2L2S5EP.js", "/build/_shared/chunk-ROJQOW3H.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.ad": { id: "routes/custom/$company.ad", parentId: "root", path: "custom/:company/ad", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.ad-QSIZ724S.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.book": { id: "routes/custom/$company.book", parentId: "root", path: "/:company/book", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.book-PNWAGX5P.js", imports: ["/build/_shared/chunk-D2L2S5EP.js", "/build/_shared/chunk-ROJQOW3H.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.preview": { id: "routes/custom/$company.preview", parentId: "root", path: "/custom/:company/preview", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.preview-TIZV4EMJ.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.results": { id: "routes/custom/$company.results", parentId: "root", path: "custom/:company/results", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.results-D52XQFMO.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-ROJQOW3H.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.storyboard": { id: "routes/custom/$company.storyboard", parentId: "root", path: "/custom/:company/storyboard", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.storyboard-VACMWJ34.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds": { id: "routes/feeds", parentId: "root", path: "feeds", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds-UMA3EL7P.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.$id": { id: "routes/feeds.$id", parentId: "root", path: "feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.$id-N4BPATRC.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.full.$id": { id: "routes/feeds.full.$id", parentId: "root", path: "feeds/full/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.full.$id-PPNRNRLN.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.preview.$id": { id: "routes/feeds.preview.$id", parentId: "root", path: "feeds/preview/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.preview.$id-TSSBU4VE.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/get-started": { id: "routes/get-started", parentId: "root", path: "get-started", index: void 0, caseSensitive: void 0, module: "/build/routes/get-started-HPXL5N7A.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/index": { id: "routes/index", parentId: "root", path: void 0, index: !0, caseSensitive: void 0, module: "/build/routes/index-NWPMXXHL.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/link": { id: "routes/link", parentId: "root", path: "link", index: void 0, caseSensitive: void 0, module: "/build/routes/link-YH4JBAB6.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/live": { id: "routes/live", parentId: "root", path: "live", index: void 0, caseSensitive: void 0, module: "/build/routes/live-Q6E2GHNA.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/manager": { id: "routes/manager", parentId: "root", path: "manager", index: void 0, caseSensitive: void 0, module: "/build/routes/manager-XUJYTSVA.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/media-kit": { id: "routes/media-kit", parentId: "root", path: "media-kit", index: void 0, caseSensitive: void 0, module: "/build/routes/media-kit-KT2FXXJP.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/partner": { id: "routes/partner", parentId: "root", path: "partner", index: void 0, caseSensitive: void 0, module: "/build/routes/partner-GNTPLH2G.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/privacy": { id: "routes/policies/privacy", parentId: "root", path: "policies/privacy", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/privacy-UM3DU3JI.js", imports: ["/build/_shared/chunk-ISYUTFJC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/terms": { id: "routes/policies/terms", parentId: "root", path: "policies/terms", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/terms-TXQC2ZOD.js", imports: ["/build/_shared/chunk-ISYUTFJC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/submit-post": { id: "routes/submit-post", parentId: "root", path: "submit-post", index: void 0, caseSensitive: void 0, module: "/build/routes/submit-post-5OEATUZB.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/subscribe": { id: "routes/subscribe", parentId: "root", path: "subscribe", index: void 0, caseSensitive: void 0, module: "/build/routes/subscribe-CS7GLSTX.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/thank-you": { id: "routes/thank-you", parentId: "root", path: "thank-you", index: void 0, caseSensitive: void 0, module: "/build/routes/thank-you-KSVARFGL.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 } }, version: "9f54b3d7", hmr: void 0, url: "/build/manifest-9F54B3D7.js" };
 
 // server-entry-module:@remix-run/dev/server-build
 var assetsBuildDirectory = "public/build", future = { v2_dev: !1, unstable_postcss: !1, unstable_tailwind: !1, v2_errorBoundary: !1, v2_headers: !1, v2_meta: !1, v2_normalizeFormMethod: !1, v2_routeConvention: !1 }, publicPath = "/build/", entry = { module: entry_server_exports }, routes = {

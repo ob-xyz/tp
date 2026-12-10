@@ -10,7 +10,7 @@ import type {
 } from "@remix-run/node";
 
 import FeedEmbed from "~/components/feed-embed";
-import MediaKit, { MEDIA_KIT } from "~/components/media-kit";
+import MediaKit from "~/components/media-kit";
 import NotFound from "~/routes/$"; // your existing custom 404 page
 import AdResults from "~/components/ad-results";
 import { hasResults } from "~/data/ad-results";
@@ -30,7 +30,7 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
   const company = params.company?.toLowerCase() || "";
 
   // Companies that have run an ad get the results dashboard instead of the
-  // free-offer sample page. Edit ~/data/ad-results.ts to add one.
+  // sample page. Edit ~/data/ad-results.ts to add one.
   if (hasResults(company)) {
     const run = new URL(request.url).searchParams.get("run");
     return json<LoaderData>(
@@ -98,6 +98,32 @@ export function CatchBoundary() {
 
 const BANNER_TRIGGER = 0.85;
 
+function useScrolled(threshold = 12) {
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const check = () => {
+      frame = 0;
+      setScrolled(window.scrollY > threshold);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+
+    check();
+    window.addEventListener("scroll", schedule, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, [threshold]);
+
+  return scrolled;
+}
+
 function useReachedEndOfFeed() {
   const endRef = useRef<HTMLDivElement>(null);
   const [reached, setReached] = useState(false);
@@ -154,28 +180,30 @@ export default function CompanyPage() {
 
 function SamplePage({ company, companyName }: { company: string; companyName: string }) {
   const { endRef, reached } = useReachedEndOfFeed();
+  const scrolled = useScrolled(12);
   const navigate = useNavigate();
   const footerRef = useRef<HTMLElement>(null);
   const [kitOpen, setKitOpen] = useState(false);
 
   const bannerVisible = reached;
+  const promoHref = `/${company}/book?credit=500`;
 
   return (
     <div className="feed-page">
-<header className={`feed-topbar${reached ? " is-hidden" : ""}`}>
-  <Link className="feed-mark" to="/">
-    <img src="/img/tp.png" alt="thepoast" decoding="async" />
-  </Link>
+      <header className={`feed-topbar${reached ? " is-hidden" : ""}`}>
+        <Link className="feed-mark" to="/">
+          <img src="/img/tp.png" alt="thepoast" decoding="async" />
+        </Link>
 
-  {/* <Link className="feed-subscribe" to={`/${company}/book`}>
-    Get Started
-  </Link> */}
-</header>
+        {/* <Link className="feed-subscribe" to={`/${company}/book`}>
+          Get Started
+        </Link> */}
+      </header>
 
       <main className="feed-stream">
-        <div className="mk-promo-wrap">
-          <Link to={`/${company}/book?free=1`} className="mk-promo">
-            Book your first ad for free! Get started →
+        <div className={`mk-promo-wrap${scrolled ? " is-scrolled" : ""}`}>
+          <Link to={promoHref} className="mk-promo">
+            Get $500 in Ad Credit when you spend $500*! Get Started →
           </Link>
         </div>
 
@@ -198,13 +226,13 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
           className={`feed-footer${bannerVisible ? " is-covered" : ""}`}
         >
           <div className="feed-footer-links">
-          <Link to="/about">about</Link>
-          <Link to="/archive">archive</Link>
-          <Link to="/submit-post">submit post</Link>
-          <Link to="/policies/privacy">privacy</Link>
-          <Link to="/policies/terms">terms</Link>
-          <Link to="/book">advertise</Link>
-          <Link to="/manager">ads manager</Link>
+            <Link to="/about">about</Link>
+            <Link to="/archive">archive</Link>
+            <Link to="/submit-post">submit post</Link>
+            <Link to="/policies/privacy">privacy</Link>
+            <Link to="/policies/terms">terms</Link>
+            <Link to="/book">advertise</Link>
+            <Link to="/manager">ads manager</Link>
           </div>
           <p className="feed-copyright">thepoast © 2026</p>
         </footer>
@@ -222,9 +250,9 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
             <button
               type="button"
               className="feed-banner-btn"
-              onClick={() => navigate(`/${company}/book`)}
+              onClick={() => navigate(promoHref)}
             >
-              Get Started
+              Claim $500 Ad Credit
             </button>
 
             <button
@@ -233,11 +261,10 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
               tabIndex={bannerVisible ? 0 : -1}
               onClick={() => setKitOpen(true)}
               style={{ marginTop: "0rem" }}
-              
             >
               See Audience Stats
             </button>
-            <br></br>
+            <br />
           </div>
         </aside>
       </main>
@@ -245,8 +272,8 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
       <MediaKit
         open={kitOpen}
         onClose={() => setKitOpen(false)}
-        ctaLabel="Get Started"
-        onCta={() => navigate(`/${company}/book`)}
+        ctaLabel="Claim $500 Ad Credit"
+        onCta={() => navigate(promoHref)}
       />
     </div>
   );

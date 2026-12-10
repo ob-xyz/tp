@@ -50,22 +50,25 @@ const CATEGORIES = ["Technology", "Markets", "Politics"];
 
 // Same pricing in every category. Keep in sync with the booking page (PACKAGES).
 const CAMPAIGNS = [
-  { name: "Weekly campaign",
+  {
+    name: "Weekly campaign",
     detail: "2 ads · 1 week",
-    price: "$600", 
-    save: ""
+    price: "$600",
+    save: "",
   },
   {
     name: "Monthly campaign",
     detail: "8 ads · 4 weeks",
     price: "$2,000",
-    save: "Save $400",
+    save: "",
     recommended: true,
   },
-  { name: "Quarterly campaign",
+  {
+    name: "Quarterly campaign",
     detail: "24 ads · 12 weeks",
     price: "$4,800",
-    save: "Save $2,400" },
+    save: "",
+  },
 ];
 
 const PARTNER_PATH = "/partner";
