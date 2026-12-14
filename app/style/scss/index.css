@@ -132,15 +132,15 @@ body:has(.feed-page) {
   margin-left: -0.25rem;
 }
 .feed-topbar .feed-mark img {
-  width: 5rem;
-  height: 1.1rem;
+  width: 6.5rem;
+  height: 1.35rem;
 }
 .feed-topbar .feed-subscribe {
   grid-column: 3;
   justify-self: end;
   font-family: ku;
   font-weight: 100;
-  font-size: 0.925rem;
+  font-size: 0.95rem;
   color: var(--feed-btn-text);
   text-decoration: none;
   padding: 0.25rem 0.75rem;

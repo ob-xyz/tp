@@ -146,8 +146,8 @@ body:has(.feed-page) {
     margin-top:.25rem;
     margin-left:-.25rem;
     img {
-      width: 5rem;
-      height: 1.1rem;
+      width: 6.5rem; 
+      height: 1.35rem;
     }
   }
 
@@ -156,7 +156,7 @@ body:has(.feed-page) {
     justify-self: end; // hug the right edge
     font-family: ku;
     font-weight: 100;
-    font-size: 0.925rem;
+    font-size: .95rem;
     color: var(--feed-btn-text);
     text-decoration: none;
     padding: 0.25rem .75rem;
