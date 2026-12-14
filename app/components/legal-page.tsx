@@ -1,6 +1,6 @@
 import { Link } from "@remix-run/react";
 import { useEffect, useState, type ReactNode } from "react";
-import logo from "~/../public/img/tp.png";
+import logo from "~/../public/img/tp3.png";
 
 type TocItem = { id: string; label: string };
 

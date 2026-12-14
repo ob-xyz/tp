@@ -442,7 +442,7 @@ export default function AdResultsPage() {
         style={{ borderLeft: "none", borderRight: "none" }}
       >
         <Link className="feed-mark" to="/">
-          <img src="/img/tp.png" alt="thepoast" decoding="async" />
+          <img src="/img/tp3.png" alt="thepoast" decoding="async" />
         </Link>
       </header>
 

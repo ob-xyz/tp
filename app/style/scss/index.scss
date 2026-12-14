@@ -120,7 +120,7 @@ body:has(.feed-page) {
   grid-template-columns: 1fr auto 1fr; // left spacer | logo | right side
   align-items: center;
   gap: 0.5rem;
-  padding: 0.85rem 0.75rem;
+  padding: 0.5rem 0.75rem;
   background: var(--feed-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -141,23 +141,25 @@ body:has(.feed-page) {
   }
 
   .feed-mark {
-    grid-column: 2; 
+    grid-column: 1; 
     display: flex;
-    justify-content: center;
+    margin-top:.25rem;
+    margin-left:-.25rem;
     img {
-      width: 1.5rem;
-      height: 1.5rem;
+      width: 5rem;
+      height: 1.1rem;
     }
   }
 
   .feed-subscribe {
     grid-column: 3; // right column
     justify-self: end; // hug the right edge
-    font-family: bold;
-    font-size: 0.95rem;
+    font-family: ku;
+    font-weight: 100;
+    font-size: 0.925rem;
     color: var(--feed-btn-text);
     text-decoration: none;
-    padding: 0.5rem 1.15rem;
+    padding: 0.25rem .75rem;
     border-radius: 999px;
     background: var(--feed-btn-bg);
     white-space: nowrap;

@@ -28,7 +28,7 @@ export default function FeedTopbar({
 
       <Link className="feed-mark" to="/">
         <img
-          src="/img/tp.png"
+          src="/img/tp3.png"
           alt="thepoast"
           loading="eager"
           decoding="async"

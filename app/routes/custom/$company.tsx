@@ -192,7 +192,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
     <div className="feed-page">
       <header className={`feed-topbar${reached ? " is-hidden" : ""}`}>
         <Link className="feed-mark" to="/">
-          <img src="/img/tp.png" alt="thepoast" decoding="async" />
+          <img src="/img/tp3.png" alt="thepoast" decoding="async" />
         </Link>
 
         {/* <Link className="feed-subscribe" to={`/${company}/book`}>
