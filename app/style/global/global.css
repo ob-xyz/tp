@@ -96,7 +96,7 @@ body:has(.feed-page) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-right: 8rem !important;
+  padding-right: 4rem !important;
 }
 @media (max-width: 600px) {
   .feed-page {
@@ -157,7 +157,7 @@ body:has(.feed-page) {
 .feed-topbar .feed-mark {
   grid-column: 1;
   display: flex;
-  margin-top: 0.2rem;
+  margin-top: 0.25rem;
   margin-left: -0.25rem;
 }
 .feed-topbar .feed-mark img {
@@ -360,7 +360,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   transform: translateY(100%);
   visibility: hidden;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.35s;
-  padding-right: 8rem !important;
+  padding-right: 4rem !important;
 }
 @media (max-width: 600px) {
   .feed-banner {
