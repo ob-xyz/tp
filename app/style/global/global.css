@@ -178,6 +178,7 @@ body:has(.feed-page) {
   white-space: nowrap;
   margin-right: 0;
   transition: transform 0.15s ease, opacity 0.2s ease;
+  margin-right: -0.25rem;
 }
 .feed-topbar .feed-subscribe:hover {
   opacity: 0.85;
