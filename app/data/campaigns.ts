@@ -15,6 +15,7 @@ export const CAMPAIGN_MAP: Record<string, number> = {
   aspiriant: 608,
   micro1: 343,
   nebius: 352,
+  pilot: 390,
 };
 
 /** Returns the campaign ID for a slug, or undefined if unknown. */
