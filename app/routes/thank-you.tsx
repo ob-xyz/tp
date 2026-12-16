@@ -11,7 +11,7 @@ export default function ThankYou() {
     <div className="feed-page ad-booking-page">
       <header className="feed-topbar">
         <Link className="feed-mark" to="/" aria-label="Back to thepoast homepage">
-          <img src="/img/tp.png" alt="thepoast" decoding="async" />
+          <img src="/img/tp3.png" alt="thepoast" decoding="async" />
         </Link>
       </header>
 
