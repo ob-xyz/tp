@@ -29,6 +29,7 @@
 }
 :root {
   --feed-bg: #ffffff;
+  --feed-topbar-bg: rgba(255, 255, 255, 0.8);
   --feed-surface: #f7f9f9;
   --feed-hairline: rgba(0, 0, 0, 0.1);
   --feed-text: #0f1419;
@@ -56,6 +57,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --feed-bg: #050505;
+    --feed-topbar-bg: rgba(5, 5, 5, 0.65);
     --feed-surface: #0b0b0b;
     --feed-hairline: rgba(255, 255, 255, 0.08);
     --feed-text: #e7e9ea;
@@ -136,12 +138,12 @@ body:has(.feed-page) {
   align-items: center;
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
-  background: var(--feed-bg);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: var(--feed-topbar-bg);
+  backdrop-filter: blur(12px) saturate(180%);
+  -webkit-backdrop-filter: blur(12px) saturate(180%);
   border-left: 2px solid var(--feed-hairline);
   border-right: 2px solid var(--feed-hairline);
-  border-bottom: none;
+  border-bottom: 1px solid var(--feed-hairline);
   box-sizing: border-box;
   overflow: hidden;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s;
@@ -155,7 +157,7 @@ body:has(.feed-page) {
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s 0.25s;
 }
 .feed-topbar .feed-mark {
-  grid-column: 1;
+  grid-column: 2;
   display: flex;
   margin-top: 0.25rem;
   margin-left: -0.25rem;
@@ -176,9 +178,8 @@ body:has(.feed-page) {
   border-radius: 999px;
   background: var(--feed-btn-bg);
   white-space: nowrap;
-  margin-right: 0;
-  transition: transform 0.15s ease, opacity 0.2s ease;
   margin-right: -0.25rem;
+  transition: transform 0.15s ease, opacity 0.2s ease;
 }
 .feed-topbar .feed-subscribe:hover {
   opacity: 0.85;
@@ -186,10 +187,10 @@ body:has(.feed-page) {
 }
 
 /*
- * Pages with a soft glow behind the content (Advertise, About, Media Kit,
- * Submit Post). The topbar is normally solid var(--feed-bg), which shows as
- * a brighter strip on top of the glow. Let the page background show through
- * instead so the header blends in. The blur keeps scrolled content readable.
+- Pages with a soft glow behind the content (Advertise, About, Media Kit,
+- Submit Post). The topbar is normally solid var(--feed-bg), which shows as
+- a brighter strip on top of the glow. Let the page background show through
+- instead so the header blends in. The blur keeps scrolled content readable.
  */
 body:has(.ad-booking-card, .tips-page) .feed-topbar {
   background: transparent;

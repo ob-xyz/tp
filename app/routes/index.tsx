@@ -135,12 +135,12 @@ export default function Index() {
           />
         </Link>
 
-        <a
+        {/* <a
           className="feed-subscribe"
           onClick={handleTopbarSubscribe}
         >
           Subscribe
-        </a>
+        </a> */}
       </header>
 
       <main className="feed-stream">
