@@ -1,6 +1,6 @@
 :root {
   --feed-hairline: rgba(0, 0, 0, 0.1);
-  --feed-topbar-h: 3.2rem;
+  --feed-topbar-h: 2rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -1159,9 +1159,9 @@ $bp-sm: 480px;
   border-left: 2px solid var(--feed-hairline);
   border-right: 2px solid var(--feed-hairline);
   transition: top 0.25s ease, transform 0.25s ease, opacity 0.25s ease,
-    visibility 0s;
+  visibility 0s;
 
-  &.is-scrolled {
+    &.is-scrolled {
     transform: translateY(-150%);
     opacity: 0;
     visibility: hidden;
@@ -1192,7 +1192,7 @@ body:has(.feed-topbar.is-hidden) .mk-promo-wrap {
   justify-content: center;
   width: 100%;
   min-height: 54px;
-  padding: 0.85rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   box-sizing: border-box;
   background: #69e0bc;
   border: 1px solid #69e0bc;
@@ -1204,7 +1204,7 @@ body:has(.feed-topbar.is-hidden) .mk-promo-wrap {
   text-align: center;
   text-decoration: none;
   transition: background 0.2s $ease, color 0.2s $ease, border-color 0.2s $ease,
-    transform 0.15s $ease;
+  transform 0.15s $ease;
 
   @media (hover: hover) {
     &:hover {

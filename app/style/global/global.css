@@ -139,8 +139,8 @@ body:has(.feed-page) {
   gap: 0.5rem;
   padding: 0.5rem 0.75rem;
   background: var(--feed-topbar-bg);
-  backdrop-filter: blur(12px) saturate(180%);
-  -webkit-backdrop-filter: blur(12px) saturate(180%);
+  backdrop-filter: blur(1px) saturate(180%);
+  -webkit-backdrop-filter: blur(1px) saturate(180%);
   border-left: 2px solid var(--feed-hairline);
   border-right: 2px solid var(--feed-hairline);
   border-bottom: 1px solid var(--feed-hairline);
@@ -3244,7 +3244,7 @@ body:has(.subscribe-page) .feed-topbar {
 }
 :root {
   --feed-hairline: rgba(0, 0, 0, 0.1);
-  --feed-topbar-h: 3.2rem;
+  --feed-topbar-h: 2rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -4300,7 +4300,7 @@ body:has(.feed-topbar.is-hidden) .mk-promo-wrap {
   justify-content: center;
   width: 100%;
   min-height: 54px;
-  padding: 0.85rem 1.25rem;
+  padding: 0.75rem 1.25rem;
   box-sizing: border-box;
   background: #69e0bc;
   border: 1px solid #69e0bc;

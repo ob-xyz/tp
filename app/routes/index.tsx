@@ -148,7 +148,7 @@ export default function Index() {
           <FeedEmbed
             id="live"
             src="/live"
-            title="Today's Edition"
+            title="Today's top posts"
             interactive
             bordered
             hideTopBorder
