@@ -186,7 +186,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
   const [kitOpen, setKitOpen] = useState(false);
 
   const bannerVisible = reached;
-  const promoHref = `/${company}/book?credit=500`;
+  const promoHref = `/${company}/book?credit=300`;
 
   return (
     <div className="feed-page">
@@ -203,7 +203,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
       <main className="feed-stream">
         <div className={`mk-promo-wrap${scrolled ? " is-scrolled" : ""}`}>
           <Link to={promoHref} className="mk-promo">
-            Get $500 in Ad Credit when you spend $500! Get Started →
+            Get $300 in Ad Credit when you spend $300! Get Started →
           </Link>
         </div>
 
@@ -252,7 +252,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
               className="feed-banner-btn"
               onClick={() => navigate(promoHref)}
             >
-              Claim $500 Ad Credit
+              Claim $300 Ad Credit
             </button>
 
             <button
@@ -272,7 +272,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
       <MediaKit
         open={kitOpen}
         onClose={() => setKitOpen(false)}
-        ctaLabel="Claim $500 Ad Credit"
+        ctaLabel="Claim $300 Ad Credit"
         onCta={() => navigate(promoHref)}
       />
     </div>

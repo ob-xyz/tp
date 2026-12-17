@@ -28,8 +28,8 @@ import { CAMPAIGN_MAP } from "~/data/campaigns";
 
 
 const BANNER_TRIGGER = 0.85;
-const AD_CREDIT_AMOUNT = 500;
-const MIN_SPEND_FOR_CREDIT = 500;
+const AD_CREDIT_AMOUNT = 300;
+const MIN_SPEND_FOR_CREDIT = 300;
 
 const STEPS = ["Preview", "Schedule", "Confirm"] as const;
 const CATEGORIES = ["Best Fit", "Technology", "Business"] as const;
@@ -69,8 +69,8 @@ const PAYMENT_METHODS = ["Credit Card", "Insertion Order"] as const;
 
 const CREDIT_TERMS: { q: string; a: string }[] = [
   {
-    q: "How does the $500 Ad Credit work?",
-    a: "Your $500 Ad Credit is automatically applied at checkout to any campaign package of $500 or more—bringing our Weekly campaign (2 ads) from $600 down to $100, Monthly from $2,000 down to $1,500, or Quarterly from $4,800 down to $4,300.",
+    q: "How does the $300 Ad Credit work?",
+    a: "Your $300 Ad Credit is automatically applied at checkout to any campaign package of $300 or more—bringing our Weekly campaign (2 ads) from $600 down to $100, Monthly from $2,000 down to $1,500, or Quarterly from $4,800 down to $4,300.",
   },
   {
     q: "Is this a recurring discount?",
@@ -78,7 +78,7 @@ const CREDIT_TERMS: { q: string; a: string }[] = [
   },
   {
     q: "Who qualifies?",
-    a: "New advertisers booking an eligible campaign of $500 or more. Limit one $500 Ad Credit per company; cannot be combined with other offers or redeemed for cash.",
+    a: "New advertisers booking an eligible campaign of $300 or more. Limit one $300 Ad Credit per company; cannot be combined with other offers or redeemed for cash.",
   },
   {
     q: "What's included?",
@@ -991,7 +991,7 @@ export default function AdvertiserBookPage() {
           {hasCredit && (
             <section className="bk-terms" aria-labelledby="bk-terms-title">
               <h2 className="bk-label" id="bk-terms-title">
-                $500 Ad Credit · Terms
+                $300 Ad Credit · Terms
               </h2>
               <dl className="bk-terms-list">
                 {CREDIT_TERMS.map((item) => (
