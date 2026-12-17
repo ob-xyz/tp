@@ -12,7 +12,7 @@ interface FeedTopbarProps {
 export default function FeedTopbar({
   hidden = false,
   onSubscribe,
-  showSubscribe = true,
+  showSubscribe = false,
   leftContent,
 }: FeedTopbarProps) {
   return (
