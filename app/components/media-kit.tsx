@@ -1,18 +1,17 @@
 import { useEffect, useRef, useState } from "react";
 import type { PointerEvent as ReactPointerEvent } from "react";
-import { Link } from "@remix-run/react";
 
 export const MEDIA_KIT = {
   // One-liner shown above the Book button in the bottom banner
-  bannerLine: "27,400 subscribers",
+  bannerLine: "21,400 subscribers",
 
   // Only add stats you can defend. A third stat like
   // { value: "X", label: "Clicks per issue" } is more credible than open rate.
   stats: [
     { value: "8,000", label: "daily readers" },
-    { value: "27,400", label: "subscribers" },
-    { value: "3.25%", label: "CTR" },
-    { value: "16.5%", label: "CTOR" },
+    { value: "21,400", label: "subscribers" },
+    { value: "38.4%", label: "open rate" },
+    { value: "800+", label: "clicks" },
   ],
 
   // Who reads it, in one line. Leave empty to hide the line entirely.
@@ -193,7 +192,7 @@ export default function MediaKit({ open, onClose, ctaLabel, onCta }: MediaKitPro
 
         <div className="mk-body">
           <h2 id="mk-title" className="mk-title">
-            Find your next customers
+            thepoast
           </h2>
           {MEDIA_KIT.audience && <p className="mk-lede">{MEDIA_KIT.audience}</p>}
 
@@ -206,7 +205,7 @@ export default function MediaKit({ open, onClose, ctaLabel, onCta }: MediaKitPro
             ))}
           </div>
 
-          <span className="mk-label">Pricing</span>
+          {/* <span className="mk-label">Pricing</span> */}
           <ul className="mk-placements">
             {MEDIA_KIT.placements.map((p) => (
               <li key={p.name} className="mk-placement">
