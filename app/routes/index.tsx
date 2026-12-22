@@ -9,6 +9,7 @@ import type {
 
 import Altcha from "../components/altcha";
 import FeedEmbed from "../components/feed-embed";
+import FeaturedCard from "../components/featured-card";
 
 export const meta: MetaFunction = () => {
   return {
@@ -144,6 +145,10 @@ export default function Index() {
       </header>
 
       <main className="feed-stream">
+        <aside className="feed-featured" aria-label="Featured story">
+          <FeaturedCard id={3} />
+        </aside>
+
         <div className="feed-embed loaded">
           <FeedEmbed
             id="live"

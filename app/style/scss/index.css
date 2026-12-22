@@ -57,6 +57,7 @@ body:has(.feed-page) {
 }
 
 .feed-page {
+  padding-right: 8rem !important;
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
@@ -69,7 +70,6 @@ body:has(.feed-page) {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-right: 4rem !important;
 }
 @media (max-width: 600px) {
   .feed-page {
@@ -565,6 +565,56 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   .feed-page .feed-topbar {
     transition: none !important;
     animation: none !important;
+  }
+}
+/* ---------------------------------------------------------------------- */
+/*                        FEATURED CARD (CAMPAIGN #5)                      */
+/* ---------------------------------------------------------------------- */
+/* Small screens: sits at the top of the feed */
+.feed-stream {
+  position: relative;
+}
+
+.feed-featured {
+  padding: 0.75rem;
+  margin-top: -0.75rem;
+}
+
+.feed-featured-card {
+  position: relative;
+  border: 1px solid var(--feed-hairline);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.feed-featured-card iframe {
+  display: block;
+  width: 100%;
+  border: none;
+}
+
+/* Small screens: show only the top, so the live feed isn't pushed far down */
+@media (max-width: 1159px) {
+  .feed-featured {
+    max-height: 420px;
+    display: none;
+  }
+}
+.feed-featured-link {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* Wide screens: full-length right-hand column that scrolls with the page */
+@media (min-width: 1160px) {
+  .feed-featured {
+    position: absolute;
+    top: 0.75rem;
+    left: calc(100% + 1rem);
+    /* Fills the space beside the feed, up to 420px */
+    width: min(420px, 50vw - 265px);
+    padding: 0;
   }
 }
 
