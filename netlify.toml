@@ -20,7 +20,7 @@
   force = true
 
 [[redirects]]
-  from = "/test"
+  from = "/news"
   to = "https://app.thepoast.com/campaign/81a5d081-edcf-435a-8d69-a114d148b8a8/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
   status = 200
   force = true
