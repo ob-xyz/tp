@@ -1146,7 +1146,6 @@ export default function AdvertiserBookPage() {
 
       <footer className="feed-footer">
         <div className="feed-footer-links">
-          <Link to="/about">about</Link>
           <Link to="/archive">archive</Link>
           <Link to="/submit-post">submit post</Link>
           <Link to="/policies/privacy">privacy</Link>

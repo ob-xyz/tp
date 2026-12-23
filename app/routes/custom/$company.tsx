@@ -226,7 +226,6 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
           className={`feed-footer${bannerVisible ? " is-covered" : ""}`}
         >
           <div className="feed-footer-links">
-            <Link to="/about">about</Link>
             <Link to="/archive">archive</Link>
             <Link to="/submit-post">submit post</Link>
             <Link to="/policies/privacy">privacy</Link>

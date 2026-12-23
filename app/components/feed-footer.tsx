@@ -10,7 +10,6 @@ export default function FeedFooter({
   return (
     <footer className={`feed-footer${covered ? " is-covered" : ""}`}>
       <div className="feed-footer-links">
-          <Link to="/about">about</Link>
           <Link to="/archive">archive</Link>
           <Link to="/submit-post">submit post</Link>
           <Link to="/policies/privacy">privacy</Link>
