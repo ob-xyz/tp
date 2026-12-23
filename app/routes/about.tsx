@@ -184,10 +184,10 @@ export default function About() {
 
         <div className="about-cta">
           <Link
-            to="/"
+            to="/subscribe"
             className="about-btn"
           >
-            Back to thepoast
+            Subscribe
           </Link>
 
           <Link
