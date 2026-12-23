@@ -630,6 +630,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   display: block;
   width: 100%;
   border: none;
+  margin-bottom: -1.5rem;
 }
 
 /* Small screens: show only the top, so the live feed isn't pushed far down */

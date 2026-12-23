@@ -662,13 +662,14 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   position: relative;
   border: 1px solid var(--feed-hairline);
   border-radius: 16px;
-  overflow: hidden;
+  overflow: hidden;  
 }
 
 .feed-featured-card iframe {
   display: block;
   width: 100%;
   border: none;
+  margin-bottom:-1.5rem;
 }
 
 /* Small screens: show only the top, so the live feed isn't pushed far down */
