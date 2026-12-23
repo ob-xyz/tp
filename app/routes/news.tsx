@@ -5,7 +5,7 @@ import FeedTabs from "../components/feed-tabs";
 
 export const meta: MetaFunction = () => {
   return {
-    title: "Today's News",
+    title: "thepoast",
   };
 };
 
