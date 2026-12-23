@@ -191,10 +191,10 @@ export default function About() {
           </Link>
 
           <Link
-            to="/book"
+            to="/"
             className="back-btn"
           >
-            Advertise with us
+            Back to thepoast
           </Link>
         </div>
 
