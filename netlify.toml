@@ -13,12 +13,6 @@
   status = 200
   force = true
 
-[[redirects]]
-  from = "/preview"
-  to = "https://app.thepoast.com/campaign/81a5d081-edcf-435a-8d69-a114d148b8a8/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
-  status = 200
-  force = true
-
   [[redirects]]
   from = "/backup"
   to = "https://app.thepoast.com/campaign/5f419da8-9611-4d8a-b21e-449b2ba81372/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
