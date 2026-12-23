@@ -155,7 +155,7 @@ export default function About() {
           aria-labelledby="about-what"
         >
           <p className="about-text">
-            thepoast is a newsfeed you subscribe to.
+            thepoast delivers you the internet without the slop.
           </p>
         </section>
 
