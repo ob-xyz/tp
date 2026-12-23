@@ -188,7 +188,7 @@ export default function Index() {
         aria-hidden={!bannerVisible}
       >
         <div className="feed-banner-inner">
-          <div className="feed-banner-title">Get thepoast for free</div>
+          <div className="feed-banner-title">Get thepoast in your inbox</div>
 
           {!expanded ? (
             <button
