@@ -88,9 +88,9 @@ type PortalItem = {
 // The big widget at the top: the fastest way to get started.
 const FEATURED: PortalItem & { cta: string; note: string } = {
   href: "/preview",
-  title: "Explore the opportunity",
+  title: "See a preview of thepoast",
   description:
-    "For advertisers who want to see how it looks",
+    "See how ads look in thepoast.",
   icon: <BoltIcon />,
   from: "#ffb340",
   to: "#ff8a00",
@@ -102,7 +102,7 @@ const APPS: PortalItem[] = [
     {
     href: "/book",
     title: "Book an ad",
-    description: "For advertisers who want a quick placement with a defined price",
+    description: "Book a weekly, monthly, or quartly package now.",
     icon: <ChartIcon />,
     from: "#5e9bff",
     to: "#7f13a9",
@@ -110,7 +110,7 @@ const APPS: PortalItem[] = [
   {
     href: "/link",
     title: "Use an existing ad",
-    description: "For advertisers who already have creative running on social",
+    description: "Already running ads on social? Share one with us.",
     icon: <LinkIcon />,
     from: "#46d37a",
     to: "#c8b41a",
@@ -118,7 +118,7 @@ const APPS: PortalItem[] = [
   {
     href: "/partner",
     title: "Create a campaign",
-    description: "For advertisers who want to choose their schedule, goal, and budget",
+    description: "Set your schedule, goal, and budget for your next campaign.",
     icon: <MegaphoneIcon />,
     from: "#d9283d",
     to: "#fc640b",
@@ -126,7 +126,7 @@ const APPS: PortalItem[] = [
   {
     href: "/media-kit",
     title: "See our media kit",
-    description: "For advertisers who want to learn more about our audience",
+    description: "Learn more about our audience.",
     icon: <ArchiveIcon />,
     from: "#610bc9",
     to: "#e84545",
