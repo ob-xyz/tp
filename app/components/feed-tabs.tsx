@@ -3,7 +3,7 @@ import { NavLink } from "@remix-run/react";
 
 // Order here is the order on screen, left to right
 const TABS = [
-  { to: "/", label: "For you" },
+  { to: "/", label: "Feed" },
   { to: "/news", label: "News" },
 ];
 
