@@ -57,7 +57,7 @@ __export(root_exports, {
 var import_react9 = require("react"), import_react10 = require("@remix-run/react"), import_react_router_dom = require("react-router-dom");
 
 // app/style/global/global.css
-var global_default = "/build/_assets/global-5IN4ZMXW.css";
+var global_default = "/build/_assets/global-FBFZWLE5.css";
 
 // app/routes/$.tsx
 var __exports = {};
@@ -69,74 +69,51 @@ __export(__exports, {
 });
 var import_react8 = require("react");
 
-// app/components/feed-topbar.tsx
-var import_react2 = require("@remix-run/react"), import_jsx_dev_runtime2 = require("react/jsx-dev-runtime");
-function FeedTopbar({
-  hidden = !1,
-  onSubscribe,
-  showSubscribe = !1,
-  leftContent
-}) {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)("header", { className: `feed-topbar${hidden ? " is-hidden" : ""}`, children: [
-    leftContent ? /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)(
-      "div",
-      {
-        className: "feed-topbar-left",
-        style: { gridColumn: 1, justifySelf: "start", minWidth: 0 },
-        children: leftContent
-      },
-      void 0,
-      !1,
-      {
-        fileName: "app/components/feed-topbar.tsx",
-        lineNumber: 21,
-        columnNumber: 9
-      },
-      this
-    ) : null,
-    /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)(import_react2.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)(
-      "img",
-      {
-        src: "/img/tp3.png",
-        alt: "thepoast",
-        loading: "eager",
-        decoding: "async"
-      },
-      void 0,
-      !1,
-      {
-        fileName: "app/components/feed-topbar.tsx",
-        lineNumber: 30,
-        columnNumber: 9
-      },
-      this
-    ) }, void 0, !1, {
-      fileName: "app/components/feed-topbar.tsx",
-      lineNumber: 29,
-      columnNumber: 7
-    }, this),
-    showSubscribe && /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)(
-      "a",
-      {
-        className: "feed-subscribe",
-        href: "#subscribe",
-        onClick: onSubscribe,
-        children: "Subscribe"
-      },
-      void 0,
-      !1,
-      {
-        fileName: "app/components/feed-topbar.tsx",
-        lineNumber: 39,
-        columnNumber: 9
-      },
-      this
-    )
-  ] }, void 0, !0, {
-    fileName: "app/components/feed-topbar.tsx",
-    lineNumber: 19,
-    columnNumber: 5
-  }, this);
+// app/components/feed-tabs.tsx
+var import_react2 = require("@remix-run/react"), import_jsx_dev_runtime2 = require("react/jsx-dev-runtime"), TABS = [
+  { to: "/", label: "For you" },
+  { to: "/news", label: "News" }
+];
+function FeedTabs({ hidden = !1, status }) {
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)(
+    "header",
+    {
+      className: `feed-topbar${hidden ? " is-hidden" : ""}${status ? " has-status" : ""}`,
+      children: [
+        status,
+        TABS.map((tab) => /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)(
+          import_react2.NavLink,
+          {
+            to: tab.to,
+            end: !0,
+            prefetch: "intent",
+            className: ({ isActive }) => `feed-tab${isActive ? " is-active" : ""}`,
+            children: /* @__PURE__ */ (0, import_jsx_dev_runtime2.jsxDEV)("span", { className: "feed-tab-label", children: tab.label }, void 0, !1, {
+              fileName: "app/components/feed-tabs.tsx",
+              lineNumber: 31,
+              columnNumber: 11
+            }, this)
+          },
+          tab.to,
+          !1,
+          {
+            fileName: "app/components/feed-tabs.tsx",
+            lineNumber: 24,
+            columnNumber: 9
+          },
+          this
+        ))
+      ]
+    },
+    void 0,
+    !0,
+    {
+      fileName: "app/components/feed-tabs.tsx",
+      lineNumber: 17,
+      columnNumber: 5
+    },
+    this
+  );
 }
 
 // app/components/feed-footer.tsx
@@ -672,28 +649,22 @@ function useReachedEndOfPage() {
   }, []), { endRef, reached };
 }
 function NotFound() {
-  let { endRef, reached } = useReachedEndOfPage(), [forced, setForced] = (0, import_react8.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react8.useState)(!1), footerRef = (0, import_react8.useRef)(null), previousReached = (0, import_react8.useRef)(!1), bannerVisible = reached || forced;
-  return (0, import_react8.useEffect)(() => {
-    previousReached.current && !reached && (setForced(!1), setExpandBanner(!1)), previousReached.current = reached;
-  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("div", { className: "feed-page", children: [
+  let { endRef, reached } = useReachedEndOfPage();
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("div", { className: "feed-page", children: [
     /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)(
-      FeedTopbar,
+      FeedTabs,
       {
         hidden: reached,
-        onSubscribe: (event) => {
-          var _a2;
-          event.preventDefault(), setForced(!0), setExpandBanner(!0), (_a2 = footerRef.current) == null || _a2.scrollIntoView({ behavior: "smooth", block: "end" });
-        },
-        leftContent: /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("div", { className: "feed-status", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("span", { className: "status-dot" }, void 0, !1, {
+        status: /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("div", { className: "feed-status", role: "status", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("span", { className: "status-dot", "aria-hidden": "true" }, void 0, !1, {
             fileName: "app/routes/$.tsx",
-            lineNumber: 109,
+            lineNumber: 86,
             columnNumber: 13
           }, this),
           "404 Error"
         ] }, void 0, !0, {
           fileName: "app/routes/$.tsx",
-          lineNumber: 108,
+          lineNumber: 85,
           columnNumber: 11
         }, this)
       },
@@ -701,7 +672,7 @@ function NotFound() {
       !1,
       {
         fileName: "app/routes/$.tsx",
-        lineNumber: 104,
+        lineNumber: 82,
         columnNumber: 7
       },
       this
@@ -722,42 +693,38 @@ function NotFound() {
         !1,
         {
           fileName: "app/routes/$.tsx",
-          lineNumber: 117,
+          lineNumber: 94,
           columnNumber: 11
         },
         this
       ) }, void 0, !1, {
         fileName: "app/routes/$.tsx",
-        lineNumber: 116,
+        lineNumber: 93,
         columnNumber: 9
       }, this),
       /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/$.tsx",
-        lineNumber: 128,
+        lineNumber: 105,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/$.tsx",
-      lineNumber: 115,
+      lineNumber: 92,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)(FeedFooter, { covered: reached }, void 0, !1, {
       fileName: "app/routes/$.tsx",
-      lineNumber: 132,
-      columnNumber: 9
-    }, this) }, void 0, !1, {
-      fileName: "app/routes/$.tsx",
-      lineNumber: 131,
+      lineNumber: 108,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime7.jsxDEV)(FeedSubscribeBanner, { visible: reached, forceExpanded: !1 }, void 0, !1, {
       fileName: "app/routes/$.tsx",
-      lineNumber: 135,
+      lineNumber: 110,
       columnNumber: 7
     }, this)
   ] }, void 0, !0, {
     fileName: "app/routes/$.tsx",
-    lineNumber: 103,
+    lineNumber: 81,
     columnNumber: 5
   }, this);
 }
@@ -1111,12 +1078,12 @@ function getAuthHeaders(accept) {
   };
 }
 async function upstream(path, accept, timeoutMs = 7e3, attempts = 2) {
-  let headers13 = getAuthHeaders(accept), lastError;
+  let headers14 = getAuthHeaders(accept), lastError;
   for (let attempt = 0; attempt < attempts; attempt++) {
     let controller = new AbortController(), timer = setTimeout(() => controller.abort(), timeoutMs), fatal = !1;
     try {
       let res = await fetch(`${LISTMONK_BASE_URL}${path}`, {
-        headers: headers13,
+        headers: headers14,
         signal: controller.signal
       });
       if (res.status === 404)
@@ -5255,8 +5222,80 @@ __export(feeds_id_exports, {
   loader: () => loader6,
   meta: () => meta5
 });
-var import_react16 = require("react"), import_react17 = require("@remix-run/react"), import_node4 = require("@remix-run/node");
-var import_jsx_dev_runtime12 = require("react/jsx-dev-runtime"), meta5 = () => ({
+var import_react17 = require("react"), import_react18 = require("@remix-run/react"), import_node4 = require("@remix-run/node");
+
+// app/components/feed-topbar.tsx
+var import_react16 = require("@remix-run/react"), import_jsx_dev_runtime12 = require("react/jsx-dev-runtime");
+function FeedTopbar({
+  hidden = !1,
+  onSubscribe,
+  showSubscribe = !1,
+  leftContent
+}) {
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("header", { className: `feed-topbar${hidden ? " is-hidden" : ""}`, children: [
+    leftContent ? /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(
+      "div",
+      {
+        className: "feed-topbar-left",
+        style: { gridColumn: 1, justifySelf: "start", minWidth: 0 },
+        children: leftContent
+      },
+      void 0,
+      !1,
+      {
+        fileName: "app/components/feed-topbar.tsx",
+        lineNumber: 21,
+        columnNumber: 9
+      },
+      this
+    ) : null,
+    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(import_react16.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(
+      "img",
+      {
+        src: "/img/tp3.png",
+        alt: "thepoast",
+        loading: "eager",
+        decoding: "async"
+      },
+      void 0,
+      !1,
+      {
+        fileName: "app/components/feed-topbar.tsx",
+        lineNumber: 30,
+        columnNumber: 9
+      },
+      this
+    ) }, void 0, !1, {
+      fileName: "app/components/feed-topbar.tsx",
+      lineNumber: 29,
+      columnNumber: 7
+    }, this),
+    showSubscribe && /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(
+      "a",
+      {
+        className: "feed-subscribe",
+        href: "#subscribe",
+        onClick: onSubscribe,
+        children: "Subscribe"
+      },
+      void 0,
+      !1,
+      {
+        fileName: "app/components/feed-topbar.tsx",
+        lineNumber: 39,
+        columnNumber: 9
+      },
+      this
+    )
+  ] }, void 0, !0, {
+    fileName: "app/components/feed-topbar.tsx",
+    lineNumber: 19,
+    columnNumber: 5
+  }, this);
+}
+
+// app/routes/archive/feeds.$id.tsx
+var import_jsx_dev_runtime13 = require("react/jsx-dev-runtime"), meta5 = () => ({
   title: "Issue / thepoast"
 }), links5 = () => [
   { rel: "preconnect", href: "https://img.thepoast.com" },
@@ -5277,7 +5316,7 @@ function removeProfileLogo(doc) {
   });
 }
 function useStripProfileLogo(ref) {
-  (0, import_react16.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     let root = ref.current;
     if (!root)
       return;
@@ -5297,8 +5336,8 @@ function useStripProfileLogo(ref) {
   }, [ref]);
 }
 function useReachedEndOfFeed3() {
-  let endRef = (0, import_react16.useRef)(null), [reached, setReached] = (0, import_react16.useState)(!1);
-  return (0, import_react16.useEffect)(() => {
+  let endRef = (0, import_react17.useRef)(null), [reached, setReached] = (0, import_react17.useState)(!1);
+  return (0, import_react17.useEffect)(() => {
     let el = endRef.current;
     if (!el)
       return;
@@ -5319,13 +5358,13 @@ function useReachedEndOfFeed3() {
   }, []), { endRef, reached };
 }
 function ArchiveIssue() {
-  let { id } = (0, import_react17.useLoaderData)(), { endRef, reached } = useReachedEndOfFeed3(), [forced, setForced] = (0, import_react16.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react16.useState)(!1), embedRef = (0, import_react16.useRef)(null), footerRef = (0, import_react16.useRef)(null), previousReached = (0, import_react16.useRef)(!1);
+  let { id } = (0, import_react18.useLoaderData)(), { endRef, reached } = useReachedEndOfFeed3(), [forced, setForced] = (0, import_react17.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react17.useState)(!1), embedRef = (0, import_react17.useRef)(null), footerRef = (0, import_react17.useRef)(null), previousReached = (0, import_react17.useRef)(!1);
   useStripProfileLogo(embedRef);
   let bannerVisible = reached || forced;
-  return (0, import_react16.useEffect)(() => {
+  return (0, import_react17.useEffect)(() => {
     previousReached.current && !reached && (setForced(!1), setExpandBanner(!1)), previousReached.current = reached;
-  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("div", { className: "feed-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(
+  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { className: "feed-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(
       FeedTopbar,
       {
         hidden: reached,
@@ -5343,8 +5382,8 @@ function ArchiveIssue() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("main", { className: "feed-stream", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("div", { ref: embedRef, className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("main", { className: "feed-stream", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { ref: embedRef, className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(
         feed_embed_default,
         {
           id,
@@ -5368,7 +5407,7 @@ function ArchiveIssue() {
         lineNumber: 187,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/archive/feeds.$id.tsx",
         lineNumber: 200,
         columnNumber: 9
@@ -5378,7 +5417,7 @@ function ArchiveIssue() {
       lineNumber: 186,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/archive/feeds.$id.tsx",
       lineNumber: 204,
       columnNumber: 9
@@ -5387,7 +5426,7 @@ function ArchiveIssue() {
       lineNumber: 203,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(
       FeedSubscribeBanner,
       {
         visible: bannerVisible,
@@ -5409,20 +5448,20 @@ function ArchiveIssue() {
   }, this);
 }
 function CatchBoundary4() {
-  let caught = (0, import_react17.useCatch)();
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("div", { className: "feed-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(FeedTopbar, { showSubscribe: !1 }, void 0, !1, {
+  let caught = (0, import_react18.useCatch)();
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { className: "feed-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(FeedTopbar, { showSubscribe: !1 }, void 0, !1, {
       fileName: "app/routes/archive/feeds.$id.tsx",
       lineNumber: 223,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("main", { className: "feed-stream", children: /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("section", { className: "feeds-empty", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("p", { children: caught.status === 400 ? "That issue link doesn't look right." : "This issue isn't available right now." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("main", { className: "feed-stream", children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("section", { className: "feeds-empty", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("p", { children: caught.status === 400 ? "That issue link doesn't look right." : "This issue isn't available right now." }, void 0, !1, {
         fileName: "app/routes/archive/feeds.$id.tsx",
         lineNumber: 227,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(import_react17.Link, { to: "/archive", children: "\u2190 Back to the archive" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(import_react18.Link, { to: "/archive", children: "\u2190 Back to the archive" }, void 0, !1, {
         fileName: "app/routes/archive/feeds.$id.tsx",
         lineNumber: 233,
         columnNumber: 13
@@ -5440,7 +5479,7 @@ function CatchBoundary4() {
       lineNumber: 225,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime12.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/archive/feeds.$id.tsx",
       lineNumber: 238,
       columnNumber: 7
@@ -5525,26 +5564,26 @@ __export(privacy_exports, {
 var showscroll_default = "/build/_assets/showscroll-FNF7IES6.css";
 
 // app/components/legal-page.tsx
-var import_react18 = require("@remix-run/react"), import_react19 = require("react");
+var import_react19 = require("@remix-run/react"), import_react20 = require("react");
 
-// public/img/tp3.png
-var tp3_default = "/build/_assets/tp3-F3YVXJTL.png";
+// public/img/tp.png
+var tp_default = "/build/_assets/tp-AMW7IQ4E.png";
 
 // app/components/legal-page.tsx
-var import_jsx_dev_runtime13 = require("react/jsx-dev-runtime");
+var import_jsx_dev_runtime14 = require("react/jsx-dev-runtime");
 function LegalPage({
   title,
   effective,
   toc: toc3,
   children
 }) {
-  let [showStickyNav, setShowStickyNav] = (0, import_react19.useState)(!1);
-  return (0, import_react19.useEffect)(() => {
+  let [showStickyNav, setShowStickyNav] = (0, import_react20.useState)(!1);
+  return (0, import_react20.useEffect)(() => {
     let handleScroll = () => setShowStickyNav(window.scrollY > 50);
     return handleScroll(), window.addEventListener("scroll", handleScroll, { passive: !0 }), () => window.removeEventListener("scroll", handleScroll);
-  }, []), /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { className: "content-privacy", id: "top-of-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("div", { className: `sticky-nav${showStickyNav ? " visible" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(import_react18.Link, { className: "sticky-logo", to: "/", "aria-label": "The Poast home", children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("img", { src: tp3_default, alt: "The Poast", loading: "lazy", decoding: "async" }, void 0, !1, {
+  }, []), /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("div", { className: "content-privacy", id: "top-of-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("div", { className: `sticky-nav${showStickyNav ? " visible" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)(import_react19.Link, { className: "sticky-logo", to: "/", "aria-label": "The Poast home", children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("img", { src: tp_default, alt: "The Poast", loading: "lazy", decoding: "async" }, void 0, !1, {
         fileName: "app/components/legal-page.tsx",
         lineNumber: 35,
         columnNumber: 11
@@ -5553,7 +5592,7 @@ function LegalPage({
         lineNumber: 34,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(import_react18.Link, { to: "/subscribe", className: "sticky-subscribe", children: "Subscribe" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)(import_react19.Link, { to: "/subscribe", className: "sticky-subscribe", children: "Subscribe" }, void 0, !1, {
         fileName: "app/components/legal-page.tsx",
         lineNumber: 37,
         columnNumber: 9
@@ -5563,28 +5602,19 @@ function LegalPage({
       lineNumber: 33,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(import_react18.Link, { to: "/", className: "logo", "aria-label": "The Poast home", children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("img", { src: tp3_default, alt: "The Poast Logo" }, void 0, !1, {
-      fileName: "app/components/legal-page.tsx",
-      lineNumber: 43,
-      columnNumber: 9
-    }, this) }, void 0, !1, {
-      fileName: "app/components/legal-page.tsx",
-      lineNumber: 42,
-      columnNumber: 7
-    }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("main", { className: "content-privacy2", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("h2", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("span", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("main", { className: "content-privacy2", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h2", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("span", { children: [
           title,
           "."
         ] }, void 0, !0, {
           fileName: "app/components/legal-page.tsx",
-          lineNumber: 48,
+          lineNumber: 44,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("br", {}, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("br", {}, void 0, !1, {
           fileName: "app/components/legal-page.tsx",
-          lineNumber: 49,
+          lineNumber: 45,
           columnNumber: 11
         }, this),
         "Effective: ",
@@ -5592,42 +5622,42 @@ function LegalPage({
         "."
       ] }, void 0, !0, {
         fileName: "app/components/legal-page.tsx",
-        lineNumber: 47,
+        lineNumber: 43,
         columnNumber: 9
       }, this),
-      toc3 && toc3.length > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("nav", { className: "legal-toc", "aria-label": "On this page", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("p", { className: "legal-toc-label", children: "On this page" }, void 0, !1, {
+      toc3 && toc3.length > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("nav", { className: "legal-toc", "aria-label": "On this page", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { className: "legal-toc-label", children: "On this page" }, void 0, !1, {
           fileName: "app/components/legal-page.tsx",
-          lineNumber: 55,
+          lineNumber: 51,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("ol", { children: toc3.map((item) => /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)("a", { href: `#${item.id}`, children: item.label }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ol", { children: toc3.map((item) => /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("a", { href: `#${item.id}`, children: item.label }, void 0, !1, {
           fileName: "app/components/legal-page.tsx",
-          lineNumber: 59,
+          lineNumber: 55,
           columnNumber: 19
         }, this) }, item.id, !1, {
           fileName: "app/components/legal-page.tsx",
-          lineNumber: 58,
+          lineNumber: 54,
           columnNumber: 17
         }, this)) }, void 0, !1, {
           fileName: "app/components/legal-page.tsx",
-          lineNumber: 56,
+          lineNumber: 52,
           columnNumber: 13
         }, this)
       ] }, void 0, !0, {
         fileName: "app/components/legal-page.tsx",
-        lineNumber: 54,
+        lineNumber: 50,
         columnNumber: 11
       }, this),
       children,
-      /* @__PURE__ */ (0, import_jsx_dev_runtime13.jsxDEV)(import_react18.Link, { className: "legal-top", to: "/", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)(import_react19.Link, { className: "legal-top", to: "/", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/components/legal-page.tsx",
-        lineNumber: 68,
+        lineNumber: 64,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/components/legal-page.tsx",
-      lineNumber: 46,
+      lineNumber: 42,
       columnNumber: 7
     }, this)
   ] }, void 0, !0, {
@@ -5638,7 +5668,7 @@ function LegalPage({
 }
 
 // app/routes/policies/privacy.tsx
-var import_jsx_dev_runtime14 = require("react/jsx-dev-runtime"), links6 = () => [
+var import_jsx_dev_runtime15 = require("react/jsx-dev-runtime"), links6 = () => [
   { rel: "stylesheet", href: showscroll_default }
 ], meta6 = () => ({
   title: "Privacy / thepoast",
@@ -5649,29 +5679,29 @@ var import_jsx_dev_runtime14 = require("react/jsx-dev-runtime"), links6 = () => 
   { id: "use", label: "How we use your information" }
 ];
 function Privacy() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)(LegalPage, { title: "Privacy Policy", effective: "April 5, 2025", toc, children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { id: "top-of-page", children: "thepoast respects your privacy and values your trust. This Privacy Policy (\u201CPolicy\u201D) describes how we collect and use your information and explains your rights and options. This Policy applies to these services (which we call the \u201CServices\u201D in this Policy):" }, void 0, !1, {
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(LegalPage, { title: "Privacy Policy", effective: "April 5, 2025", toc, children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { id: "top-of-page", children: "thepoast respects your privacy and values your trust. This Privacy Policy (\u201CPolicy\u201D) describes how we collect and use your information and explains your rights and options. This Policy applies to these services (which we call the \u201CServices\u201D in this Policy):" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 24,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "websites, thepoast Store, paid products" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "websites, thepoast Store, paid products" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 31,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "newsletters and other disseminated content" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "newsletters and other disseminated content" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 32,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "merchandise, mobile apps and related social media pages" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "merchandise, mobile apps and related social media pages" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 33,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "anywhere else we gather information about you and refer to this Policy." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "anywhere else we gather information about you and refer to this Policy." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 34,
         columnNumber: 9
@@ -5681,33 +5711,33 @@ function Privacy() {
       lineNumber: 30,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "This Policy is grouped into these sections:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "This Policy is grouped into these sections:" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 37,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "about us and this Policy;" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "about us and this Policy;" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 39,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "information we collect;" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "information we collect;" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 40,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "how we use information, including for advertising purposes;" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "how we use information, including for advertising purposes;" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 41,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "when we disclose information to other parties, including for advertising purposes; and" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "when we disclose information to other parties, including for advertising purposes; and" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 42,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "your rights and how to exercise them." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "your rights and how to exercise them." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 43,
         columnNumber: 9
@@ -5717,10 +5747,10 @@ function Privacy() {
       lineNumber: 38,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: [
       "We encourage you to read this Policy carefully. If you have questions, please contact us at",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 49,
         columnNumber: 9
@@ -5731,56 +5761,56 @@ function Privacy() {
       lineNumber: 46,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h3", { className: "section-title", id: "about", children: "1. About This Policy And Us" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h3", { className: "section-title", id: "about", children: "1. About This Policy And Us" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 53,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(a) Who we are" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(a) Who we are" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 55,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "thepoast, Inc. (\u201Cthepoast,\u201D \u201Cwe\u201D, \u201Cour\u201D or \u201Cus\u201D) operates the Services. This Policy supplements and is governed by our Terms of Service (\u201CTerms\u201D). Capitalized terms used but not defined in this Policy are defined in our Terms. The Terms describe how the Services work in general and its conditions and requirements of use." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "thepoast, Inc. (\u201Cthepoast,\u201D \u201Cwe\u201D, \u201Cour\u201D or \u201Cus\u201D) operates the Services. This Policy supplements and is governed by our Terms of Service (\u201CTerms\u201D). Capitalized terms used but not defined in this Policy are defined in our Terms. The Terms describe how the Services work in general and its conditions and requirements of use." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 56,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(b) When this Policy applies" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(b) When this Policy applies" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 64,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "This Policy applies when you use the Services, effective as of the Last Updated date above. By using or accessing the Services, you signify that you have read, understand and agree to be bound by this Policy and the Terms." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "This Policy applies when you use the Services, effective as of the Last Updated date above. By using or accessing the Services, you signify that you have read, understand and agree to be bound by this Policy and the Terms." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 65,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "Because the Services change often, this Policy may change over time. Anytime we modify the Policy, we will post a revised version on the Services and update the Last Updated date above. If you have given us your contact information, we will notify you before any material changes take effect, so you have time to review them." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "Because the Services change often, this Policy may change over time. Anytime we modify the Policy, we will post a revised version on the Services and update the Last Updated date above. If you have given us your contact information, we will notify you before any material changes take effect, so you have time to review them." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 71,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "Certain parts of the Services work differently, and some information falls outside this Policy:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "Certain parts of the Services work differently, and some information falls outside this Policy:" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 78,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Certain parts of the Services may have additional terms and privacy disclosures that supplement this Policy." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Certain parts of the Services may have additional terms and privacy disclosures that supplement this Policy." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 83,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "The Services may contain links to and from third-party websites and services. This Policy doesn\u2019t apply to outside of our Services. See Third Party Services to learn more." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "The Services may contain links to and from third-party websites and services. This Policy doesn\u2019t apply to outside of our Services. See Third Party Services to learn more." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 84,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: [
         "If you are a current or former employee or contractor of ours, this Policy does not apply to you. You may contact us about your privacy practices and rights at",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 89,
           columnNumber: 11
@@ -5791,7 +5821,7 @@ function Privacy() {
         lineNumber: 85,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "If we receive your information in our role as a service provider to another business, our agreement with that business governs our use of your information. We will refer any questions or concerns of yours to that business." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "If we receive your information in our role as a service provider to another business, our agreement with that business governs our use of your information. We will refer any questions or concerns of yours to that business." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 91,
         columnNumber: 9
@@ -5801,15 +5831,15 @@ function Privacy() {
       lineNumber: 82,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(c) Location-specific sections" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(c) Location-specific sections" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 94,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: [
       "The Services operates from the United States, but this Policy applies worldwide. Our practices generally do not differ based on your location, but your rights and choices depend in part on the law where you live. For example, you may have rights under: (1) \u201CGDPR\u201D:",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "THE EU GENERAL DATA PROTECTION REGULATION (EU) 2016/679, AND THE UK GENERAL DATA PROTECTION REGULATION (UK GDPR) AS TAILORED BY THE DATA PROTECTION ACT 2018" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "THE EU GENERAL DATA PROTECTION REGULATION (EU) 2016/679, AND THE UK GENERAL DATA PROTECTION REGULATION (UK GDPR) AS TAILORED BY THE DATA PROTECTION ACT 2018" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 100,
         columnNumber: 9
@@ -5820,28 +5850,28 @@ function Privacy() {
       lineNumber: 95,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "As a result, certain sections of this Policy apply to you only if you reside in a particular location:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "As a result, certain sections of this Policy apply to you only if you reside in a particular location:" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 107,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Residents of jurisdictions where GDPR applies \u2013 such as U.K., EU and Swiss residents \u2013 should consult the Rights under GDPR and International Data Transfers sections." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Residents of jurisdictions where GDPR applies \u2013 such as U.K., EU and Swiss residents \u2013 should consult the Rights under GDPR and International Data Transfers sections." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 112,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Residents of Mexico should consult the Aviso de Privacidad addendum." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Residents of Mexico should consult the Aviso de Privacidad addendum." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 113,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Canadian residents should consult the Canadian users section." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Canadian residents should consult the Canadian users section." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 114,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "California residents should consult the Rights under California law section. If you reside in a U.S. jurisdiction that has enacted a data privacy law similar to CCPA or GDPR, we extend the same rights CCPA grants to California residents to you, except where we specify otherwise." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "California residents should consult the Rights under California law section. If you reside in a U.S. jurisdiction that has enacted a data privacy law similar to CCPA or GDPR, we extend the same rights CCPA grants to California residents to you, except where we specify otherwise." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 115,
         columnNumber: 9
@@ -5851,10 +5881,10 @@ function Privacy() {
       lineNumber: 111,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: [
       "If those sections apply to you, they override any contrary descriptions elsewhere in the Policy as they relate to you. Please contact us at",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 120,
         columnNumber: 9
@@ -5866,43 +5896,43 @@ function Privacy() {
       lineNumber: 117,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h3", { className: "section-title", id: "collect", children: "2. Information We Collect" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h3", { className: "section-title", id: "collect", children: "2. Information We Collect" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 125,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(a) Information you provide" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(a) Information you provide" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 127,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "You may use the Services without providing any information about yourself. However, to use some aspects of the Services, we will need information about you, such as if you:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "You may use the Services without providing any information about yourself. However, to use some aspects of the Services, we will need information about you, such as if you:" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 128,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Purchase our Offerings or services" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Purchase our Offerings or services" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 134,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Contact or communicate with us" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Contact or communicate with us" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 135,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Subscribe or opt-in to our newsletters, alerts, or other communications" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Subscribe or opt-in to our newsletters, alerts, or other communications" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 136,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Participate in a contest or promotion or redeem a prize" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Participate in a contest or promotion or redeem a prize" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 137,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Information you provide may include your name or email address (\u201Cpersonal identifiers\u201D)." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Information you provide may include your name or email address (\u201Cpersonal identifiers\u201D)." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 138,
         columnNumber: 9
@@ -5912,12 +5942,12 @@ function Privacy() {
       lineNumber: 133,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "We generally don\u2019t collect (or want!) your sensitive information, and we strive to limit the amount of sensitive personal information we collect." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "We generally don\u2019t collect (or want!) your sensitive information, and we strive to limit the amount of sensitive personal information we collect." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 140,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "For instance, if you make a purchase through our Services, your payment information, like your full credit card number and any payment-related security information, is only collected and processed by our payment processor." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "For instance, if you make a purchase through our Services, your payment information, like your full credit card number and any payment-related security information, is only collected and processed by our payment processor." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 145,
       columnNumber: 9
@@ -5926,33 +5956,33 @@ function Privacy() {
       lineNumber: 144,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "In the event you provide sensitive personal information to us, we use it only for our operational business purposes, and we do not disclose it to others for any other purpose." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "In the event you provide sensitive personal information to us, we use it only for our operational business purposes, and we do not disclose it to others for any other purpose." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 147,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(b) Information collected when you use the Services" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(b) Information collected when you use the Services" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 153,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "As you use the Services, cookies and other technology we use will generate technical data about which features you use, how you use them and the devices you use to access our services. This information may include:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "As you use the Services, cookies and other technology we use will generate technical data about which features you use, how you use them and the devices you use to access our services. This information may include:" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 154,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "\u201CCommercial Information\u201D about your orders of Offerings or other products or services from us and interactions with thepoast Store products." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "\u201CCommercial Information\u201D about your orders of Offerings or other products or services from us and interactions with thepoast Store products." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 161,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "\u201CDevice Information\u201D related to the device you use to interact with the Services, such as your device\u2019s IP address, advertising IDs (resettable, random numbers, such as the device\u2019s Apple IDFA or Android Advertising ID), its browser and operating system, its internet service provider, and its configuration." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "\u201CDevice Information\u201D related to the device you use to interact with the Services, such as your device\u2019s IP address, advertising IDs (resettable, random numbers, such as the device\u2019s Apple IDFA or Android Advertising ID), its browser and operating system, its internet service provider, and its configuration." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 162,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "\u201CInternet Activity\u201D related to your use of the Services, such as the pages you visit, the sites you use before or after visiting ours, your actions within the Services, the content or advertisements you interact with, general geolocation information, time stamps and performance logs and reports." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "\u201CInternet Activity\u201D related to your use of the Services, such as the pages you visit, the sites you use before or after visiting ours, your actions within the Services, the content or advertisements you interact with, general geolocation information, time stamps and performance logs and reports." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 163,
         columnNumber: 9
@@ -5962,13 +5992,13 @@ function Privacy() {
       lineNumber: 160,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("div", { className: "legal-callout", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { className: "legal-callout-title", children: "Managing cookies and similar technologies" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "legal-callout", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "legal-callout-title", children: "Managing cookies and similar technologies" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 167,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "WHEN YOU FIRST VISIT OUR SERVICES, AND PERIODICALLY THEREAFTER, YOU WILL BE PRESENTED WITH A COOKIE BANNER PROVIDING YOU WITH INFORMATION ABOUT THE COOKIES AND SIMILAR TRACKING TECHNOLOGIES WE USE. FOR COOKIES THAT ARE NOT STRICTLY NECESSARY FOR THE FUNCTIONING OF OUR SERVICES, WE WILL REQUEST YOUR EXPLICIT CONSENT BEFORE PLACING THEM ON YOUR DEVICE. OUR COOKIE BANNER ALLOWS YOU TO:" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "WHEN YOU FIRST VISIT OUR SERVICES, AND PERIODICALLY THEREAFTER, YOU WILL BE PRESENTED WITH A COOKIE BANNER PROVIDING YOU WITH INFORMATION ABOUT THE COOKIES AND SIMILAR TRACKING TECHNOLOGIES WE USE. FOR COOKIES THAT ARE NOT STRICTLY NECESSARY FOR THE FUNCTIONING OF OUR SERVICES, WE WILL REQUEST YOUR EXPLICIT CONSENT BEFORE PLACING THEM ON YOUR DEVICE. OUR COOKIE BANNER ALLOWS YOU TO:" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 169,
         columnNumber: 11
@@ -5977,8 +6007,8 @@ function Privacy() {
         lineNumber: 168,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "ACCEPT ALL COOKIES;" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "ACCEPT ALL COOKIES;" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 179,
           columnNumber: 15
@@ -5987,7 +6017,7 @@ function Privacy() {
           lineNumber: 179,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "REJECT ALL NON-ESSENTIAL COOKIES; OR" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "REJECT ALL NON-ESSENTIAL COOKIES; OR" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 180,
           columnNumber: 15
@@ -5996,7 +6026,7 @@ function Privacy() {
           lineNumber: 180,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "CUSTOMIZE YOUR PREFERENCES AND CONSENT TO SPECIFIC CATEGORIES OF COOKIES." }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "CUSTOMIZE YOUR PREFERENCES AND CONSENT TO SPECIFIC CATEGORIES OF COOKIES." }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 181,
           columnNumber: 15
@@ -6010,7 +6040,7 @@ function Privacy() {
         lineNumber: 178,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "PREFERENCES FOR NON-ESSENTIAL COOKIES ARE NOT PRE-SELECTED. YOU CAN WITHDRAW OR CHANGE YOUR CONSENT AT ANY TIME." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "PREFERENCES FOR NON-ESSENTIAL COOKIES ARE NOT PRE-SELECTED. YOU CAN WITHDRAW OR CHANGE YOUR CONSENT AT ANY TIME." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 184,
         columnNumber: 11
@@ -6024,48 +6054,48 @@ function Privacy() {
       lineNumber: 166,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(c) Information we generate" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(c) Information we generate" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 191,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "We infer new information from other data we collect, including using automated means to generate information about your likely preferences or other characteristics (\u201Cinferences\u201D)." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "We infer new information from other data we collect, including using automated means to generate information about your likely preferences or other characteristics (\u201Cinferences\u201D)." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 192,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h3", { className: "section-title", id: "use", children: "3. How We Use Your Information" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h3", { className: "section-title", id: "use", children: "3. How We Use Your Information" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 199,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "We use each of the categories of personal information described above for the following business and commercial purposes. The activities below can involve outside companies, agents or contractors (\u201Cservice providers\u201D) to whom we disclose your information for these purposes (discussed further below in Section 4)." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "We use each of the categories of personal information described above for the following business and commercial purposes. The activities below can involve outside companies, agents or contractors (\u201Cservice providers\u201D) to whom we disclose your information for these purposes (discussed further below in Section 4)." }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 200,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(a) To provide our content, services and products to you" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(a) To provide our content, services and products to you" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 208,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Deliver content you request" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Deliver content you request" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 210,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Provide you with customer support and respond to your requests" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Provide you with customer support and respond to your requests" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 211,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Complete your orders" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Complete your orders" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 212,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Communicate with you about our services" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Communicate with you about our services" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 213,
         columnNumber: 9
@@ -6075,18 +6105,18 @@ function Privacy() {
       lineNumber: 209,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(b) To manage your subscriptions or fulfill product orders" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(b) To manage your subscriptions or fulfill product orders" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 216,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Manage your content subscriptions" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Manage your content subscriptions" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 218,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Deliver and process payments for Offerings you order" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Deliver and process payments for Offerings you order" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 219,
         columnNumber: 9
@@ -6096,23 +6126,23 @@ function Privacy() {
       lineNumber: 217,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(c) To improve our services and develop new ones" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(c) To improve our services and develop new ones" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 222,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Administer focus groups, market studies and surveys" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Administer focus groups, market studies and surveys" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 224,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Review interactions with customer teams to improve our quality of service" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Review interactions with customer teams to improve our quality of service" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 225,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Develop new content and services" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Develop new content and services" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 226,
         columnNumber: 9
@@ -6122,33 +6152,33 @@ function Privacy() {
       lineNumber: 223,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(d) To allow personalized ads and create audiences for third-party advertisers" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(d) To allow personalized ads and create audiences for third-party advertisers" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 229,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Administer sweepstakes, contests, discounts or other offers" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Administer sweepstakes, contests, discounts or other offers" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 231,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Gather data and work with third parties to show you personalized ads on behalf of advertisers" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Gather data and work with third parties to show you personalized ads on behalf of advertisers" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 232,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Perform and measure the effectiveness of advertising campaigns on our services and marketing campaigns off of the Services" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Perform and measure the effectiveness of advertising campaigns on our services and marketing campaigns off of the Services" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 233,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Communicate with you about products or services that we believe may interest you" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Communicate with you about products or services that we believe may interest you" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 234,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("i", { children: "OUR PERSONALIZED ADVERTISING ACTIVITIES RELY ON YOUR PRIOR CONSENT FOR THE USE OF RELEVANT COOKIES AND TRACKING TECHNOLOGIES, AND FOR THE SHARING OF YOUR INFORMATION WITH ADVERTISING PARTNERS FOR THESE PURPOSES." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("i", { children: "OUR PERSONALIZED ADVERTISING ACTIVITIES RELY ON YOUR PRIOR CONSENT FOR THE USE OF RELEVANT COOKIES AND TRACKING TECHNOLOGIES, AND FOR THE SHARING OF YOUR INFORMATION WITH ADVERTISING PARTNERS FOR THESE PURPOSES." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 236,
         columnNumber: 11
@@ -6162,23 +6192,23 @@ function Privacy() {
       lineNumber: 230,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(e) To prevent, detect and fight fraud and other illegal or unauthorized activities" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(e) To prevent, detect and fight fraud and other illegal or unauthorized activities" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 245,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Find and address ongoing, suspected or alleged violations of our Terms" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Find and address ongoing, suspected or alleged violations of our Terms" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 247,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Retain data related to violations of our Terms to prevent against recurrences" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Retain data related to violations of our Terms to prevent against recurrences" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 248,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Enforce or exercise our rights; for example, those in our Terms" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Enforce or exercise our rights; for example, those in our Terms" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 249,
         columnNumber: 9
@@ -6188,18 +6218,18 @@ function Privacy() {
       lineNumber: 246,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(f) To create broader findings with aggregate and deidentified data" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(f) To create broader findings with aggregate and deidentified data" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 252,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Aggregate or deidentify information so that it can no longer identify you, as defined under applicable laws." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Aggregate or deidentify information so that it can no longer identify you, as defined under applicable laws." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 254,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Better understand and represent our users using deidentified data, such as to measure ad performance, create advertising interest-based segments or compile survey results." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Better understand and represent our users using deidentified data, such as to measure ad performance, create advertising interest-based segments or compile survey results." }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 255,
         columnNumber: 9
@@ -6209,23 +6239,23 @@ function Privacy() {
       lineNumber: 253,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(g) To ensure legal compliance" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(g) To ensure legal compliance" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 258,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Verify copyright or IP claims" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Verify copyright or IP claims" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 260,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Comply with legal requirements" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Comply with legal requirements" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 261,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: "Assist law enforcement" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: "Assist law enforcement" }, void 0, !1, {
         fileName: "app/routes/policies/privacy.tsx",
         lineNumber: 262,
         columnNumber: 9
@@ -6235,19 +6265,19 @@ function Privacy() {
       lineNumber: 259,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("h4", { className: "sub-title", children: "(h) Purposes" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h4", { className: "sub-title", children: "(h) Purposes" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 265,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("p", { children: "We rely on the following purposes to collect and use your information as described in this Policy:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { children: "We rely on the following purposes to collect and use your information as described in this Policy:" }, void 0, !1, {
       fileName: "app/routes/policies/privacy.tsx",
       lineNumber: 266,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("u", { children: "Commercial purposes" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("u", { children: "Commercial purposes" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 271,
           columnNumber: 13
@@ -6258,8 +6288,8 @@ function Privacy() {
         lineNumber: 271,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("u", { children: "Business purposes" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("u", { children: "Business purposes" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 272,
           columnNumber: 13
@@ -6270,8 +6300,8 @@ function Privacy() {
         lineNumber: 272,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("u", { children: "Comply with applicable laws and regulations" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("u", { children: "Comply with applicable laws and regulations" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 273,
           columnNumber: 13
@@ -6282,15 +6312,15 @@ function Privacy() {
         lineNumber: 273,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("u", { children: "Consent" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("u", { children: "Consent" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 275,
           columnNumber: 11
         }, this),
         ": From time to time, we may ask for your consent to collect specific information, such as your precise geolocation, or use your information for certain specific reasons, like providing your email address or phone number for direct marketing purposes, or for the use of certain types of cookies for personalized advertising. In general, you may withdraw your consent by changing your settings (such as browser or device settings) or following instructions provided with information we send you on a consent basis (such as clicking \u2018unsubscribe\u2019 in any email we send you). You may always withdraw your consent at any time \u2013 just contact us at",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime14.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
           fileName: "app/routes/policies/privacy.tsx",
           lineNumber: 285,
           columnNumber: 11
@@ -6324,14 +6354,14 @@ __export(company_exports, {
   loader: () => loader8,
   meta: () => meta7
 });
-var import_react22 = require("react"), import_react23 = require("@remix-run/react"), import_node5 = require("@remix-run/node");
+var import_react23 = require("react"), import_react24 = require("@remix-run/react"), import_node5 = require("@remix-run/node");
 
 // app/components/ad-results.tsx
-var import_react20 = require("react"), import_react21 = require("@remix-run/react");
-var import_jsx_dev_runtime15 = require("react/jsx-dev-runtime"), BANNER_TRIGGER5 = 0.85, STEPS3 = ["Schedule", "Confirm"];
+var import_react21 = require("react"), import_react22 = require("@remix-run/react");
+var import_jsx_dev_runtime16 = require("react/jsx-dev-runtime"), BANNER_TRIGGER5 = 0.85, STEPS3 = ["Schedule", "Confirm"];
 function useReachedEndOfFeed4() {
-  let endRef = (0, import_react20.useRef)(null), [reached, setReached] = (0, import_react20.useState)(!1);
-  return (0, import_react20.useEffect)(() => {
+  let endRef = (0, import_react21.useRef)(null), [reached, setReached] = (0, import_react21.useState)(!1);
+  return (0, import_react21.useEffect)(() => {
     let el = endRef.current;
     if (!el)
       return;
@@ -6350,7 +6380,7 @@ function useReachedEndOfFeed4() {
   }, []), { endRef, reached };
 }
 function CalendarIcon3() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
     "svg",
     {
       className: "bk-date-icon",
@@ -6364,12 +6394,12 @@ function CalendarIcon3() {
       strokeLinejoin: "round",
       "aria-hidden": "true",
       children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("rect", { x: "3", y: "4.5", width: "18", height: "16.5", rx: "3" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("rect", { x: "3", y: "4.5", width: "18", height: "16.5", rx: "3" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 91,
           columnNumber: 7
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("path", { d: "M3 9.5h18M8 2.5v4M16 2.5v4" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("path", { d: "M3 9.5h18M8 2.5v4M16 2.5v4" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 92,
           columnNumber: 7
@@ -6387,7 +6417,7 @@ function CalendarIcon3() {
   );
 }
 function CheckIcon3() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
     "svg",
     {
       width: "14",
@@ -6399,7 +6429,7 @@ function CheckIcon3() {
       strokeLinecap: "round",
       strokeLinejoin: "round",
       "aria-hidden": "true",
-      children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("path", { d: "M5 12.5l4.5 4.5L19 7.5" }, void 0, !1, {
+      children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("path", { d: "M5 12.5l4.5 4.5L19 7.5" }, void 0, !1, {
         fileName: "app/components/ad-results.tsx",
         lineNumber: 110,
         columnNumber: 7
@@ -6423,7 +6453,7 @@ function Segmented3({
   onChange
 }) {
   let index = Math.max(0, (rawOptions ?? options).indexOf(value));
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
     "div",
     {
       className: `bk-seg is-${options.length}`,
@@ -6431,14 +6461,14 @@ function Segmented3({
       "aria-label": label,
       style: { "--bk-i": index, "--bk-n": options.length },
       children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-seg-thumb", "aria-hidden": "true" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-seg-thumb", "aria-hidden": "true" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 138,
           columnNumber: 7
         }, this),
         options.map((option, i) => {
           let rawValue = rawOptions ? rawOptions[i] : option, isActive = rawValue === value;
-          return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+          return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
             "button",
             {
               type: "button",
@@ -6470,8 +6500,8 @@ function Segmented3({
   );
 }
 function AdResults({ data }) {
-  let { slug, name, runs, currentId, latestId, totals, defaultPlacement } = data, actionData = (0, import_react21.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, { endRef, reached } = useReachedEndOfFeed4(), isSubmitting = (0, import_react21.useNavigation)().state === "submitting", run = runs.find((r) => runKey(r) === currentId) ?? runs[0], stats = run.stats, isLatest = currentId === latestId, previewOn = run.showPreview !== !1, latest = runs.find((r) => runKey(r) === latestId) ?? runs[0], [booking, setBooking] = (0, import_react20.useState)(!1), [step, setStep] = (0, import_react20.useState)(1), [startDate, setStartDate] = (0, import_react20.useState)(""), [placement, setPlacement] = (0, import_react20.useState)(defaultPlacement), [paymentMethod, setPaymentMethod] = (0, import_react20.useState)("Credit Card"), [creative, setCreative] = (0, import_react20.useState)("Same ad"), [notes, setNotes] = (0, import_react20.useState)(""), [stepError, setStepError] = (0, import_react20.useState)(""), [minDate, setMinDate] = (0, import_react20.useState)(""), flowRef = (0, import_react20.useRef)(null);
-  (0, import_react20.useEffect)(() => {
+  let { slug, name, runs, currentId, latestId, totals, defaultPlacement } = data, actionData = (0, import_react22.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, { endRef, reached } = useReachedEndOfFeed4(), isSubmitting = (0, import_react22.useNavigation)().state === "submitting", run = runs.find((r) => runKey(r) === currentId) ?? runs[0], stats = run.stats, isLatest = currentId === latestId, previewOn = run.showPreview !== !1, latest = runs.find((r) => runKey(r) === latestId) ?? runs[0], [booking, setBooking] = (0, import_react21.useState)(!1), [step, setStep] = (0, import_react21.useState)(1), [startDate, setStartDate] = (0, import_react21.useState)(""), [placement, setPlacement] = (0, import_react21.useState)(defaultPlacement), [paymentMethod, setPaymentMethod] = (0, import_react21.useState)("Credit Card"), [creative, setCreative] = (0, import_react21.useState)("Same ad"), [notes, setNotes] = (0, import_react21.useState)(""), [stepError, setStepError] = (0, import_react21.useState)(""), [minDate, setMinDate] = (0, import_react21.useState)(""), flowRef = (0, import_react21.useRef)(null);
+  (0, import_react21.useEffect)(() => {
     let d = /* @__PURE__ */ new Date(), pad = (n) => String(n).padStart(2, "0");
     setMinDate(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
   }, []);
@@ -6503,13 +6533,13 @@ function AdResults({ data }) {
     { label: "Payment Method", value: paymentMethod },
     { label: "Ad", value: creative }
   ], serverFieldMessages = Object.entries(errors).filter(([key, message]) => key !== "altcha" && message).map(([, message]) => message), submitLabel = isSubmitting ? "Submitting..." : paymentMethod === "Insertion Order" ? "Lock In Insertion Order \u2192" : "Proceed with Credit Card \u2192";
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "feed-page bk", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-page bk", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
       "header",
       {
         className: `feed-topbar${reached ? " is-hidden" : ""}`,
         style: { borderLeft: "none", borderRight: "none" },
-        children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
+        children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 247,
           columnNumber: 11
@@ -6528,9 +6558,9 @@ function AdResults({ data }) {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("main", { className: "feed-stream bk-main", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("section", { className: "bk-card rs-hero", "aria-labelledby": "rs-name", children: [
-        !isLatest && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "?", className: "rs-back", children: "\u2190 Back to latest campaign" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("main", { className: "feed-stream bk-main", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("section", { className: "bk-card rs-hero", "aria-labelledby": "rs-name", children: [
+        !isLatest && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "?", className: "rs-back", children: "\u2190 Back to latest campaign" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 256,
           columnNumber: 15
@@ -6539,7 +6569,7 @@ function AdResults({ data }) {
           lineNumber: 255,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "rs-eyebrow", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "rs-eyebrow", children: [
           name,
           " \xB7 Ad results"
         ] }, void 0, !0, {
@@ -6547,13 +6577,13 @@ function AdResults({ data }) {
           lineNumber: 262,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-chips", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-chip", children: formatDate(run.date) }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-chips", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-chip", children: formatDate(run.date) }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 264,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-chip", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-chip", children: [
             "Post #",
             run.post
           ] }, void 0, !0, {
@@ -6561,13 +6591,13 @@ function AdResults({ data }) {
             lineNumber: 265,
             columnNumber: 13
           }, this),
-          run.placement && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-chip", children: run.placement }, void 0, !1, {
+          run.placement && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-chip", children: run.placement }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 266,
             columnNumber: 31
           }, this),
-          !stats && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-chip", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-dot", "aria-hidden": "true" }, void 0, !1, {
+          !stats && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-chip", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-dot", "aria-hidden": "true" }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 269,
               columnNumber: 17
@@ -6583,25 +6613,25 @@ function AdResults({ data }) {
           lineNumber: 263,
           columnNumber: 11
         }, this),
-        stats ? /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_jsx_dev_runtime15.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "rs-hero-value", children: int(stats.clicks) }, void 0, !1, {
+        stats ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_jsx_dev_runtime16.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "rs-hero-value", children: int(stats.clicks) }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 277,
             columnNumber: 15
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "rs-hero-label", children: "Clicks" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "rs-hero-label", children: "Clicks" }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 278,
             columnNumber: 15
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stats", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: int(stats.sent) }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stats", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: int(stats.sent) }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 282,
                 columnNumber: 19
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Sent" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Sent" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 283,
                 columnNumber: 19
@@ -6611,13 +6641,13 @@ function AdResults({ data }) {
               lineNumber: 281,
               columnNumber: 17
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: int(stats.opens) }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: int(stats.opens) }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 286,
                 columnNumber: 19
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Opens" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Opens" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 287,
                 columnNumber: 19
@@ -6627,13 +6657,13 @@ function AdResults({ data }) {
               lineNumber: 285,
               columnNumber: 17
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: getCtr(stats) }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: getCtr(stats) }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 290,
                 columnNumber: 19
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Click-through rate" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Click-through rate" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 291,
                 columnNumber: 19
@@ -6643,13 +6673,13 @@ function AdResults({ data }) {
               lineNumber: 289,
               columnNumber: 17
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: getOpenRate(stats) }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: getOpenRate(stats) }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 294,
                 columnNumber: 19
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Open rate" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Open rate" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 295,
                 columnNumber: 19
@@ -6664,7 +6694,7 @@ function AdResults({ data }) {
             lineNumber: 280,
             columnNumber: 15
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "rs-foot", children: "Open counts are approximate, since email privacy features inflate them. Clicks are the most reliable measure." }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "rs-foot", children: "Open counts are approximate, since email privacy features inflate them. Clicks are the most reliable measure." }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 299,
             columnNumber: 15
@@ -6673,7 +6703,7 @@ function AdResults({ data }) {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 276,
           columnNumber: 13
-        }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-pending", children: "Results are on the way. This page updates once the campaign has had time to collect clicks." }, void 0, !1, {
+        }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-pending", children: "Results are on the way. This page updates once the campaign has had time to collect clicks." }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 305,
           columnNumber: 13
@@ -6683,13 +6713,13 @@ function AdResults({ data }) {
         lineNumber: 253,
         columnNumber: 9
       }, this),
-      (previewOn || run.image) && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("section", { className: "bk-card", "aria-labelledby": "rs-ad-label", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-section-label", id: "rs-ad-label", children: "The ad as it ran" }, void 0, !1, {
+      (previewOn || run.image) && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("section", { className: "bk-card", "aria-labelledby": "rs-ad-label", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-section-label", id: "rs-ad-label", children: "The ad as it ran" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 315,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "feed-embed loaded bk-preview rs-preview", children: previewOn ? /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-embed loaded bk-preview rs-preview", children: previewOn ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
           feed_embed_default,
           {
             id: `${slug}-run-${currentId}`,
@@ -6707,7 +6737,7 @@ function AdResults({ data }) {
             columnNumber: 17
           },
           this
-        ) : /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("img", { src: run.image, alt: `${name} ad, ${formatDate(run.date)}`, loading: "lazy" }, void 0, !1, {
+        ) : /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("img", { src: run.image, alt: `${name} ad, ${formatDate(run.date)}`, loading: "lazy" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 331,
           columnNumber: 17
@@ -6716,7 +6746,7 @@ function AdResults({ data }) {
           lineNumber: 319,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "rs-caption", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "rs-caption", children: [
           "Post #",
           run.post,
           " in the ",
@@ -6727,7 +6757,7 @@ function AdResults({ data }) {
           lineNumber: 335,
           columnNumber: 13
         }, this),
-        run.note && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-note", children: run.note }, void 0, !1, {
+        run.note && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-note", children: run.note }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 339,
           columnNumber: 26
@@ -6737,20 +6767,20 @@ function AdResults({ data }) {
         lineNumber: 314,
         columnNumber: 11
       }, this),
-      runs.length > 1 && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("section", { className: "bk-card", "aria-labelledby": "rs-history-label", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-section-label", id: "rs-history-label", children: "All campaigns" }, void 0, !1, {
+      runs.length > 1 && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("section", { className: "bk-card", "aria-labelledby": "rs-history-label", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-section-label", id: "rs-history-label", children: "All campaigns" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 346,
           columnNumber: 13
         }, this),
-        totals.hasStats && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stats is-3 rs-totals", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: totals.campaigns }, void 0, !1, {
+        totals.hasStats && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stats is-3 rs-totals", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: totals.campaigns }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 353,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Campaigns" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Campaigns" }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 354,
               columnNumber: 19
@@ -6760,13 +6790,13 @@ function AdResults({ data }) {
             lineNumber: 352,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: int(totals.clicks) }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: int(totals.clicks) }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 357,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Total clicks" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Total clicks" }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 358,
               columnNumber: 19
@@ -6776,13 +6806,13 @@ function AdResults({ data }) {
             lineNumber: 356,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-stat", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-value", children: totals.ctr }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-stat", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-value", children: totals.ctr }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 361,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-stat-label", children: "Avg CTR" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-stat-label", children: "Avg CTR" }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 362,
               columnNumber: 19
@@ -6797,22 +6827,22 @@ function AdResults({ data }) {
           lineNumber: 351,
           columnNumber: 15
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ol", { className: "rs-runs", children: runs.map((r) => {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("ol", { className: "rs-runs", children: runs.map((r) => {
           let key = runKey(r), isCurrent = key === currentId;
-          return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
-            import_react21.Link,
+          return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+            import_react22.Link,
             {
               to: key === latestId ? "?" : `?run=${encodeURIComponent(key)}`,
               className: `rs-run${isCurrent ? " is-current" : ""}`,
               "aria-current": isCurrent ? "true" : void 0,
               children: [
-                /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-main", children: [
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-date", children: formatDate(r.date) }, void 0, !1, {
+                /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-main", children: [
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-date", children: formatDate(r.date) }, void 0, !1, {
                     fileName: "app/components/ad-results.tsx",
                     lineNumber: 379,
                     columnNumber: 25
                   }, this),
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-meta", children: [
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-meta", children: [
                     "Post #",
                     r.post,
                     r.placement ? ` \xB7 ${r.placement}` : ""
@@ -6826,8 +6856,8 @@ function AdResults({ data }) {
                   lineNumber: 378,
                   columnNumber: 23
                 }, this),
-                /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-stat", children: r.stats ? /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_jsx_dev_runtime15.Fragment, { children: [
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-clicks", children: [
+                /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-stat", children: r.stats ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_jsx_dev_runtime16.Fragment, { children: [
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-clicks", children: [
                     int(r.stats.clicks),
                     " clicks"
                   ] }, void 0, !0, {
@@ -6835,7 +6865,7 @@ function AdResults({ data }) {
                     lineNumber: 388,
                     columnNumber: 29
                   }, this),
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-ctr", children: [
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-ctr", children: [
                     getCtr(r.stats),
                     " CTR"
                   ] }, void 0, !0, {
@@ -6847,7 +6877,7 @@ function AdResults({ data }) {
                   fileName: "app/components/ad-results.tsx",
                   lineNumber: 387,
                   columnNumber: 27
-                }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "rs-run-ctr", children: "Pending" }, void 0, !1, {
+                }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "rs-run-ctr", children: "Pending" }, void 0, !1, {
                   fileName: "app/components/ad-results.tsx",
                   lineNumber: 394,
                   columnNumber: 27
@@ -6881,18 +6911,18 @@ function AdResults({ data }) {
         lineNumber: 345,
         columnNumber: 11
       }, this),
-      !booking && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("section", { className: "bk-card rs-cta", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h2", { className: "bk-title", children: "Ready for another run?" }, void 0, !1, {
+      !booking && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("section", { className: "bk-card rs-cta", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("h2", { className: "bk-title", children: "Ready for another run?" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 408,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "bk-sub", children: "Book your next ad in about a minute. Reuse this one or send us something new." }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "bk-sub", children: "Book your next ad in about a minute. Reuse this one or send us something new." }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 409,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
           "button",
           {
             type: "button",
@@ -6914,11 +6944,11 @@ function AdResults({ data }) {
         lineNumber: 407,
         columnNumber: 11
       }, this),
-      booking && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "rs-flow", ref: flowRef, children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ol", { className: "bk-steps", "aria-label": "Progress", children: STEPS3.map((label, i) => {
+      booking && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "rs-flow", ref: flowRef, children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("ol", { className: "bk-steps", "aria-label": "Progress", children: STEPS3.map((label, i) => {
           let n = i + 1, state = step === n ? "current" : step > n ? "done" : "todo";
-          return /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react20.Fragment, { children: [
-            i > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+          return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react21.Fragment, { children: [
+            i > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
               "li",
               {
                 className: `bk-step-line${step >= n ? " is-done" : ""}`,
@@ -6933,12 +6963,12 @@ function AdResults({ data }) {
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
               "li",
               {
                 className: `bk-step is-${state}`,
                 "aria-current": state === "current" ? "step" : void 0,
-                children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+                children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                   "button",
                   {
                     type: "button",
@@ -6946,7 +6976,7 @@ function AdResults({ data }) {
                     disabled: state !== "done",
                     onClick: () => setStep(n),
                     children: [
-                      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-step-dot", children: state === "done" ? /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(CheckIcon3, {}, void 0, !1, {
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-step-dot", children: state === "done" ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(CheckIcon3, {}, void 0, !1, {
                         fileName: "app/components/ad-results.tsx",
                         lineNumber: 448,
                         columnNumber: 47
@@ -6955,7 +6985,7 @@ function AdResults({ data }) {
                         lineNumber: 447,
                         columnNumber: 25
                       }, this),
-                      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-step-label", children: label }, void 0, !1, {
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-step-label", children: label }, void 0, !1, {
                         fileName: "app/components/ad-results.tsx",
                         lineNumber: 450,
                         columnNumber: 25
@@ -6991,36 +7021,36 @@ function AdResults({ data }) {
           lineNumber: 425,
           columnNumber: 13
         }, this),
-        step === 1 && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-card", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("h2", { className: "rs-flow-title", children: "Run another ad" }, void 0, !1, {
+        step === 1 && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-card", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("h2", { className: "rs-flow-title", children: "Run another ad" }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 461,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "bk-sub", children: "Pick a date and placement. We'll confirm by email." }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "bk-sub", children: "Pick a date and placement. We'll confirm by email." }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 462,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-fields", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-group", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-label", id: "rs-date-label", children: "Target Start Date" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-fields", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-group", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-label", id: "rs-date-label", children: "Target Start Date" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 466,
                 columnNumber: 21
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("label", { className: "bk-date", children: [
-                /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: `bk-date-text${startDate ? "" : " is-empty"}`, children: startDate ? formatDate(startDate) : "Select launch date" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("label", { className: "bk-date", children: [
+                /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: `bk-date-text${startDate ? "" : " is-empty"}`, children: startDate ? formatDate(startDate) : "Select launch date" }, void 0, !1, {
                   fileName: "app/components/ad-results.tsx",
                   lineNumber: 471,
                   columnNumber: 23
                 }, this),
-                /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(CalendarIcon3, {}, void 0, !1, {
+                /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(CalendarIcon3, {}, void 0, !1, {
                   fileName: "app/components/ad-results.tsx",
                   lineNumber: 474,
                   columnNumber: 23
                 }, this),
-                /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+                /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                   "input",
                   {
                     type: "date",
@@ -7047,7 +7077,7 @@ function AdResults({ data }) {
                 lineNumber: 470,
                 columnNumber: 21
               }, this),
-              (stepError || errors.startDate) && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-error", role: "alert", children: stepError || errors.startDate }, void 0, !1, {
+              (stepError || errors.startDate) && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-error", role: "alert", children: stepError || errors.startDate }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 490,
                 columnNumber: 23
@@ -7057,13 +7087,13 @@ function AdResults({ data }) {
               lineNumber: 465,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-group", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-label", children: "Select Placement" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-group", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-label", children: "Select Placement" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 497,
                 columnNumber: 21
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                 Segmented3,
                 {
                   label: "Placement",
@@ -7086,13 +7116,13 @@ function AdResults({ data }) {
               lineNumber: 496,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-group", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-label", children: "Which Ad" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-group", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-label", children: "Which Ad" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 508,
                 columnNumber: 21
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                 Segmented3,
                 {
                   label: "Which ad",
@@ -7114,13 +7144,13 @@ function AdResults({ data }) {
               lineNumber: 507,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-group", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-label", children: "Payment Method" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-group", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-label", children: "Payment Method" }, void 0, !1, {
                 fileName: "app/components/ad-results.tsx",
                 lineNumber: 518,
                 columnNumber: 21
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                 Segmented3,
                 {
                   label: "Payment method",
@@ -7147,8 +7177,8 @@ function AdResults({ data }) {
             lineNumber: 464,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
               "button",
               {
                 type: "button",
@@ -7165,7 +7195,7 @@ function AdResults({ data }) {
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("button", { type: "button", className: "bk-btn bk-btn-primary", onClick: goToReview, children: "Review Order \u2192" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("button", { type: "button", className: "bk-btn bk-btn-primary", onClick: goToReview, children: "Review Order \u2192" }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 536,
               columnNumber: 19
@@ -7180,10 +7210,10 @@ function AdResults({ data }) {
           lineNumber: 460,
           columnNumber: 15
         }, this),
-        step === 2 && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Form, { method: "post", className: "bk-card", children: [
-          (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-alert", role: "alert", children: [
+        step === 2 && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Form, { method: "post", className: "bk-card", children: [
+          (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-alert", role: "alert", children: [
             actionData.error,
-            serverFieldMessages.length > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("ul", { children: serverFieldMessages.map((message) => /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("li", { children: message }, message, !1, {
+            serverFieldMessages.length > 0 && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("ul", { children: serverFieldMessages.map((message) => /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("li", { children: message }, message, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 552,
               columnNumber: 27
@@ -7192,7 +7222,7 @@ function AdResults({ data }) {
               lineNumber: 550,
               columnNumber: 23
             }, this),
-            actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("code", { children: actionData.debug }, void 0, !1, {
+            actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("code", { children: actionData.debug }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 556,
               columnNumber: 42
@@ -7202,27 +7232,27 @@ function AdResults({ data }) {
             lineNumber: 547,
             columnNumber: 19
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("input", { type: "hidden", name: "startDate", value: startDate }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("input", { type: "hidden", name: "startDate", value: startDate }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 560,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("input", { type: "hidden", name: "placement", value: placement }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("input", { type: "hidden", name: "placement", value: placement }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 561,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("input", { type: "hidden", name: "paymentMethod", value: paymentMethod }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("input", { type: "hidden", name: "paymentMethod", value: paymentMethod }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 562,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("input", { type: "hidden", name: "creative", value: creative }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("input", { type: "hidden", name: "creative", value: creative }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 563,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
             "input",
             {
               type: "text",
@@ -7242,8 +7272,8 @@ function AdResults({ data }) {
             },
             this
           ),
-          creative === "Same ad" && (latest.showPreview !== !1 || latest.image) && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { style: { marginBottom: "1.5rem" }, children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-label", style: { marginBottom: "0.5rem" }, children: [
+          creative === "Same ad" && (latest.showPreview !== !1 || latest.image) && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { style: { marginBottom: "1.5rem" }, children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-label", style: { marginBottom: "0.5rem" }, children: [
               name,
               " Ad"
             ] }, void 0, !0, {
@@ -7251,12 +7281,12 @@ function AdResults({ data }) {
               lineNumber: 576,
               columnNumber: 21
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
               "div",
               {
                 className: "feed-embed loaded bk-preview",
                 style: { maxHeight: "220px", overflow: "hidden", marginBottom: 0 },
-                children: latest.showPreview !== !1 ? /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+                children: latest.showPreview !== !1 ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                   feed_embed_default,
                   {
                     id: `${slug}-rebook-thumbnail`,
@@ -7274,7 +7304,7 @@ function AdResults({ data }) {
                     columnNumber: 25
                   },
                   this
-                ) : /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+                ) : /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
                   "img",
                   {
                     src: latest.image,
@@ -7305,13 +7335,13 @@ function AdResults({ data }) {
             lineNumber: 575,
             columnNumber: 19
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("dl", { className: "bk-summary", children: summaryRows.map((row) => /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-row", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("dt", { children: row.label }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("dl", { className: "bk-summary", children: summaryRows.map((row) => /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-row", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("dt", { children: row.label }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 606,
               columnNumber: 23
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("dd", { children: row.value }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("dd", { children: row.value }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 607,
               columnNumber: 23
@@ -7325,13 +7355,13 @@ function AdResults({ data }) {
             lineNumber: 603,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-group", style: { marginBottom: "1.5rem" }, children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("label", { className: "bk-label", htmlFor: "rs-notes", children: creative === "New ad" ? "Tell us about your new ad" : "Additional Notes (Optional)" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-group", style: { marginBottom: "1.5rem" }, children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("label", { className: "bk-label", htmlFor: "rs-notes", children: creative === "New ad" ? "Tell us about your new ad" : "Additional Notes (Optional)" }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 613,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
               "textarea",
               {
                 id: "rs-notes",
@@ -7356,7 +7386,7 @@ function AdResults({ data }) {
             lineNumber: 612,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-altcha", children: /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-altcha", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 634,
             columnNumber: 19
@@ -7365,13 +7395,13 @@ function AdResults({ data }) {
             lineNumber: 633,
             columnNumber: 17
           }, this),
-          errors.altcha && /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("span", { className: "bk-error", role: "alert", style: { marginBottom: "1.25rem" }, children: errors.altcha }, void 0, !1, {
+          errors.altcha && /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("span", { className: "bk-error", role: "alert", style: { marginBottom: "1.25rem" }, children: errors.altcha }, void 0, !1, {
             fileName: "app/components/ad-results.tsx",
             lineNumber: 637,
             columnNumber: 19
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "bk-actions", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "bk-actions", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
               "button",
               {
                 type: "button",
@@ -7388,7 +7418,7 @@ function AdResults({ data }) {
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("button", { type: "submit", className: "bk-btn bk-btn-primary", disabled: isSubmitting, children: submitLabel }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("button", { type: "submit", className: "bk-btn bk-btn-primary", disabled: isSubmitting, children: submitLabel }, void 0, !1, {
               fileName: "app/components/ad-results.tsx",
               lineNumber: 650,
               columnNumber: 19
@@ -7408,7 +7438,7 @@ function AdResults({ data }) {
         lineNumber: 424,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/components/ad-results.tsx",
         lineNumber: 659,
         columnNumber: 9
@@ -7418,39 +7448,39 @@ function AdResults({ data }) {
       lineNumber: 251,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("footer", { className: "feed-footer", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("div", { className: "feed-footer-links", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/about", children: "about" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("footer", { className: "feed-footer", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-footer-links", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/about", children: "about" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 664,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/archive", children: "archive" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/archive", children: "archive" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 665,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 666,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 667,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 668,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/book", children: "advertise" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/book", children: "advertise" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 669,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)(import_react21.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react22.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
           fileName: "app/components/ad-results.tsx",
           lineNumber: 670,
           columnNumber: 11
@@ -7460,7 +7490,7 @@ function AdResults({ data }) {
         lineNumber: 663,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime15.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
         fileName: "app/components/ad-results.tsx",
         lineNumber: 672,
         columnNumber: 9
@@ -7478,7 +7508,7 @@ function AdResults({ data }) {
 }
 
 // app/routes/custom/$company.tsx
-var import_jsx_dev_runtime16 = require("react/jsx-dev-runtime");
+var import_jsx_dev_runtime17 = require("react/jsx-dev-runtime");
 async function loader8({ params, request }) {
   var _a2;
   let company = ((_a2 = params.company) == null ? void 0 : _a2.toLowerCase()) || "";
@@ -7513,9 +7543,9 @@ var meta7 = ({ data }) => data ? data.mode === "results" ? { title: `${data.resu
   return robots && (result["X-Robots-Tag"] = robots), result;
 };
 function CatchBoundary5() {
-  let caught = (0, import_react23.useCatch)();
+  let caught = (0, import_react24.useCatch)();
   if (caught.status === 404)
-    return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(NotFound, {}, void 0, !1, {
+    return /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(NotFound, {}, void 0, !1, {
       fileName: "app/routes/custom/$company.tsx",
       lineNumber: 92,
       columnNumber: 12
@@ -7524,8 +7554,8 @@ function CatchBoundary5() {
 }
 var BANNER_TRIGGER6 = 0.85;
 function useScrolled(threshold = 12) {
-  let [scrolled, setScrolled] = (0, import_react22.useState)(!1);
-  return (0, import_react22.useEffect)(() => {
+  let [scrolled, setScrolled] = (0, import_react23.useState)(!1);
+  return (0, import_react23.useEffect)(() => {
     let frame = 0, check = () => {
       frame = 0, setScrolled(window.scrollY > threshold);
     }, schedule3 = () => {
@@ -7537,8 +7567,8 @@ function useScrolled(threshold = 12) {
   }, [threshold]), scrolled;
 }
 function useReachedEndOfFeed5() {
-  let endRef = (0, import_react22.useRef)(null), [reached, setReached] = (0, import_react22.useState)(!1);
-  return (0, import_react22.useEffect)(() => {
+  let endRef = (0, import_react23.useRef)(null), [reached, setReached] = (0, import_react23.useState)(!1);
+  return (0, import_react23.useEffect)(() => {
     let el = endRef.current;
     if (!el)
       return;
@@ -7559,21 +7589,21 @@ function useReachedEndOfFeed5() {
   }, []), { endRef, reached };
 }
 function CompanyPage() {
-  let data = (0, import_react23.useLoaderData)();
-  return data.mode === "results" ? /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(AdResults, { data: data.results }, void 0, !1, {
+  let data = (0, import_react24.useLoaderData)();
+  return data.mode === "results" ? /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(AdResults, { data: data.results }, void 0, !1, {
     fileName: "app/routes/custom/$company.tsx",
     lineNumber: 175,
     columnNumber: 12
-  }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(SamplePage, { company: data.company, companyName: data.companyName }, void 0, !1, {
+  }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(SamplePage, { company: data.company, companyName: data.companyName }, void 0, !1, {
     fileName: "app/routes/custom/$company.tsx",
     lineNumber: 178,
     columnNumber: 10
   }, this);
 }
 function SamplePage({ company, companyName }) {
-  let { endRef, reached } = useReachedEndOfFeed5(), scrolled = useScrolled(12), navigate = (0, import_react23.useNavigate)(), footerRef = (0, import_react22.useRef)(null), [kitOpen, setKitOpen] = (0, import_react22.useState)(!1), bannerVisible = reached, promoHref = `/${company}/book?credit=300`;
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
+  let { endRef, reached } = useReachedEndOfFeed5(), scrolled = useScrolled(12), navigate = (0, import_react24.useNavigate)(), footerRef = (0, import_react23.useRef)(null), [kitOpen, setKitOpen] = (0, import_react23.useState)(!1), bannerVisible = reached, promoHref = `/${company}/book?credit=300`;
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: "feed-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
       fileName: "app/routes/custom/$company.tsx",
       lineNumber: 195,
       columnNumber: 11
@@ -7586,8 +7616,8 @@ function SamplePage({ company, companyName }) {
       lineNumber: 193,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("main", { className: "feed-stream", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: `mk-promo-wrap${scrolled ? " is-scrolled" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: promoHref, className: "mk-promo", children: "Get $300 in Ad Credit when you spend $300! Get Started \u2192" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("main", { className: "feed-stream", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: `mk-promo-wrap${scrolled ? " is-scrolled" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: promoHref, className: "mk-promo", children: "Get $300 in Ad Credit when you spend $300! Get Started \u2192" }, void 0, !1, {
         fileName: "app/routes/custom/$company.tsx",
         lineNumber: 205,
         columnNumber: 11
@@ -7596,7 +7626,7 @@ function SamplePage({ company, companyName }) {
         lineNumber: 204,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(
         feed_embed_default,
         {
           id: `${company}-campaign`,
@@ -7620,49 +7650,49 @@ function SamplePage({ company, companyName }) {
         lineNumber: 210,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/custom/$company.tsx",
         lineNumber: 222,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(
         "footer",
         {
           ref: footerRef,
           className: `feed-footer${bannerVisible ? " is-covered" : ""}`,
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-footer-links", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/about", children: "about" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: "feed-footer-links", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/about", children: "about" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 229,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/archive", children: "archive" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/archive", children: "archive" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 230,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 231,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 232,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 233,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/book", children: "advertise" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/book", children: "advertise" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 234,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(import_react23.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(import_react24.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
                 fileName: "app/routes/custom/$company.tsx",
                 lineNumber: 235,
                 columnNumber: 13
@@ -7672,7 +7702,7 @@ function SamplePage({ company, companyName }) {
               lineNumber: 228,
               columnNumber: 11
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
               fileName: "app/routes/custom/$company.tsx",
               lineNumber: 237,
               columnNumber: 11
@@ -7688,19 +7718,19 @@ function SamplePage({ company, companyName }) {
         },
         this
       ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(
         "aside",
         {
           className: `feed-banner${bannerVisible ? " is-visible" : ""}`,
           "aria-label": "Get Started",
           "aria-hidden": !bannerVisible,
-          children: /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-banner-inner", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("div", { className: "feed-banner-title", children: "Better business performance, fueled by email" }, void 0, !1, {
+          children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: "feed-banner-inner", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: "feed-banner-title", children: "Better business performance, fueled by email" }, void 0, !1, {
               fileName: "app/routes/custom/$company.tsx",
               lineNumber: 246,
               columnNumber: 13
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(
               "button",
               {
                 type: "button",
@@ -7717,7 +7747,7 @@ function SamplePage({ company, companyName }) {
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(
               "button",
               {
                 type: "button",
@@ -7736,7 +7766,7 @@ function SamplePage({ company, companyName }) {
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)("br", {}, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("br", {}, void 0, !1, {
               fileName: "app/routes/custom/$company.tsx",
               lineNumber: 267,
               columnNumber: 13
@@ -7761,7 +7791,7 @@ function SamplePage({ company, companyName }) {
       lineNumber: 203,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime16.jsxDEV)(
+    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(
       MediaKit,
       {
         open: kitOpen,
@@ -7853,7 +7883,7 @@ __export(terms_exports, {
   links: () => links8,
   meta: () => meta8
 });
-var import_jsx_dev_runtime17 = require("react/jsx-dev-runtime"), links8 = () => [
+var import_jsx_dev_runtime18 = require("react/jsx-dev-runtime"), links8 = () => [
   { rel: "stylesheet", href: showscroll_default }
 ], meta8 = () => ({
   title: "Terms / thepoast",
@@ -7864,29 +7894,29 @@ var import_jsx_dev_runtime17 = require("react/jsx-dev-runtime"), links8 = () => 
   { id: "use", label: "How we use your information" }
 ];
 function Terms() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)(LegalPage, { title: "Terms and Conditions", effective: "April 5, 2025", toc: toc2, children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "thepoast respects your privacy and values your trust. This Privacy Policy (\u201CPolicy\u201D) describes how we collect and use your information and explains your rights and options. This Policy applies to these services (which we call the \u201CServices\u201D in this Policy):" }, void 0, !1, {
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(LegalPage, { title: "Terms and Conditions", effective: "April 5, 2025", toc: toc2, children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "thepoast respects your privacy and values your trust. This Privacy Policy (\u201CPolicy\u201D) describes how we collect and use your information and explains your rights and options. This Policy applies to these services (which we call the \u201CServices\u201D in this Policy):" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 24,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "websites, thepoast Store, paid products" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "websites, thepoast Store, paid products" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 31,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "newsletters and other disseminated content" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "newsletters and other disseminated content" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 32,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "merchandise, mobile apps and related social media pages" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "merchandise, mobile apps and related social media pages" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 33,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "anywhere else we gather information about you and refer to this Policy." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "anywhere else we gather information about you and refer to this Policy." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 34,
         columnNumber: 9
@@ -7896,33 +7926,33 @@ function Terms() {
       lineNumber: 30,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "This Policy is grouped into these sections:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "This Policy is grouped into these sections:" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 37,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "about us and this Policy;" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "about us and this Policy;" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 39,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "information we collect;" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "information we collect;" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 40,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "how we use information, including for advertising purposes;" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "how we use information, including for advertising purposes;" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 41,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "when we disclose information to other parties, including for advertising purposes; and" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "when we disclose information to other parties, including for advertising purposes; and" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 42,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "your rights and how to exercise them." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "your rights and how to exercise them." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 43,
         columnNumber: 9
@@ -7932,10 +7962,10 @@ function Terms() {
       lineNumber: 38,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: [
       "We encourage you to read this Policy carefully. If you have questions, please contact us at",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 49,
         columnNumber: 9
@@ -7946,56 +7976,56 @@ function Terms() {
       lineNumber: 46,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h3", { className: "section-title", id: "about", children: "1. About This Policy And Us" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h3", { className: "section-title", id: "about", children: "1. About This Policy And Us" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 53,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(a) Who we are" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(a) Who we are" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 55,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "thepoast, Inc. (\u201Cthepoast,\u201D \u201Cwe\u201D, \u201Cour\u201D or \u201Cus\u201D) operates the Services. This Policy supplements and is governed by our Terms of Service (\u201CTerms\u201D). Capitalized terms used but not defined in this Policy are defined in our Terms. The Terms describe how the Services work in general and its conditions and requirements of use." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "thepoast, Inc. (\u201Cthepoast,\u201D \u201Cwe\u201D, \u201Cour\u201D or \u201Cus\u201D) operates the Services. This Policy supplements and is governed by our Terms of Service (\u201CTerms\u201D). Capitalized terms used but not defined in this Policy are defined in our Terms. The Terms describe how the Services work in general and its conditions and requirements of use." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 56,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(b) When this Policy applies" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(b) When this Policy applies" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 64,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "This Policy applies when you use the Services, effective as of the Last Updated date above. By using or accessing the Services, you signify that you have read, understand and agree to be bound by this Policy and the Terms." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "This Policy applies when you use the Services, effective as of the Last Updated date above. By using or accessing the Services, you signify that you have read, understand and agree to be bound by this Policy and the Terms." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 65,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "Because the Services change often, this Policy may change over time. Anytime we modify the Policy, we will post a revised version on the Services and update the Last Updated date above. If you have given us your contact information, we will notify you before any material changes take effect, so you have time to review them." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "Because the Services change often, this Policy may change over time. Anytime we modify the Policy, we will post a revised version on the Services and update the Last Updated date above. If you have given us your contact information, we will notify you before any material changes take effect, so you have time to review them." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 71,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "Certain parts of the Services work differently, and some information falls outside this Policy:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "Certain parts of the Services work differently, and some information falls outside this Policy:" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 78,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Certain parts of the Services may have additional terms and privacy disclosures that supplement this Policy." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Certain parts of the Services may have additional terms and privacy disclosures that supplement this Policy." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 83,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "The Services may contain links to and from third-party websites and services. This Policy doesn\u2019t apply to outside of our Services. See Third Party Services to learn more." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "The Services may contain links to and from third-party websites and services. This Policy doesn\u2019t apply to outside of our Services. See Third Party Services to learn more." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 84,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: [
         "If you are a current or former employee or contractor of ours, this Policy does not apply to you. You may contact us about your privacy practices and rights at",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 89,
           columnNumber: 11
@@ -8006,7 +8036,7 @@ function Terms() {
         lineNumber: 85,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "If we receive your information in our role as a service provider to another business, our agreement with that business governs our use of your information. We will refer any questions or concerns of yours to that business." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "If we receive your information in our role as a service provider to another business, our agreement with that business governs our use of your information. We will refer any questions or concerns of yours to that business." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 91,
         columnNumber: 9
@@ -8016,15 +8046,15 @@ function Terms() {
       lineNumber: 82,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(c) Location-specific sections" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(c) Location-specific sections" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 94,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: [
       "The Services operates from the United States, but this Policy applies worldwide. Our practices generally do not differ based on your location, but your rights and choices depend in part on the law where you live. For example, you may have rights under: (1) \u201CGDPR\u201D:",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "THE EU GENERAL DATA PROTECTION REGULATION (EU) 2016/679, AND THE UK GENERAL DATA PROTECTION REGULATION (UK GDPR) AS TAILORED BY THE DATA PROTECTION ACT 2018" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "THE EU GENERAL DATA PROTECTION REGULATION (EU) 2016/679, AND THE UK GENERAL DATA PROTECTION REGULATION (UK GDPR) AS TAILORED BY THE DATA PROTECTION ACT 2018" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 100,
         columnNumber: 9
@@ -8035,28 +8065,28 @@ function Terms() {
       lineNumber: 95,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "As a result, certain sections of this Policy apply to you only if you reside in a particular location:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "As a result, certain sections of this Policy apply to you only if you reside in a particular location:" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 107,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Residents of jurisdictions where GDPR applies \u2013 such as U.K., EU and Swiss residents \u2013 should consult the Rights under GDPR and International Data Transfers sections." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Residents of jurisdictions where GDPR applies \u2013 such as U.K., EU and Swiss residents \u2013 should consult the Rights under GDPR and International Data Transfers sections." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 112,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Residents of Mexico should consult the Aviso de Privacidad addendum." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Residents of Mexico should consult the Aviso de Privacidad addendum." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 113,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Canadian residents should consult the Canadian users section." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Canadian residents should consult the Canadian users section." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 114,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "California residents should consult the Rights under California law section. If you reside in a U.S. jurisdiction that has enacted a data privacy law similar to CCPA or GDPR, we extend the same rights CCPA grants to California residents to you, except where we specify otherwise." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "California residents should consult the Rights under California law section. If you reside in a U.S. jurisdiction that has enacted a data privacy law similar to CCPA or GDPR, we extend the same rights CCPA grants to California residents to you, except where we specify otherwise." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 115,
         columnNumber: 9
@@ -8066,10 +8096,10 @@ function Terms() {
       lineNumber: 111,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: [
       "If those sections apply to you, they override any contrary descriptions elsewhere in the Policy as they relate to you. Please contact us at",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 120,
         columnNumber: 9
@@ -8081,43 +8111,43 @@ function Terms() {
       lineNumber: 117,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h3", { className: "section-title", id: "collect", children: "2. Information We Collect" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h3", { className: "section-title", id: "collect", children: "2. Information We Collect" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 125,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(a) Information you provide" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(a) Information you provide" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 127,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "You may use the Services without providing any information about yourself. However, to use some aspects of the Services, we will need information about you, such as if you:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "You may use the Services without providing any information about yourself. However, to use some aspects of the Services, we will need information about you, such as if you:" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 128,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Purchase our Offerings or services" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Purchase our Offerings or services" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 134,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Contact or communicate with us" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Contact or communicate with us" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 135,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Subscribe or opt-in to our newsletters, alerts, or other communications" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Subscribe or opt-in to our newsletters, alerts, or other communications" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 136,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Participate in a contest or promotion or redeem a prize" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Participate in a contest or promotion or redeem a prize" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 137,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Information you provide may include your name or email address (\u201Cpersonal identifiers\u201D)." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Information you provide may include your name or email address (\u201Cpersonal identifiers\u201D)." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 138,
         columnNumber: 9
@@ -8127,12 +8157,12 @@ function Terms() {
       lineNumber: 133,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "We generally don\u2019t collect (or want!) your sensitive information, and we strive to limit the amount of sensitive personal information we collect." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "We generally don\u2019t collect (or want!) your sensitive information, and we strive to limit the amount of sensitive personal information we collect." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 140,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "For instance, if you make a purchase through our Services, your payment information, like your full credit card number and any payment-related security information, is only collected and processed by our payment processor." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "For instance, if you make a purchase through our Services, your payment information, like your full credit card number and any payment-related security information, is only collected and processed by our payment processor." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 145,
       columnNumber: 9
@@ -8141,33 +8171,33 @@ function Terms() {
       lineNumber: 144,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "In the event you provide sensitive personal information to us, we use it only for our operational business purposes, and we do not disclose it to others for any other purpose." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "In the event you provide sensitive personal information to us, we use it only for our operational business purposes, and we do not disclose it to others for any other purpose." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 147,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(b) Information collected when you use the Services" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(b) Information collected when you use the Services" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 153,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "As you use the Services, cookies and other technology we use will generate technical data about which features you use, how you use them and the devices you use to access our services. This information may include:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "As you use the Services, cookies and other technology we use will generate technical data about which features you use, how you use them and the devices you use to access our services. This information may include:" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 154,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "\u201CCommercial Information\u201D about your orders of Offerings or other products or services from us and interactions with thepoast Store products." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "\u201CCommercial Information\u201D about your orders of Offerings or other products or services from us and interactions with thepoast Store products." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 161,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "\u201CDevice Information\u201D related to the device you use to interact with the Services, such as your device\u2019s IP address, advertising IDs (resettable, random numbers, such as the device\u2019s Apple IDFA or Android Advertising ID), its browser and operating system, its internet service provider, and its configuration." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "\u201CDevice Information\u201D related to the device you use to interact with the Services, such as your device\u2019s IP address, advertising IDs (resettable, random numbers, such as the device\u2019s Apple IDFA or Android Advertising ID), its browser and operating system, its internet service provider, and its configuration." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 162,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "\u201CInternet Activity\u201D related to your use of the Services, such as the pages you visit, the sites you use before or after visiting ours, your actions within the Services, the content or advertisements you interact with, general geolocation information, time stamps and performance logs and reports." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "\u201CInternet Activity\u201D related to your use of the Services, such as the pages you visit, the sites you use before or after visiting ours, your actions within the Services, the content or advertisements you interact with, general geolocation information, time stamps and performance logs and reports." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 163,
         columnNumber: 9
@@ -8177,13 +8207,13 @@ function Terms() {
       lineNumber: 160,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("div", { className: "legal-callout", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { className: "legal-callout-title", children: "Managing cookies and similar technologies" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("div", { className: "legal-callout", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { className: "legal-callout-title", children: "Managing cookies and similar technologies" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 167,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "WHEN YOU FIRST VISIT OUR SERVICES, AND PERIODICALLY THEREAFTER, YOU WILL BE PRESENTED WITH A COOKIE BANNER PROVIDING YOU WITH INFORMATION ABOUT THE COOKIES AND SIMILAR TRACKING TECHNOLOGIES WE USE. FOR COOKIES THAT ARE NOT STRICTLY NECESSARY FOR THE FUNCTIONING OF OUR SERVICES, WE WILL REQUEST YOUR EXPLICIT CONSENT BEFORE PLACING THEM ON YOUR DEVICE. OUR COOKIE BANNER ALLOWS YOU TO:" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "WHEN YOU FIRST VISIT OUR SERVICES, AND PERIODICALLY THEREAFTER, YOU WILL BE PRESENTED WITH A COOKIE BANNER PROVIDING YOU WITH INFORMATION ABOUT THE COOKIES AND SIMILAR TRACKING TECHNOLOGIES WE USE. FOR COOKIES THAT ARE NOT STRICTLY NECESSARY FOR THE FUNCTIONING OF OUR SERVICES, WE WILL REQUEST YOUR EXPLICIT CONSENT BEFORE PLACING THEM ON YOUR DEVICE. OUR COOKIE BANNER ALLOWS YOU TO:" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 169,
         columnNumber: 11
@@ -8192,8 +8222,8 @@ function Terms() {
         lineNumber: 168,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "ACCEPT ALL COOKIES;" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "ACCEPT ALL COOKIES;" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 179,
           columnNumber: 15
@@ -8202,7 +8232,7 @@ function Terms() {
           lineNumber: 179,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "REJECT ALL NON-ESSENTIAL COOKIES; OR" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "REJECT ALL NON-ESSENTIAL COOKIES; OR" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 180,
           columnNumber: 15
@@ -8211,7 +8241,7 @@ function Terms() {
           lineNumber: 180,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "CUSTOMIZE YOUR PREFERENCES AND CONSENT TO SPECIFIC CATEGORIES OF COOKIES." }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "CUSTOMIZE YOUR PREFERENCES AND CONSENT TO SPECIFIC CATEGORIES OF COOKIES." }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 181,
           columnNumber: 15
@@ -8225,7 +8255,7 @@ function Terms() {
         lineNumber: 178,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "PREFERENCES FOR NON-ESSENTIAL COOKIES ARE NOT PRE-SELECTED. YOU CAN WITHDRAW OR CHANGE YOUR CONSENT AT ANY TIME." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "PREFERENCES FOR NON-ESSENTIAL COOKIES ARE NOT PRE-SELECTED. YOU CAN WITHDRAW OR CHANGE YOUR CONSENT AT ANY TIME." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 184,
         columnNumber: 11
@@ -8239,48 +8269,48 @@ function Terms() {
       lineNumber: 166,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(c) Information we generate" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(c) Information we generate" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 191,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "We infer new information from other data we collect, including using automated means to generate information about your likely preferences or other characteristics (\u201Cinferences\u201D)." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "We infer new information from other data we collect, including using automated means to generate information about your likely preferences or other characteristics (\u201Cinferences\u201D)." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 192,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h3", { className: "section-title", id: "use", children: "3. How We Use Your Information" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h3", { className: "section-title", id: "use", children: "3. How We Use Your Information" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 199,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "We use each of the categories of personal information described above for the following business and commercial purposes. The activities below can involve outside companies, agents or contractors (\u201Cservice providers\u201D) to whom we disclose your information for these purposes (discussed further below in Section 4)." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "We use each of the categories of personal information described above for the following business and commercial purposes. The activities below can involve outside companies, agents or contractors (\u201Cservice providers\u201D) to whom we disclose your information for these purposes (discussed further below in Section 4)." }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 200,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(a) To provide our content, services and products to you" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(a) To provide our content, services and products to you" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 208,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Deliver content you request" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Deliver content you request" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 210,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Provide you with customer support and respond to your requests" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Provide you with customer support and respond to your requests" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 211,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Complete your orders" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Complete your orders" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 212,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Communicate with you about our services" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Communicate with you about our services" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 213,
         columnNumber: 9
@@ -8290,18 +8320,18 @@ function Terms() {
       lineNumber: 209,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(b) To manage your subscriptions or fulfill product orders" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(b) To manage your subscriptions or fulfill product orders" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 216,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Manage your content subscriptions" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Manage your content subscriptions" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 218,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Deliver and process payments for Offerings you order" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Deliver and process payments for Offerings you order" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 219,
         columnNumber: 9
@@ -8311,23 +8341,23 @@ function Terms() {
       lineNumber: 217,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(c) To improve our services and develop new ones" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(c) To improve our services and develop new ones" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 222,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Administer focus groups, market studies and surveys" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Administer focus groups, market studies and surveys" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 224,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Review interactions with customer teams to improve our quality of service" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Review interactions with customer teams to improve our quality of service" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 225,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Develop new content and services" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Develop new content and services" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 226,
         columnNumber: 9
@@ -8337,33 +8367,33 @@ function Terms() {
       lineNumber: 223,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(d) To allow personalized ads and create audiences for third-party advertisers" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(d) To allow personalized ads and create audiences for third-party advertisers" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 229,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Administer sweepstakes, contests, discounts or other offers" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Administer sweepstakes, contests, discounts or other offers" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 231,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Gather data and work with third parties to show you personalized ads on behalf of advertisers" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Gather data and work with third parties to show you personalized ads on behalf of advertisers" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 232,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Perform and measure the effectiveness of advertising campaigns on our services and marketing campaigns off of the Services" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Perform and measure the effectiveness of advertising campaigns on our services and marketing campaigns off of the Services" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 233,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Communicate with you about products or services that we believe may interest you" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Communicate with you about products or services that we believe may interest you" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 234,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("i", { children: "OUR PERSONALIZED ADVERTISING ACTIVITIES RELY ON YOUR PRIOR CONSENT FOR THE USE OF RELEVANT COOKIES AND TRACKING TECHNOLOGIES, AND FOR THE SHARING OF YOUR INFORMATION WITH ADVERTISING PARTNERS FOR THESE PURPOSES." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("i", { children: "OUR PERSONALIZED ADVERTISING ACTIVITIES RELY ON YOUR PRIOR CONSENT FOR THE USE OF RELEVANT COOKIES AND TRACKING TECHNOLOGIES, AND FOR THE SHARING OF YOUR INFORMATION WITH ADVERTISING PARTNERS FOR THESE PURPOSES." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 236,
         columnNumber: 11
@@ -8377,23 +8407,23 @@ function Terms() {
       lineNumber: 230,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(e) To prevent, detect and fight fraud and other illegal or unauthorized activities" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(e) To prevent, detect and fight fraud and other illegal or unauthorized activities" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 245,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Find and address ongoing, suspected or alleged violations of our Terms" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Find and address ongoing, suspected or alleged violations of our Terms" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 247,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Retain data related to violations of our Terms to prevent against recurrences" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Retain data related to violations of our Terms to prevent against recurrences" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 248,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Enforce or exercise our rights; for example, those in our Terms" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Enforce or exercise our rights; for example, those in our Terms" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 249,
         columnNumber: 9
@@ -8403,18 +8433,18 @@ function Terms() {
       lineNumber: 246,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(f) To create broader findings with aggregate and deidentified data" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(f) To create broader findings with aggregate and deidentified data" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 252,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Aggregate or deidentify information so that it can no longer identify you, as defined under applicable laws." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Aggregate or deidentify information so that it can no longer identify you, as defined under applicable laws." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 254,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Better understand and represent our users using deidentified data, such as to measure ad performance, create advertising interest-based segments or compile survey results." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Better understand and represent our users using deidentified data, such as to measure ad performance, create advertising interest-based segments or compile survey results." }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 255,
         columnNumber: 9
@@ -8424,23 +8454,23 @@ function Terms() {
       lineNumber: 253,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(g) To ensure legal compliance" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(g) To ensure legal compliance" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 258,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Verify copyright or IP claims" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Verify copyright or IP claims" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 260,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Comply with legal requirements" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Comply with legal requirements" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 261,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: "Assist law enforcement" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: "Assist law enforcement" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 262,
         columnNumber: 9
@@ -8450,19 +8480,19 @@ function Terms() {
       lineNumber: 259,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("h4", { className: "sub-title", children: "(h) Purposes" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("h4", { className: "sub-title", children: "(h) Purposes" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 265,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: "We rely on the following purposes to collect and use your information as described in this Policy:" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: "We rely on the following purposes to collect and use your information as described in this Policy:" }, void 0, !1, {
       fileName: "app/routes/policies/terms.tsx",
       lineNumber: 266,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("ul", { children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("u", { children: "Commercial purposes" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("ul", { children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("u", { children: "Commercial purposes" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 271,
           columnNumber: 13
@@ -8473,8 +8503,8 @@ function Terms() {
         lineNumber: 271,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("u", { children: "Business purposes" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("u", { children: "Business purposes" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 272,
           columnNumber: 13
@@ -8485,8 +8515,8 @@ function Terms() {
         lineNumber: 272,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("u", { children: "Comply with applicable laws and regulations" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("u", { children: "Comply with applicable laws and regulations" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 273,
           columnNumber: 13
@@ -8497,15 +8527,15 @@ function Terms() {
         lineNumber: 273,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("li", { children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("u", { children: "Consent" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("li", { children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("u", { children: "Consent" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 275,
           columnNumber: 11
         }, this),
         ": From time to time, we may ask for your consent to collect specific information, such as your precise geolocation, or use your information for certain specific reasons, like providing your email address or phone number for direct marketing purposes, or for the use of certain types of cookies for personalized advertising. In general, you may withdraw your consent by changing your settings (such as browser or device settings) or following instructions provided with information we send you on a consent basis (such as clicking \u2018unsubscribe\u2019 in any email we send you). You may always withdraw your consent at any time \u2013 just contact us at",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
           fileName: "app/routes/policies/terms.tsx",
           lineNumber: 285,
           columnNumber: 11
@@ -8521,10 +8551,10 @@ function Terms() {
       lineNumber: 270,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("p", { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: [
       "Questions about these terms? Contact us at",
       " ",
-      /* @__PURE__ */ (0, import_jsx_dev_runtime17.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("a", { href: "mailto:privacyrequest@thepoast.com", children: "privacyrequest@thepoast.com" }, void 0, !1, {
         fileName: "app/routes/policies/terms.tsx",
         lineNumber: 291,
         columnNumber: 9
@@ -8552,8 +8582,8 @@ __export(archive_exports, {
   meta: () => meta9,
   shouldRevalidate: () => shouldRevalidate
 });
-var import_react24 = require("react"), import_react25 = require("@remix-run/react"), import_node6 = require("@remix-run/node");
-var import_jsx_dev_runtime18 = require("react/jsx-dev-runtime"), meta9 = () => ({
+var import_react25 = require("react"), import_react26 = require("@remix-run/react"), import_node6 = require("@remix-run/node");
+var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta9 = () => ({
   title: "Archive / thepoast",
   description: "See past issues of thepoast here."
 }), links9 = () => [
@@ -8671,8 +8701,8 @@ function formatDate4(date) {
   }
 }
 function useReachedEndOfPage2() {
-  let endRef = (0, import_react24.useRef)(null), [reached, setReached] = (0, import_react24.useState)(!1);
-  return (0, import_react24.useEffect)(() => {
+  let endRef = (0, import_react25.useRef)(null), [reached, setReached] = (0, import_react25.useState)(!1);
+  return (0, import_react25.useEffect)(() => {
     let element = endRef.current;
     if (!element)
       return;
@@ -8693,10 +8723,10 @@ function useReachedEndOfPage2() {
 function FeedCard({
   feed
 }) {
-  let ref = (0, import_react24.useRef)(null), sideBorders = useSideBorders(), [html, setHtml] = (0, import_react24.useState)(
+  let ref = (0, import_react25.useRef)(null), sideBorders = useSideBorders(), [html, setHtml] = (0, import_react25.useState)(
     null
-  ), [failed, setFailed] = (0, import_react24.useState)(!1);
-  return (0, import_react24.useEffect)(() => {
+  ), [failed, setFailed] = (0, import_react25.useState)(!1);
+  return (0, import_react25.useEffect)(() => {
     if (html || failed)
       return;
     let element = ref.current;
@@ -8727,20 +8757,20 @@ function FeedCard({
     feed.id,
     html,
     failed
-  ]), /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+  ]), /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
     "section",
     {
       className: "feed-archive-item",
       "data-feed-id": feed.id,
-      children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+      children: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
         "div",
         {
           ref,
           style: {
             position: "relative"
           },
-          children: html ? /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(import_jsx_dev_runtime18.Fragment, { children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+          children: html ? /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(import_jsx_dev_runtime19.Fragment, { children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
               feed_embed_default,
               {
                 id: feed.id,
@@ -8758,7 +8788,7 @@ function FeedCard({
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
               "a",
               {
                 href: `/archive/feeds/${feed.id}`,
@@ -8782,7 +8812,7 @@ function FeedCard({
             fileName: "app/routes/archive/index.tsx",
             lineNumber: 354,
             columnNumber: 11
-          }, this) : failed ? /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+          }, this) : failed ? /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
             "a",
             {
               href: `/archive/feeds/${feed.id}`,
@@ -8796,12 +8826,12 @@ function FeedCard({
                 ...sideBorders
               },
               children: [
-                /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("strong", { children: feed.subject }, void 0, !1, {
+                /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("strong", { children: feed.subject }, void 0, !1, {
                   fileName: "app/routes/archive/index.tsx",
                   lineNumber: 386,
                   columnNumber: 13
                 }, this),
-                /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+                /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
                   "div",
                   {
                     style: {
@@ -8829,7 +8859,7 @@ function FeedCard({
               columnNumber: 11
             },
             this
-          ) : /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+          ) : /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
             "div",
             {
               className: "feed-lazy-placeholder",
@@ -8874,11 +8904,11 @@ function Today() {
   let {
     feeds,
     degraded
-  } = (0, import_react25.useLoaderData)(), { endRef, reached } = useReachedEndOfPage2(), [forced, setForced] = (0, import_react24.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react24.useState)(!1), footerRef = (0, import_react24.useRef)(null), previousReached = (0, import_react24.useRef)(!1), bannerVisible = reached || forced;
-  return (0, import_react24.useEffect)(() => {
+  } = (0, import_react26.useLoaderData)(), { endRef, reached } = useReachedEndOfPage2(), [forced, setForced] = (0, import_react25.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react25.useState)(!1), footerRef = (0, import_react25.useRef)(null), previousReached = (0, import_react25.useRef)(!1), bannerVisible = reached || forced;
+  return (0, import_react25.useEffect)(() => {
     previousReached.current && !reached && (setForced(!1), setExpandBanner(!1)), previousReached.current = reached;
-  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("div", { className: "feed-page feeds-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: (event) => {
+  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("div", { className: "feed-page feeds-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: (event) => {
       var _a2;
       event.preventDefault(), setForced(!0), setExpandBanner(!0), (_a2 = footerRef.current) == null || _a2.scrollIntoView({ behavior: "smooth", block: "end" });
     } }, void 0, !1, {
@@ -8886,8 +8916,8 @@ function Today() {
       lineNumber: 448,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("main", { className: "feeds-stream", children: [
-      feeds.length === 0 ? /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("section", { className: "feeds-empty", children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("p", { children: degraded ? "The archive is taking a moment. Please refresh shortly." : "No feeds yet." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("main", { className: "feeds-stream", children: [
+      feeds.length === 0 ? /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("section", { className: "feeds-empty", children: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("p", { children: degraded ? "The archive is taking a moment. Please refresh shortly." : "No feeds yet." }, void 0, !1, {
         fileName: "app/routes/archive/index.tsx",
         lineNumber: 453,
         columnNumber: 13
@@ -8895,7 +8925,7 @@ function Today() {
         fileName: "app/routes/archive/index.tsx",
         lineNumber: 452,
         columnNumber: 11
-      }, this) : feeds.map((feed) => /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(
+      }, this) : feeds.map((feed) => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
         FeedCard,
         {
           feed
@@ -8909,7 +8939,7 @@ function Today() {
         },
         this
       )),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/archive/index.tsx",
         lineNumber: 468,
         columnNumber: 9
@@ -8919,7 +8949,7 @@ function Today() {
       lineNumber: 450,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/archive/index.tsx",
       lineNumber: 472,
       columnNumber: 9
@@ -8928,7 +8958,7 @@ function Today() {
       lineNumber: 471,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime18.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
       fileName: "app/routes/archive/index.tsx",
       lineNumber: 475,
       columnNumber: 7
@@ -8946,11 +8976,11 @@ __export(get_started_exports, {
   default: () => Portal,
   meta: () => meta10
 });
-var import_react26 = require("@remix-run/react");
-var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => ({
+var import_react27 = require("@remix-run/react");
+var import_jsx_dev_runtime20 = require("react/jsx-dev-runtime"), meta10 = () => ({
   title: "thepoast Ads Manager",
   description: "Book a new campaign, share an existing one, or explore our media kit, all in one place."
-}), Glyph = ({ children }) => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
+}), Glyph = ({ children }) => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(
   "svg",
   {
     viewBox: "0 0 24 24",
@@ -8971,7 +9001,7 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
     columnNumber: 3
   },
   this
-), BoltIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(Glyph, { children: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" }, void 0, !1, {
+), BoltIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(Glyph, { children: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" }, void 0, !1, {
   fileName: "app/routes/get-started.tsx",
   lineNumber: 39,
   columnNumber: 5
@@ -8979,18 +9009,18 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
   fileName: "app/routes/get-started.tsx",
   lineNumber: 38,
   columnNumber: 3
-}, this), MegaphoneIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(Glyph, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M3 10v4h3l7 4V6L6 10H3Z" }, void 0, !1, {
+}, this), MegaphoneIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(Glyph, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M3 10v4h3l7 4V6L6 10H3Z" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 45,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M16.5 8.5a5 5 0 0 1 0 7" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M16.5 8.5a5 5 0 0 1 0 7" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 46,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M19 6a8.5 8.5 0 0 1 0 12" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M19 6a8.5 8.5 0 0 1 0 12" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 47,
     columnNumber: 5
@@ -8999,13 +9029,13 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
   fileName: "app/routes/get-started.tsx",
   lineNumber: 44,
   columnNumber: 3
-}, this), LinkIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(Glyph, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" }, void 0, !1, {
+}, this), LinkIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(Glyph, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 53,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 54,
     columnNumber: 5
@@ -9014,18 +9044,18 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
   fileName: "app/routes/get-started.tsx",
   lineNumber: 52,
   columnNumber: 3
-}, this), ChartIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(Glyph, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M5 20v-7" }, void 0, !1, {
+}, this), ChartIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(Glyph, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M5 20v-7" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 60,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M12 20V5" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M12 20V5" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 61,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M19 20V9" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M19 20V9" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 62,
     columnNumber: 5
@@ -9034,18 +9064,18 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
   fileName: "app/routes/get-started.tsx",
   lineNumber: 59,
   columnNumber: 3
-}, this), ArchiveIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(Glyph, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("rect", { x: "3", y: "4", width: "18", height: "4", rx: "1" }, void 0, !1, {
+}, this), ArchiveIcon = () => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(Glyph, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("rect", { x: "3", y: "4", width: "18", height: "4", rx: "1" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 68,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 69,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("path", { d: "M10 12h4" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("path", { d: "M10 12h4" }, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 70,
     columnNumber: 5
@@ -9058,7 +9088,7 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
   href: "/foryou",
   title: "Explore the opportunity",
   description: "For advertisers who want to see how it looks",
-  icon: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(BoltIcon, {}, void 0, !1, {
+  icon: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(BoltIcon, {}, void 0, !1, {
     fileName: "app/routes/get-started.tsx",
     lineNumber: 94,
     columnNumber: 9
@@ -9071,7 +9101,7 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
     href: "/book",
     title: "Book an ad",
     description: "For advertisers who want a quick placement with a defined price",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(ChartIcon, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(ChartIcon, {}, void 0, !1, {
       fileName: "app/routes/get-started.tsx",
       lineNumber: 106,
       columnNumber: 11
@@ -9083,7 +9113,7 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
     href: "/link",
     title: "Use an existing ad",
     description: "For advertisers who already have creative running on social",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(LinkIcon, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(LinkIcon, {}, void 0, !1, {
       fileName: "app/routes/get-started.tsx",
       lineNumber: 114,
       columnNumber: 11
@@ -9095,7 +9125,7 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
     href: "/partner",
     title: "Create a campaign",
     description: "For advertisers who want to choose their schedule, goal, and budget",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(MegaphoneIcon, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(MegaphoneIcon, {}, void 0, !1, {
       fileName: "app/routes/get-started.tsx",
       lineNumber: 122,
       columnNumber: 11
@@ -9107,7 +9137,7 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
     href: "/media-kit",
     title: "See our media kit",
     description: "For advertisers who want to learn more about our audience",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(ArchiveIcon, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(ArchiveIcon, {}, void 0, !1, {
       fileName: "app/routes/get-started.tsx",
       lineNumber: 130,
       columnNumber: 11
@@ -9117,8 +9147,8 @@ var import_jsx_dev_runtime19 = require("react/jsx-dev-runtime"), meta10 = () => 
   }
 ], tint = (from, to, index) => ({ "--from": from, "--to": to, "--i": index });
 function Portal() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("div", { className: "feed-page ad-booking-page pt-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "feed-page ad-booking-page pt-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(
       FeedTopbar,
       {
         showSubscribe: !1,
@@ -9138,32 +9168,32 @@ function Portal() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("main", { className: "ad-booking-card pt-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
-        import_react26.Link,
+    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("main", { className: "ad-booking-card pt-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(
+        import_react27.Link,
         {
           to: FEATURED.href,
           prefetch: "intent",
           className: "pt-featured",
           style: tint(FEATURED.from, FEATURED.to, 0),
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-icon pt-icon-lg", "aria-hidden": "true", children: FEATURED.icon }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-icon pt-icon-lg", "aria-hidden": "true", children: FEATURED.icon }, void 0, !1, {
               fileName: "app/routes/get-started.tsx",
               lineNumber: 164,
               columnNumber: 11
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-featured-body", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-eyebrow", children: FEATURED.note }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-featured-body", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-eyebrow", children: FEATURED.note }, void 0, !1, {
                 fileName: "app/routes/get-started.tsx",
                 lineNumber: 168,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-featured-title", children: FEATURED.title }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-featured-title", children: FEATURED.title }, void 0, !1, {
                 fileName: "app/routes/get-started.tsx",
                 lineNumber: 169,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-desc", children: FEATURED.description }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-desc", children: FEATURED.description }, void 0, !1, {
                 fileName: "app/routes/get-started.tsx",
                 lineNumber: 170,
                 columnNumber: 13
@@ -9173,7 +9203,7 @@ function Portal() {
               lineNumber: 167,
               columnNumber: 11
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-featured-cta", children: FEATURED.cta }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-featured-cta", children: FEATURED.cta }, void 0, !1, {
               fileName: "app/routes/get-started.tsx",
               lineNumber: 172,
               columnNumber: 11
@@ -9189,15 +9219,15 @@ function Portal() {
         },
         this
       ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("nav", { className: "pt-grid", "aria-label": "Portal", children: APPS.map((app, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(
-        import_react26.Link,
+      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("nav", { className: "pt-grid", "aria-label": "Portal", children: APPS.map((app, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(
+        import_react27.Link,
         {
           to: app.href,
           prefetch: "intent",
           className: "pt-tile",
           style: tint(app.from, app.to, i + 1),
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-tile-top", children: /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-icon", "aria-hidden": "true", children: app.icon }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-tile-top", children: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-icon", "aria-hidden": "true", children: app.icon }, void 0, !1, {
               fileName: "app/routes/get-started.tsx",
               lineNumber: 187,
               columnNumber: 17
@@ -9206,13 +9236,13 @@ function Portal() {
               lineNumber: 186,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-tile-body", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-tile-title", children: app.title }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-tile-body", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-tile-title", children: app.title }, void 0, !1, {
                 fileName: "app/routes/get-started.tsx",
                 lineNumber: 192,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)("span", { className: "pt-desc", children: app.description }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "pt-desc", children: app.description }, void 0, !1, {
                 fileName: "app/routes/get-started.tsx",
                 lineNumber: 193,
                 columnNumber: 17
@@ -9237,7 +9267,7 @@ function Portal() {
         lineNumber: 177,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(import_react26.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(import_react27.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/routes/get-started.tsx",
         lineNumber: 199,
         columnNumber: 9
@@ -9247,7 +9277,7 @@ function Portal() {
       lineNumber: 157,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime19.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/get-started.tsx",
       lineNumber: 204,
       columnNumber: 7
@@ -9267,8 +9297,8 @@ __export(submit_post_exports, {
   headers: () => headers7,
   meta: () => meta11
 });
-var import_node7 = require("@remix-run/node"), import_react27 = require("@remix-run/react"), import_react28 = require("react");
-var import_jsx_dev_runtime20 = require("react/jsx-dev-runtime"), meta11 = () => ({
+var import_node7 = require("@remix-run/node"), import_react28 = require("@remix-run/react"), import_react29 = require("react");
+var import_jsx_dev_runtime21 = require("react/jsx-dev-runtime"), meta11 = () => ({
   title: "Submit post / thepoast",
   description: "Want to submit a post? Do it here."
 }), headers7 = () => ({
@@ -9339,8 +9369,8 @@ async function action4({ request }) {
   return (0, import_node7.json)({ success: !0 });
 }
 function useReachedEndOfPage3() {
-  let endRef = (0, import_react28.useRef)(null), [reached, setReached] = (0, import_react28.useState)(!1);
-  return (0, import_react28.useEffect)(() => {
+  let endRef = (0, import_react29.useRef)(null), [reached, setReached] = (0, import_react29.useState)(!1);
+  return (0, import_react29.useEffect)(() => {
     let element = endRef.current;
     if (!element)
       return;
@@ -9359,32 +9389,32 @@ function useReachedEndOfPage3() {
   }, []), { endRef, reached };
 }
 function Tips() {
-  let actionData = (0, import_react27.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, { endRef, reached } = useReachedEndOfPage3(), [forced, setForced] = (0, import_react28.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react28.useState)(!1), footerRef = (0, import_react28.useRef)(null), previousReached = (0, import_react28.useRef)(!1), bannerVisible = reached || forced;
-  (0, import_react28.useEffect)(() => {
+  let actionData = (0, import_react28.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, { endRef, reached } = useReachedEndOfPage3(), [forced, setForced] = (0, import_react29.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react29.useState)(!1), footerRef = (0, import_react29.useRef)(null), previousReached = (0, import_react29.useRef)(!1), bannerVisible = reached || forced;
+  (0, import_react29.useEffect)(() => {
     previousReached.current && !reached && (setForced(!1), setExpandBanner(!1)), previousReached.current = reached;
   }, [reached]);
   let handleTopbarSubscribe = (event) => {
     var _a2;
     event.preventDefault(), setForced(!0), setExpandBanner(!0), (_a2 = footerRef.current) == null || _a2.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, fieldError = (field) => errors[field] ? /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("span", { className: "ad-field-error", role: "alert", children: errors[field] }, void 0, !1, {
+  }, fieldError = (field) => errors[field] ? /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "ad-field-error", role: "alert", children: errors[field] }, void 0, !1, {
     fileName: "app/routes/submit-post.tsx",
     lineNumber: 227,
     columnNumber: 21
   }, this) : null;
-  return actionData != null && actionData.success ? /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "feed-page ad-booking-page tips-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: handleTopbarSubscribe }, void 0, !1, {
+  return actionData != null && actionData.success ? /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-page ad-booking-page tips-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: handleTopbarSubscribe }, void 0, !1, {
       fileName: "app/routes/submit-post.tsx",
       lineNumber: 232,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("main", { className: "ad-booking-card ad-success-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "ad-booking-header", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("h1", { className: "ad-booking-title", children: "Post received" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("main", { className: "ad-booking-card ad-success-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-booking-header", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h1", { className: "ad-booking-title", children: "Post received" }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 235,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("p", { className: "ad-booking-sub", children: "Thank you for sending this our way. We'll take a look." }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { className: "ad-booking-sub", children: "Thank you for sending this our way. We'll take a look." }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 236,
           columnNumber: 13
@@ -9394,12 +9424,12 @@ function Tips() {
         lineNumber: 234,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(import_react27.Link, { to: "/", className: "back-btn ad-success-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react28.Link, { to: "/", className: "back-btn ad-success-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/routes/submit-post.tsx",
         lineNumber: 238,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/submit-post.tsx",
         lineNumber: 239,
         columnNumber: 11
@@ -9409,7 +9439,7 @@ function Tips() {
       lineNumber: 233,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/submit-post.tsx",
       lineNumber: 242,
       columnNumber: 11
@@ -9418,7 +9448,7 @@ function Tips() {
       lineNumber: 241,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
       fileName: "app/routes/submit-post.tsx",
       lineNumber: 244,
       columnNumber: 9
@@ -9427,14 +9457,14 @@ function Tips() {
     fileName: "app/routes/submit-post.tsx",
     lineNumber: 231,
     columnNumber: 7
-  }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "feed-page ad-booking-page tips-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: handleTopbarSubscribe }, void 0, !1, {
+  }, this) : /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-page ad-booking-page tips-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: handleTopbarSubscribe }, void 0, !1, {
       fileName: "app/routes/submit-post.tsx",
       lineNumber: 251,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("main", { className: "ad-booking-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "ad-badge", children: "Submit a Post" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("main", { className: "ad-booking-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-badge", children: "Submit a Post" }, void 0, !1, {
         fileName: "app/routes/submit-post.tsx",
         lineNumber: 255,
         columnNumber: 11
@@ -9443,20 +9473,20 @@ function Tips() {
         lineNumber: 254,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(import_react27.Form, { method: "post", className: "ad-booking-form", children: [
-        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: actionData.error }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react28.Form, { method: "post", className: "ad-booking-form", children: [
+        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: actionData.error }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 259,
           columnNumber: 33
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-group-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("label", { htmlFor: "name", children: "Name" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-group-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("label", { htmlFor: "name", children: "Name" }, void 0, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 263,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("input", { type: "text", id: "name", name: "name", placeholder: "Name *" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("input", { type: "text", id: "name", name: "name", placeholder: "Name *" }, void 0, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 264,
               columnNumber: 15
@@ -9466,13 +9496,13 @@ function Tips() {
             lineNumber: 262,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("label", { htmlFor: "email", children: "Email" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("label", { htmlFor: "email", children: "Email" }, void 0, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 267,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("input", { type: "email", id: "email", name: "email", required: !0, placeholder: "Email *" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("input", { type: "email", id: "email", name: "email", required: !0, placeholder: "Email *" }, void 0, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 268,
               columnNumber: 15
@@ -9488,20 +9518,20 @@ function Tips() {
           lineNumber: 261,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-group-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("label", { htmlFor: "topic", children: "Submission" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-group-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("label", { htmlFor: "topic", children: "Submission" }, void 0, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 275,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("select", { id: "topic", name: "topic", defaultValue: "", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("option", { value: "", disabled: !0, children: "Pick one..." }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("select", { id: "topic", name: "topic", defaultValue: "", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("option", { value: "", disabled: !0, children: "Pick one..." }, void 0, !1, {
                 fileName: "app/routes/submit-post.tsx",
                 lineNumber: 277,
                 columnNumber: 17
               }, this),
-              TOPICS.map((t) => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("option", { value: t, children: t }, t, !1, {
+              TOPICS.map((t) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("option", { value: t, children: t }, t, !1, {
                 fileName: "app/routes/submit-post.tsx",
                 lineNumber: 278,
                 columnNumber: 36
@@ -9516,13 +9546,13 @@ function Tips() {
             lineNumber: 274,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("label", { htmlFor: "credit", children: "If we use it" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("label", { htmlFor: "credit", children: "If we use it" }, void 0, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 282,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("select", { id: "credit", name: "credit", defaultValue: "credit", children: CREDIT_OPTIONS.map((o) => /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("option", { value: o.value, children: o.label }, o.value, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("select", { id: "credit", name: "credit", defaultValue: "credit", children: CREDIT_OPTIONS.map((o) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("option", { value: o.value, children: o.label }, o.value, !1, {
               fileName: "app/routes/submit-post.tsx",
               lineNumber: 284,
               columnNumber: 44
@@ -9541,13 +9571,13 @@ function Tips() {
           lineNumber: 273,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-field full-width", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("label", { htmlFor: "tip", children: "Description" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-field full-width", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("label", { htmlFor: "tip", children: "Description" }, void 0, !1, {
             fileName: "app/routes/submit-post.tsx",
             lineNumber: 290,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("textarea", { id: "tip", name: "tip", rows: 6, required: !0, placeholder: "What should we know?" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("textarea", { id: "tip", name: "tip", rows: 6, required: !0, placeholder: "What should we know?" }, void 0, !1, {
             fileName: "app/routes/submit-post.tsx",
             lineNumber: 291,
             columnNumber: 13
@@ -9558,13 +9588,13 @@ function Tips() {
           lineNumber: 289,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "form-field full-width", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("label", { htmlFor: "source", children: "Link to post (optional)" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "form-field full-width", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("label", { htmlFor: "source", children: "Link to post (optional)" }, void 0, !1, {
             fileName: "app/routes/submit-post.tsx",
             lineNumber: 296,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("input", { type: "text", id: "source", name: "source", placeholder: "https://" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("input", { type: "text", id: "source", name: "source", placeholder: "https://" }, void 0, !1, {
             fileName: "app/routes/submit-post.tsx",
             lineNumber: 297,
             columnNumber: 13
@@ -9574,23 +9604,23 @@ function Tips() {
           lineNumber: 295,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("input", { id: TIPS_LIST_FIELD_ID, type: "hidden", name: "l", value: TIPS_LIST_UUID }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("input", { id: TIPS_LIST_FIELD_ID, type: "hidden", name: "l", value: TIPS_LIST_UUID }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 300,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("input", { type: "text", name: "nonce", className: "hp-field", tabIndex: -1, autoComplete: "off" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("input", { type: "text", name: "nonce", className: "hp-field", tabIndex: -1, autoComplete: "off" }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 301,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", children: "Submit Post" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", children: "Submit Post" }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 303,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "subscribe-altcha", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "subscribe-altcha", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
             fileName: "app/routes/submit-post.tsx",
             lineNumber: 306,
             columnNumber: 13
@@ -9606,17 +9636,17 @@ function Tips() {
         lineNumber: 258,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { className: "feed-legal", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-legal", children: [
         "By submitting, you agree to our",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(import_react27.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react28.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 313,
           columnNumber: 13
         }, this),
         " &",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(import_react27.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react28.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/routes/submit-post.tsx",
           lineNumber: 314,
           columnNumber: 13
@@ -9626,12 +9656,12 @@ function Tips() {
         lineNumber: 311,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(import_react27.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react28.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/routes/submit-post.tsx",
         lineNumber: 317,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/submit-post.tsx",
         lineNumber: 319,
         columnNumber: 9
@@ -9641,7 +9671,7 @@ function Tips() {
       lineNumber: 253,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/submit-post.tsx",
       lineNumber: 323,
       columnNumber: 9
@@ -9650,7 +9680,7 @@ function Tips() {
       lineNumber: 322,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime20.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
       fileName: "app/routes/submit-post.tsx",
       lineNumber: 326,
       columnNumber: 7
@@ -9729,7 +9759,7 @@ __export(media_kit_exports, {
   default: () => MediaKit2,
   meta: () => meta12
 });
-var import_react29 = require("@remix-run/react"), import_react30 = require("react"), import_jsx_dev_runtime21 = require("react/jsx-dev-runtime"), meta12 = () => ({
+var import_react30 = require("@remix-run/react"), import_react31 = require("react"), import_jsx_dev_runtime22 = require("react/jsx-dev-runtime"), meta12 = () => ({
   title: "Media kit / thepoast",
   description: "Find out who reads thepoast."
 }), STATS = [
@@ -9784,8 +9814,8 @@ var CAMPAIGNS = [
   }
 ], PARTNER_PATH = "/partner", BANNER_TRIGGER9 = 0.75;
 function useReachedEndOfPage4() {
-  let endRef = (0, import_react30.useRef)(null), [reached, setReached] = (0, import_react30.useState)(!1);
-  return (0, import_react30.useEffect)(() => {
+  let endRef = (0, import_react31.useRef)(null), [reached, setReached] = (0, import_react31.useState)(!1);
+  return (0, import_react31.useEffect)(() => {
     let element = endRef.current;
     if (!element)
       return;
@@ -9804,306 +9834,299 @@ function useReachedEndOfPage4() {
   }, []), { endRef, reached };
 }
 function MediaKit2() {
-  let { endRef, reached } = useReachedEndOfPage4(), navigate = (0, import_react29.useNavigate)();
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-page ad-booking-page mk-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.PrefetchPageLinks, { page: PARTNER_PATH }, void 0, !1, {
+  let { endRef, reached } = useReachedEndOfPage4(), navigate = (0, import_react30.useNavigate)();
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "feed-page ad-booking-page mk-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.PrefetchPageLinks, { page: PARTNER_PATH }, void 0, !1, {
       fileName: "app/routes/media-kit.tsx",
       lineNumber: 125,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
-        fileName: "app/routes/media-kit.tsx",
-        lineNumber: 129,
-        columnNumber: 11
-      }, this) }, void 0, !1, {
-        fileName: "app/routes/media-kit.tsx",
-        lineNumber: 128,
-        columnNumber: 9
-      }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { className: "feed-subscribe", to: PARTNER_PATH, prefetch: "intent", children: "Get Started" }, void 0, !1, {
-        fileName: "app/routes/media-kit.tsx",
-        lineNumber: 132,
-        columnNumber: 9
-      }, this)
-    ] }, void 0, !0, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
+      fileName: "app/routes/media-kit.tsx",
+      lineNumber: 129,
+      columnNumber: 11
+    }, this) }, void 0, !1, {
+      fileName: "app/routes/media-kit.tsx",
+      lineNumber: 128,
+      columnNumber: 9
+    }, this) }, void 0, !1, {
       fileName: "app/routes/media-kit.tsx",
       lineNumber: 127,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("main", { className: "ad-booking-card mk-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-badge", children: "Media Kit" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("main", { className: "ad-booking-card mk-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "ad-badge", children: "Media Kit" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 139,
+        lineNumber: 135,
         columnNumber: 11
       }, this) }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 138,
+        lineNumber: 134,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-stats-title", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-stats-title", children: "By the numbers" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-stats-title", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h2", { className: "mk-section-title", id: "mk-stats-title", children: "By the numbers" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 143,
+          lineNumber: 139,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-stats", children: STATS.map((stat) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-stat", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-stat-value", children: stat.value }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-stats", children: STATS.map((stat) => /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-stat", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-stat-value", children: stat.value }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 149,
+            lineNumber: 145,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-stat-label", children: stat.label }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-stat-label", children: stat.label }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 150,
+            lineNumber: 146,
             columnNumber: 17
           }, this)
         ] }, stat.label, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 148,
+          lineNumber: 144,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 146,
+          lineNumber: 142,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 142,
+        lineNumber: 138,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-audience-title", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-audience-title", children: "Who reads us" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-audience-title", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h2", { className: "mk-section-title", id: "mk-audience-title", children: "Who reads us" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 157,
+          lineNumber: 153,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-chips", children: AUDIENCE.map((group) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-chip", children: group }, group, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-chips", children: AUDIENCE.map((group) => /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-chip", children: group }, group, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 162,
+          lineNumber: 158,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 160,
+          lineNumber: 156,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 156,
+        lineNumber: 152,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-formats-title", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-formats-title", children: "Advertise with us" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-formats-title", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h2", { className: "mk-section-title", id: "mk-formats-title", children: "Advertise with us" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 170,
+          lineNumber: 166,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-formats", children: FORMATS.map((format) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("article", { className: "mk-format", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h3", { children: format.title }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-formats", children: FORMATS.map((format) => /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("article", { className: "mk-format", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h3", { children: format.title }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 176,
+            lineNumber: 172,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { children: format.body }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("p", { children: format.body }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 177,
+            lineNumber: 173,
             columnNumber: 17
           }, this)
         ] }, format.title, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 175,
+          lineNumber: 171,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 173,
+          lineNumber: 169,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 169,
+        lineNumber: 165,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-pricing-title", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-pricing-title", children: "Pricing" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-pricing-title", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h2", { className: "mk-section-title", id: "mk-pricing-title", children: "Pricing" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 184,
+          lineNumber: 180,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-price", children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("ul", { className: "mk-price-list", children: CAMPAIGNS.map((campaign) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("li", { className: "mk-price-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-price-info", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-name", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-price", children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("ul", { className: "mk-price-list", children: CAMPAIGNS.map((campaign) => /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("li", { className: "mk-price-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-price-info", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-price-name", children: [
               campaign.name,
-              campaign.recommended && /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-badge", children: "Recommended" }, void 0, !1, {
+              campaign.recommended && /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-price-badge", children: "Recommended" }, void 0, !1, {
                 fileName: "app/routes/media-kit.tsx",
-                lineNumber: 195,
+                lineNumber: 191,
                 columnNumber: 25
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 192,
+              lineNumber: 188,
               columnNumber: 21
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-detail", children: campaign.detail }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-price-detail", children: campaign.detail }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 198,
+              lineNumber: 194,
               columnNumber: 21
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 191,
+            lineNumber: 187,
             columnNumber: 19
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "mk-price-cost", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-amount", children: campaign.price }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "mk-price-cost", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-price-amount", children: campaign.price }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 201,
+              lineNumber: 197,
               columnNumber: 21
             }, this),
-            campaign.save && /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "mk-price-save", children: campaign.save }, void 0, !1, {
+            campaign.save && /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "mk-price-save", children: campaign.save }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 202,
+              lineNumber: 198,
               columnNumber: 39
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 200,
+            lineNumber: 196,
             columnNumber: 19
           }, this)
         ] }, campaign.name, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 190,
+          lineNumber: 186,
           columnNumber: 17
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 188,
+          lineNumber: 184,
           columnNumber: 13
         }, this) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 187,
+          lineNumber: 183,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 183,
+        lineNumber: 179,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-steps-title", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("h2", { className: "mk-section-title", id: "mk-steps-title", children: "How it works" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("section", { className: "mk-section", "aria-labelledby": "mk-steps-title", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h2", { className: "mk-section-title", id: "mk-steps-title", children: "How it works" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 211,
+          lineNumber: 207,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "ad-success-steps", children: STEPS4.map((step, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "step-item", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("span", { className: "step-num", children: i + 1 }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "ad-success-steps", children: STEPS4.map((step, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "step-item", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("span", { className: "step-num", children: i + 1 }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 217,
+            lineNumber: 213,
             columnNumber: 17
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "step-content", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("strong", { children: step.title }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "step-content", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("strong", { children: step.title }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 219,
+              lineNumber: 215,
               columnNumber: 19
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { children: step.body }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("p", { children: step.body }, void 0, !1, {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 220,
+              lineNumber: 216,
               columnNumber: 19
             }, this)
           ] }, void 0, !0, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 218,
+            lineNumber: 214,
             columnNumber: 17
           }, this)
         ] }, step.title, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 216,
+          lineNumber: 212,
           columnNumber: 15
         }, this)) }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 214,
+          lineNumber: 210,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 210,
+        lineNumber: 206,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 227,
+        lineNumber: 223,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/media-kit.tsx",
-      lineNumber: 137,
+      lineNumber: 133,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("footer", { className: `feed-footer${reached ? " is-covered" : ""}`, children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-footer-links", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/about", children: "about" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("footer", { className: `feed-footer${reached ? " is-covered" : ""}`, children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "feed-footer-links", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/about", children: "about" }, void 0, !1, {
+          fileName: "app/routes/media-kit.tsx",
+          lineNumber: 228,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/archive", children: "archive" }, void 0, !1, {
+          fileName: "app/routes/media-kit.tsx",
+          lineNumber: 229,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
+          fileName: "app/routes/media-kit.tsx",
+          lineNumber: 230,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+          fileName: "app/routes/media-kit.tsx",
+          lineNumber: 231,
+          columnNumber: 11
+        }, this),
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
           lineNumber: 232,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/archive", children: "archive" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/book", children: "advertise" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
           lineNumber: 233,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react30.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
           fileName: "app/routes/media-kit.tsx",
           lineNumber: 234,
-          columnNumber: 11
-        }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
-          fileName: "app/routes/media-kit.tsx",
-          lineNumber: 235,
-          columnNumber: 11
-        }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
-          fileName: "app/routes/media-kit.tsx",
-          lineNumber: 236,
-          columnNumber: 11
-        }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/book", children: "advertise" }, void 0, !1, {
-          fileName: "app/routes/media-kit.tsx",
-          lineNumber: 237,
-          columnNumber: 11
-        }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(import_react29.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
-          fileName: "app/routes/media-kit.tsx",
-          lineNumber: 238,
           columnNumber: 11
         }, this)
       ] }, void 0, !0, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 231,
+        lineNumber: 227,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 240,
+        lineNumber: 236,
         columnNumber: 9
       }, this)
     ] }, void 0, !0, {
       fileName: "app/routes/media-kit.tsx",
-      lineNumber: 230,
+      lineNumber: 226,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(
+    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(
       "aside",
       {
         className: `feed-banner${reached ? " is-visible" : ""}`,
         "aria-label": "Get Started",
         "aria-hidden": !reached,
-        children: /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-banner-inner", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)("div", { className: "feed-banner-title", children: "Better business performance, fueled by email" }, void 0, !1, {
+        children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "feed-banner-inner", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "feed-banner-title", children: "Better business performance, fueled by email" }, void 0, !1, {
             fileName: "app/routes/media-kit.tsx",
-            lineNumber: 249,
+            lineNumber: 245,
             columnNumber: 11
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime21.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(
             "button",
             {
               type: "button",
@@ -10116,14 +10139,14 @@ function MediaKit2() {
             !1,
             {
               fileName: "app/routes/media-kit.tsx",
-              lineNumber: 253,
+              lineNumber: 249,
               columnNumber: 11
             },
             this
           )
         ] }, void 0, !0, {
           fileName: "app/routes/media-kit.tsx",
-          lineNumber: 248,
+          lineNumber: 244,
           columnNumber: 9
         }, this)
       },
@@ -10131,7 +10154,7 @@ function MediaKit2() {
       !1,
       {
         fileName: "app/routes/media-kit.tsx",
-        lineNumber: 243,
+        lineNumber: 239,
         columnNumber: 7
       },
       this
@@ -10149,42 +10172,42 @@ __export(subscribe_exports, {
   default: () => Subscribe,
   meta: () => meta13
 });
-var import_react31 = require("@remix-run/react"), import_react32 = require("react");
-var import_jsx_dev_runtime22 = require("react/jsx-dev-runtime"), meta13 = () => ({
+var import_react32 = require("@remix-run/react"), import_react33 = require("react");
+var import_jsx_dev_runtime23 = require("react/jsx-dev-runtime"), meta13 = () => ({
   title: "Subscribe / thepoast",
   description: "Get thepoast sent to your inbox every day."
 });
 function Subscribe() {
-  let emailRef = (0, import_react32.useRef)(null);
-  return (0, import_react32.useEffect)(() => {
+  let emailRef = (0, import_react33.useRef)(null);
+  return (0, import_react33.useEffect)(() => {
     var _a2;
     (_a2 = emailRef.current) == null || _a2.focus({ preventScroll: !0 });
-  }, []), /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "subscribe-page feed-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(FeedTopbar, { showSubscribe: !1 }, void 0, !1, {
+  }, []), /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "subscribe-page feed-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(FeedTopbar, { showSubscribe: !1 }, void 0, !1, {
       fileName: "app/routes/subscribe.tsx",
       lineNumber: 25,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("main", { className: "subscribe-card-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "subscribe-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("h1", { className: "subscribe-title", children: "Get thepoast for free" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("main", { className: "subscribe-card-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "subscribe-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("h1", { className: "subscribe-title", children: "Get it in your inbox." }, void 0, !1, {
         fileName: "app/routes/subscribe.tsx",
         lineNumber: 29,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("p", { className: "subscribe-sub", children: "Subscibe for a curated feed of what's new every day." }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("p", { className: "subscribe-sub", children: "Today's top posts. In your inbox." }, void 0, !1, {
         fileName: "app/routes/subscribe.tsx",
         lineNumber: 30,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(
         "form",
         {
           method: "post",
           action: "https://app.thepoast.com/subscription/form",
           className: "subscribe-form",
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "subscribe-input-bar", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "subscribe-input-bar", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(
                 "input",
                 {
                   className: "subscribe-input email-input",
@@ -10203,7 +10226,7 @@ function Subscribe() {
                 },
                 this
               ),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("button", { className: "subscribe-submit", type: "submit", children: "Subscribe" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("button", { className: "subscribe-submit", type: "submit", children: "Subscribe" }, void 0, !1, {
                 fileName: "app/routes/subscribe.tsx",
                 lineNumber: 48,
                 columnNumber: 15
@@ -10213,7 +10236,7 @@ function Subscribe() {
               lineNumber: 39,
               columnNumber: 13
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "subscribe-altcha", children: /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "subscribe-altcha", children: /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
               fileName: "app/routes/subscribe.tsx",
               lineNumber: 54,
               columnNumber: 15
@@ -10222,7 +10245,7 @@ function Subscribe() {
               lineNumber: 53,
               columnNumber: 13
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(
               "input",
               {
                 id: "6d48f",
@@ -10239,22 +10262,22 @@ function Subscribe() {
               },
               this
             ),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("input", { type: "hidden", name: "nonce" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("input", { type: "hidden", name: "nonce" }, void 0, !1, {
               fileName: "app/routes/subscribe.tsx",
               lineNumber: 63,
               columnNumber: 13
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)("div", { className: "feed-legal", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "feed-legal", children: [
               "By submitting, you agree to our",
               " ",
-              /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react31.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(import_react32.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
                 fileName: "app/routes/subscribe.tsx",
                 lineNumber: 67,
                 columnNumber: 15
               }, this),
               " &",
               " ",
-              /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react31.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(import_react32.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
                 fileName: "app/routes/subscribe.tsx",
                 lineNumber: 68,
                 columnNumber: 15
@@ -10275,7 +10298,7 @@ function Subscribe() {
         },
         this
       ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(import_react31.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(import_react32.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/routes/subscribe.tsx",
         lineNumber: 72,
         columnNumber: 11
@@ -10289,7 +10312,7 @@ function Subscribe() {
       lineNumber: 27,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime22.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/subscribe.tsx",
       lineNumber: 78,
       columnNumber: 7
@@ -10307,13 +10330,13 @@ __export(thank_you_exports, {
   default: () => ThankYou,
   meta: () => meta14
 });
-var import_react33 = require("@remix-run/react"), import_jsx_dev_runtime23 = require("react/jsx-dev-runtime"), meta14 = () => ({
+var import_react34 = require("@remix-run/react"), import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta14 = () => ({
   title: "Request Received / thepoast",
   robots: "noindex"
 });
 function ThankYou() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("header", { className: "feed-topbar", children: /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(import_react33.Link, { className: "feed-mark", to: "/", "aria-label": "Back to thepoast homepage", children: /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("header", { className: "feed-topbar", children: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(import_react34.Link, { className: "feed-mark", to: "/", "aria-label": "Back to thepoast homepage", children: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("img", { src: "/img/tp3.png", alt: "thepoast", decoding: "async" }, void 0, !1, {
       fileName: "app/routes/thank-you.tsx",
       lineNumber: 14,
       columnNumber: 11
@@ -10326,8 +10349,8 @@ function ThankYou() {
       lineNumber: 12,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("main", { className: "ad-booking-card ad-success-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "ad-success-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(
+    /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("main", { className: "ad-booking-card ad-success-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "ad-success-icon", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(
         "svg",
         {
           viewBox: "0 0 24 24",
@@ -10336,7 +10359,7 @@ function ThankYou() {
           strokeWidth: "2",
           strokeLinecap: "round",
           strokeLinejoin: "round",
-          children: /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("polyline", { points: "20 6 9 17 4 12" }, void 0, !1, {
+          children: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("polyline", { points: "20 6 9 17 4 12" }, void 0, !1, {
             fileName: "app/routes/thank-you.tsx",
             lineNumber: 28,
             columnNumber: 13
@@ -10355,13 +10378,13 @@ function ThankYou() {
         lineNumber: 19,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "ad-booking-header", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("h1", { className: "ad-booking-title", children: "Request received" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "ad-booking-header", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("h1", { className: "ad-booking-title", children: "Request received" }, void 0, !1, {
           fileName: "app/routes/thank-you.tsx",
           lineNumber: 33,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("p", { className: "ad-booking-sub", children: "Thanks for your interest in advertising with thepoast." }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("p", { className: "ad-booking-sub", children: "Thanks for your interest in advertising with thepoast." }, void 0, !1, {
           fileName: "app/routes/thank-you.tsx",
           lineNumber: 34,
           columnNumber: 11
@@ -10371,20 +10394,20 @@ function ThankYou() {
         lineNumber: 32,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "ad-success-steps", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "step-item", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("span", { className: "step-num", children: "1" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "ad-success-steps", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "step-item", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "step-num", children: "1" }, void 0, !1, {
             fileName: "app/routes/thank-you.tsx",
             lineNumber: 41,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "step-content", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("strong", { children: "We review your request" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "step-content", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("strong", { children: "We review your request" }, void 0, !1, {
               fileName: "app/routes/thank-you.tsx",
               lineNumber: 43,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("p", { children: "Our team looks at every inquiry within 24 hours." }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("p", { children: "Our team looks at every inquiry within 24 hours." }, void 0, !1, {
               fileName: "app/routes/thank-you.tsx",
               lineNumber: 44,
               columnNumber: 15
@@ -10399,19 +10422,19 @@ function ThankYou() {
           lineNumber: 40,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "step-item", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("span", { className: "step-num", children: "2" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "step-item", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "step-num", children: "2" }, void 0, !1, {
             fileName: "app/routes/thank-you.tsx",
             lineNumber: 48,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "step-content", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("strong", { children: "We reach out by email" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "step-content", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("strong", { children: "We reach out by email" }, void 0, !1, {
               fileName: "app/routes/thank-you.tsx",
               lineNumber: 50,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("p", { children: "Expect a note with availability, pricing, and next steps." }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("p", { children: "Expect a note with availability, pricing, and next steps." }, void 0, !1, {
               fileName: "app/routes/thank-you.tsx",
               lineNumber: 51,
               columnNumber: 15
@@ -10426,19 +10449,19 @@ function ThankYou() {
           lineNumber: 47,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "step-item", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("span", { className: "step-num", children: "3" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "step-item", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "step-num", children: "3" }, void 0, !1, {
             fileName: "app/routes/thank-you.tsx",
             lineNumber: 55,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("div", { className: "step-content", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("strong", { children: "Your campaign goes live" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "step-content", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("strong", { children: "Your campaign goes live" }, void 0, !1, {
               fileName: "app/routes/thank-you.tsx",
               lineNumber: 57,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)("p", { children: "Once creative is approved, we schedule your start date." }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("p", { children: "Once creative is approved, we schedule your start date." }, void 0, !1, {
               fileName: "app/routes/thank-you.tsx",
               lineNumber: 58,
               columnNumber: 15
@@ -10458,7 +10481,7 @@ function ThankYou() {
         lineNumber: 39,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime23.jsxDEV)(import_react33.Link, { to: "/", className: "back-btn ad-success-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(import_react34.Link, { to: "/", className: "back-btn ad-success-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/routes/thank-you.tsx",
         lineNumber: 63,
         columnNumber: 9
@@ -10481,11 +10504,11 @@ __export(manager_exports, {
   default: () => Portal2,
   meta: () => meta15
 });
-var import_react34 = require("@remix-run/react");
-var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => ({
+var import_react35 = require("@remix-run/react");
+var import_jsx_dev_runtime25 = require("react/jsx-dev-runtime"), meta15 = () => ({
   title: "thepoast Ads Manager",
   description: "Book a new campaign, share an existing one, or explore our media kit, all in one place."
-}), Glyph2 = ({ children }) => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(
+}), Glyph2 = ({ children }) => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
   "svg",
   {
     viewBox: "0 0 24 24",
@@ -10506,7 +10529,7 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
     columnNumber: 3
   },
   this
-), BoltIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(Glyph2, { children: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" }, void 0, !1, {
+), BoltIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(Glyph2, { children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z" }, void 0, !1, {
   fileName: "app/routes/manager.tsx",
   lineNumber: 39,
   columnNumber: 5
@@ -10514,18 +10537,18 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
   fileName: "app/routes/manager.tsx",
   lineNumber: 38,
   columnNumber: 3
-}, this), MegaphoneIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(Glyph2, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M3 10v4h3l7 4V6L6 10H3Z" }, void 0, !1, {
+}, this), MegaphoneIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(Glyph2, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M3 10v4h3l7 4V6L6 10H3Z" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 45,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M16.5 8.5a5 5 0 0 1 0 7" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M16.5 8.5a5 5 0 0 1 0 7" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 46,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M19 6a8.5 8.5 0 0 1 0 12" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M19 6a8.5 8.5 0 0 1 0 12" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 47,
     columnNumber: 5
@@ -10534,13 +10557,13 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
   fileName: "app/routes/manager.tsx",
   lineNumber: 44,
   columnNumber: 3
-}, this), LinkIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(Glyph2, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" }, void 0, !1, {
+}, this), LinkIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(Glyph2, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M10 14a4 4 0 0 0 5.66 0l3-3a4 4 0 0 0-5.66-5.66l-1 1" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 53,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M14 10a4 4 0 0 0-5.66 0l-3 3a4 4 0 0 0 5.66 5.66l1-1" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 54,
     columnNumber: 5
@@ -10549,18 +10572,18 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
   fileName: "app/routes/manager.tsx",
   lineNumber: 52,
   columnNumber: 3
-}, this), ChartIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(Glyph2, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M5 20v-7" }, void 0, !1, {
+}, this), ChartIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(Glyph2, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M5 20v-7" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 60,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M12 20V5" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M12 20V5" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 61,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M19 20V9" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M19 20V9" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 62,
     columnNumber: 5
@@ -10569,18 +10592,18 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
   fileName: "app/routes/manager.tsx",
   lineNumber: 59,
   columnNumber: 3
-}, this), ArchiveIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(Glyph2, { children: [
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("rect", { x: "3", y: "4", width: "18", height: "4", rx: "1" }, void 0, !1, {
+}, this), ArchiveIcon2 = () => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(Glyph2, { children: [
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("rect", { x: "3", y: "4", width: "18", height: "4", rx: "1" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 68,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M5 8v11a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 69,
     columnNumber: 5
   }, this),
-  /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("path", { d: "M10 12h4" }, void 0, !1, {
+  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M10 12h4" }, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 70,
     columnNumber: 5
@@ -10593,7 +10616,7 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
   href: "/foryou",
   title: "Explore the opportunity",
   description: "For advertisers who want to see how it looks",
-  icon: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(BoltIcon2, {}, void 0, !1, {
+  icon: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(BoltIcon2, {}, void 0, !1, {
     fileName: "app/routes/manager.tsx",
     lineNumber: 94,
     columnNumber: 9
@@ -10606,7 +10629,7 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
     href: "/book",
     title: "Book an ad",
     description: "For advertisers who want a quick placement with a defined price",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(ChartIcon2, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(ChartIcon2, {}, void 0, !1, {
       fileName: "app/routes/manager.tsx",
       lineNumber: 106,
       columnNumber: 11
@@ -10618,7 +10641,7 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
     href: "/link",
     title: "Use an existing ad",
     description: "For advertisers who already have creative running on social",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(LinkIcon2, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(LinkIcon2, {}, void 0, !1, {
       fileName: "app/routes/manager.tsx",
       lineNumber: 114,
       columnNumber: 11
@@ -10630,7 +10653,7 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
     href: "/partner",
     title: "Create a campaign",
     description: "For advertisers who want to choose their schedule, goal, and budget",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(MegaphoneIcon2, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(MegaphoneIcon2, {}, void 0, !1, {
       fileName: "app/routes/manager.tsx",
       lineNumber: 122,
       columnNumber: 11
@@ -10642,7 +10665,7 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
     href: "/media-kit",
     title: "See our media kit",
     description: "For advertisers who want to learn more about our audience",
-    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(ArchiveIcon2, {}, void 0, !1, {
+    icon: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(ArchiveIcon2, {}, void 0, !1, {
       fileName: "app/routes/manager.tsx",
       lineNumber: 130,
       columnNumber: 11
@@ -10652,8 +10675,8 @@ var import_jsx_dev_runtime24 = require("react/jsx-dev-runtime"), meta15 = () => 
   }
 ], tint2 = (from, to, index) => ({ "--from": from, "--to": to, "--i": index });
 function Portal2() {
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("div", { className: "feed-page ad-booking-page pt-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "feed-page ad-booking-page pt-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
       FeedTopbar,
       {
         showSubscribe: !1,
@@ -10673,32 +10696,32 @@ function Portal2() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("main", { className: "ad-booking-card pt-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(
-        import_react34.Link,
+    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("main", { className: "ad-booking-card pt-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
+        import_react35.Link,
         {
           to: FEATURED2.href,
           prefetch: "intent",
           className: "pt-featured",
           style: tint2(FEATURED2.from, FEATURED2.to, 0),
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-icon pt-icon-lg", "aria-hidden": "true", children: FEATURED2.icon }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-icon pt-icon-lg", "aria-hidden": "true", children: FEATURED2.icon }, void 0, !1, {
               fileName: "app/routes/manager.tsx",
               lineNumber: 164,
               columnNumber: 11
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-featured-body", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-eyebrow", children: FEATURED2.note }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-featured-body", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-eyebrow", children: FEATURED2.note }, void 0, !1, {
                 fileName: "app/routes/manager.tsx",
                 lineNumber: 168,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-featured-title", children: FEATURED2.title }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-featured-title", children: FEATURED2.title }, void 0, !1, {
                 fileName: "app/routes/manager.tsx",
                 lineNumber: 169,
                 columnNumber: 13
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-desc", children: FEATURED2.description }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-desc", children: FEATURED2.description }, void 0, !1, {
                 fileName: "app/routes/manager.tsx",
                 lineNumber: 170,
                 columnNumber: 13
@@ -10708,7 +10731,7 @@ function Portal2() {
               lineNumber: 167,
               columnNumber: 11
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-featured-cta", children: FEATURED2.cta }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-featured-cta", children: FEATURED2.cta }, void 0, !1, {
               fileName: "app/routes/manager.tsx",
               lineNumber: 172,
               columnNumber: 11
@@ -10724,15 +10747,15 @@ function Portal2() {
         },
         this
       ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("nav", { className: "pt-grid", "aria-label": "Portal", children: APPS2.map((app, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(
-        import_react34.Link,
+      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("nav", { className: "pt-grid", "aria-label": "Portal", children: APPS2.map((app, i) => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
+        import_react35.Link,
         {
           to: app.href,
           prefetch: "intent",
           className: "pt-tile",
           style: tint2(app.from, app.to, i + 1),
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-tile-top", children: /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-icon", "aria-hidden": "true", children: app.icon }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-tile-top", children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-icon", "aria-hidden": "true", children: app.icon }, void 0, !1, {
               fileName: "app/routes/manager.tsx",
               lineNumber: 187,
               columnNumber: 17
@@ -10741,13 +10764,13 @@ function Portal2() {
               lineNumber: 186,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-tile-body", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-tile-title", children: app.title }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-tile-body", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-tile-title", children: app.title }, void 0, !1, {
                 fileName: "app/routes/manager.tsx",
                 lineNumber: 192,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)("span", { className: "pt-desc", children: app.description }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "pt-desc", children: app.description }, void 0, !1, {
                 fileName: "app/routes/manager.tsx",
                 lineNumber: 193,
                 columnNumber: 17
@@ -10772,7 +10795,7 @@ function Portal2() {
         lineNumber: 177,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(import_react34.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_react35.Link, { to: "/", className: "back-btn", children: "\u2190 Back to thepoast" }, void 0, !1, {
         fileName: "app/routes/manager.tsx",
         lineNumber: 199,
         columnNumber: 9
@@ -10782,7 +10805,7 @@ function Portal2() {
       lineNumber: 157,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime24.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/manager.tsx",
       lineNumber: 204,
       columnNumber: 7
@@ -10802,8 +10825,8 @@ __export(partner_exports, {
   headers: () => headers8,
   meta: () => meta16
 });
-var import_react35 = require("react"), import_node8 = require("@remix-run/node"), import_react36 = require("@remix-run/react");
-var import_jsx_dev_runtime25 = require("react/jsx-dev-runtime"), meta16 = () => ({
+var import_react36 = require("react"), import_node8 = require("@remix-run/node"), import_react37 = require("@remix-run/react");
+var import_jsx_dev_runtime26 = require("react/jsx-dev-runtime"), meta16 = () => ({
   title: "New campaign / thepoast",
   description: "Create an ad campaign for your company or brand here."
 }), THANK_YOU_PATH = "/thank-you";
@@ -10858,24 +10881,24 @@ var headers8 = () => ({
     howItWorks: "We'll optimize delivery toward people most likely to complete a purchase or other conversion event on your site.",
     goodFor: ["Conversions", "Website purchases"]
   }
-], ObjectiveIconSvg = (0, import_react35.memo)(({ name }) => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: {
-  heart: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.78-8.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" }, void 0, !1, {
+], ObjectiveIconSvg = (0, import_react36.memo)(({ name }) => /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("svg", { viewBox: "0 0 24 24", fill: "none", stroke: "currentColor", strokeWidth: "2", strokeLinecap: "round", strokeLinejoin: "round", "aria-hidden": "true", children: {
+  heart: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l8.78-8.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" }, void 0, !1, {
     fileName: "app/routes/partner.tsx",
     lineNumber: 119,
     columnNumber: 7
   }, this),
-  globe: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_jsx_dev_runtime25.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("circle", { cx: "12", cy: "12", r: "10" }, void 0, !1, {
+  globe: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_jsx_dev_runtime26.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("circle", { cx: "12", cy: "12", r: "10" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 123,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("line", { x1: "2", y1: "12", x2: "22", y2: "12" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("line", { x1: "2", y1: "12", x2: "22", y2: "12" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 124,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 125,
       columnNumber: 9
@@ -10885,13 +10908,13 @@ var headers8 = () => ({
     lineNumber: 122,
     columnNumber: 7
   }, this),
-  video: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_jsx_dev_runtime25.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("rect", { x: "2", y: "4", width: "20", height: "16", rx: "3", ry: "3" }, void 0, !1, {
+  video: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_jsx_dev_runtime26.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("rect", { x: "2", y: "4", width: "20", height: "16", rx: "3", ry: "3" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 130,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M10 9l5 3-5 3V9z" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M10 9l5 3-5 3V9z" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 131,
       columnNumber: 9
@@ -10901,13 +10924,13 @@ var headers8 = () => ({
     lineNumber: 129,
     columnNumber: 7
   }, this),
-  smartphone: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_jsx_dev_runtime25.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("rect", { x: "5", y: "2", width: "14", height: "20", rx: "3", ry: "3" }, void 0, !1, {
+  smartphone: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_jsx_dev_runtime26.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("rect", { x: "5", y: "2", width: "14", height: "20", rx: "3", ry: "3" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 136,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("line", { x1: "12", y1: "18", x2: "12.01", y2: "18", strokeWidth: "3" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("line", { x1: "12", y1: "18", x2: "12.01", y2: "18", strokeWidth: "3" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 137,
       columnNumber: 9
@@ -10917,18 +10940,18 @@ var headers8 = () => ({
     lineNumber: 135,
     columnNumber: 7
   }, this),
-  shopping_bag: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_jsx_dev_runtime25.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" }, void 0, !1, {
+  shopping_bag: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_jsx_dev_runtime26.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 142,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("line", { x1: "3", y1: "6", x2: "21", y2: "6" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("line", { x1: "3", y1: "6", x2: "21", y2: "6" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 143,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M16 10a4 4 0 0 1-8 0" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M16 10a4 4 0 0 1-8 0" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 144,
       columnNumber: 9
@@ -10938,13 +10961,13 @@ var headers8 = () => ({
     lineNumber: 141,
     columnNumber: 7
   }, this),
-  megaphone: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_jsx_dev_runtime25.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M3 11l18-5v12L3 13v-2z" }, void 0, !1, {
+  megaphone: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_jsx_dev_runtime26.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M3 11l18-5v12L3 13v-2z" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 149,
       columnNumber: 9
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("path", { d: "M11.6 16.8a3 3 0 1 1-5.8-1.6" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("path", { d: "M11.6 16.8a3 3 0 1 1-5.8-1.6" }, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 150,
       columnNumber: 9
@@ -11094,11 +11117,11 @@ async function action5({ request }) {
   return (0, import_node8.redirect)(THANK_YOU_PATH);
 }
 function Partner() {
-  let actionData = (0, import_react36.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, submitting = (0, import_react36.useNavigation)().state === "submitting", [objectiveValue, setObjectiveValue] = (0, import_react35.useState)(OBJECTIVES[0].value), selectedObjective = OBJECTIVES.find((o) => o.value === objectiveValue) ?? OBJECTIVES[0], targetDateRef = (0, import_react35.useRef)(null), endDateRef = (0, import_react35.useRef)(null), [startDate, setStartDate] = (0, import_react35.useState)(""), [minDate, setMinDate] = (0, import_react35.useState)(void 0), [campaignName, setCampaignName] = (0, import_react35.useState)("");
-  (0, import_react35.useEffect)(() => {
+  let actionData = (0, import_react37.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, submitting = (0, import_react37.useNavigation)().state === "submitting", [objectiveValue, setObjectiveValue] = (0, import_react36.useState)(OBJECTIVES[0].value), selectedObjective = OBJECTIVES.find((o) => o.value === objectiveValue) ?? OBJECTIVES[0], targetDateRef = (0, import_react36.useRef)(null), endDateRef = (0, import_react36.useRef)(null), [startDate, setStartDate] = (0, import_react36.useState)(""), [minDate, setMinDate] = (0, import_react36.useState)(void 0), [campaignName, setCampaignName] = (0, import_react36.useState)("");
+  (0, import_react36.useEffect)(() => {
     let now = /* @__PURE__ */ new Date(), date = now.toLocaleDateString("en-US", { month: "short", day: "numeric" }), time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
     setCampaignName((current) => current || `Campaign \u2014 ${date} \u2014 ${time}`);
-  }, []), (0, import_react35.useEffect)(() => {
+  }, []), (0, import_react36.useEffect)(() => {
     let d = /* @__PURE__ */ new Date(), pad = (n) => String(n).padStart(2, "0");
     setMinDate(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
   }, []);
@@ -11112,13 +11135,13 @@ function Partner() {
       }
     else
       (_a2 = ref.current) == null || _a2.focus();
-  }, fieldError = (name) => errors[name] ? /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-field-error", role: "alert", children: errors[name] }, void 0, !1, {
+  }, fieldError = (name) => errors[name] ? /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-field-error", role: "alert", children: errors[name] }, void 0, !1, {
     fileName: "app/routes/partner.tsx",
     lineNumber: 394,
     columnNumber: 20
   }, this) : null;
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
       FeedTopbar,
       {
         showSubscribe: !1,
@@ -11135,8 +11158,8 @@ function Partner() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("main", { className: "ad-booking-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-badge", children: "Partner with us" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("main", { className: "ad-booking-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-badge", children: "Partner with us" }, void 0, !1, {
         fileName: "app/routes/partner.tsx",
         lineNumber: 407,
         columnNumber: 11
@@ -11145,21 +11168,21 @@ function Partner() {
         lineNumber: 406,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_react36.Form, { method: "post", className: "ad-booking-form", children: [
-        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: actionData.error }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_react37.Form, { method: "post", className: "ad-booking-form", children: [
+        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: actionData.error }, void 0, !1, {
           fileName: "app/routes/partner.tsx",
           lineNumber: 412,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-form-section", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-group-row", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { htmlFor: "company", children: "Company" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-form-section", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-group-row", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { htmlFor: "company", children: "Company" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 418,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { type: "text", id: "company", name: "company", required: !0, placeholder: "Company *" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { type: "text", id: "company", name: "company", required: !0, placeholder: "Company *" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 419,
                 columnNumber: 17
@@ -11170,13 +11193,13 @@ function Partner() {
               lineNumber: 417,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { htmlFor: "website", children: "Website" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { htmlFor: "website", children: "Website" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 423,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { type: "text", id: "website", name: "website", required: !0, placeholder: "Website *" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { type: "text", id: "website", name: "website", required: !0, placeholder: "Website *" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 424,
                 columnNumber: 17
@@ -11192,14 +11215,14 @@ function Partner() {
             lineNumber: 416,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-group-row", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { htmlFor: "name", children: "Name" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-group-row", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { htmlFor: "name", children: "Name" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 431,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { type: "text", id: "name", name: "name", required: !0, placeholder: "Name *" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { type: "text", id: "name", name: "name", required: !0, placeholder: "Name *" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 432,
                 columnNumber: 17
@@ -11210,13 +11233,13 @@ function Partner() {
               lineNumber: 430,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { htmlFor: "email", children: "Email" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { htmlFor: "email", children: "Email" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 436,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { type: "email", id: "email", name: "email", required: !0, placeholder: "Business Email *" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { type: "email", id: "email", name: "email", required: !0, placeholder: "Business Email *" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 437,
                 columnNumber: 17
@@ -11237,14 +11260,14 @@ function Partner() {
           lineNumber: 415,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-form-section ad-form-setup", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field ad-name-card", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("h2", { className: "ad-section-heading", children: "Campaign Name" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-form-section ad-form-setup", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field ad-name-card", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("h2", { className: "ad-section-heading", children: "Campaign Name" }, void 0, !1, {
               fileName: "app/routes/partner.tsx",
               lineNumber: 445,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -11267,14 +11290,14 @@ function Partner() {
             lineNumber: 444,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("fieldset", { className: "form-field ad-objective-group", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("legend", { children: "Ad Objective" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("fieldset", { className: "form-field ad-objective-group", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("legend", { children: "Ad Objective" }, void 0, !1, {
               fileName: "app/routes/partner.tsx",
               lineNumber: 456,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-objectives", children: OBJECTIVES.map((option) => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { className: "ad-objective", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-objectives", children: OBJECTIVES.map((option) => /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { className: "ad-objective", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
                 "input",
                 {
                   type: "radio",
@@ -11292,9 +11315,9 @@ function Partner() {
                 },
                 this
               ),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-objective-card", children: [
-                /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-objective-head", children: [
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-objective-icon", children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(ObjectiveIconSvg, { name: option.icon }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-objective-card", children: [
+                /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-objective-head", children: [
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-objective-icon", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(ObjectiveIconSvg, { name: option.icon }, void 0, !1, {
                     fileName: "app/routes/partner.tsx",
                     lineNumber: 469,
                     columnNumber: 61
@@ -11309,7 +11332,7 @@ function Partner() {
                   lineNumber: 468,
                   columnNumber: 23
                 }, this),
-                /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-objective-desc", children: option.description }, void 0, !1, {
+                /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-objective-desc", children: option.description }, void 0, !1, {
                   fileName: "app/routes/partner.tsx",
                   lineNumber: 472,
                   columnNumber: 23
@@ -11328,9 +11351,9 @@ function Partner() {
               lineNumber: 457,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-objective-detail", "aria-live": "polite", children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-detail-inner", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-detail-head", children: [
-                /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-detail-icon", children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(ObjectiveIconSvg, { name: selectedObjective.icon }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-objective-detail", "aria-live": "polite", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-detail-inner", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-detail-head", children: [
+                /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-detail-icon", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(ObjectiveIconSvg, { name: selectedObjective.icon }, void 0, !1, {
                   fileName: "app/routes/partner.tsx",
                   lineNumber: 481,
                   columnNumber: 54
@@ -11339,7 +11362,7 @@ function Partner() {
                   lineNumber: 481,
                   columnNumber: 21
                 }, this),
-                /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { className: "ad-detail-name", children: selectedObjective.label }, void 0, !1, {
+                /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { className: "ad-detail-name", children: selectedObjective.label }, void 0, !1, {
                   fileName: "app/routes/partner.tsx",
                   lineNumber: 482,
                   columnNumber: 21
@@ -11349,7 +11372,7 @@ function Partner() {
                 lineNumber: 480,
                 columnNumber: 19
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("p", { className: "ad-detail-lead", children: selectedObjective.description }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("p", { className: "ad-detail-lead", children: selectedObjective.description }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 484,
                 columnNumber: 19
@@ -11373,20 +11396,20 @@ function Partner() {
           lineNumber: 443,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-form-section", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("h2", { className: "ad-section-heading", children: "Schedule & Budget" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-form-section", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("h2", { className: "ad-section-heading", children: "Schedule & Budget" }, void 0, !1, {
             fileName: "app/routes/partner.tsx",
             lineNumber: 491,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-group-row", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { htmlFor: "targetDate", children: "Target Start Date" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-group-row", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { htmlFor: "targetDate", children: "Target Start Date" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 494,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-date-input-wrapper", onClick: () => openPicker(targetDateRef), children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { ref: targetDateRef, type: "date", id: "targetDate", name: "targetDate", required: !0, min: minDate, onChange: (e) => setStartDate(e.target.value) }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-date-input-wrapper", onClick: () => openPicker(targetDateRef), children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { ref: targetDateRef, type: "date", id: "targetDate", name: "targetDate", required: !0, min: minDate, onChange: (e) => setStartDate(e.target.value) }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 496,
                 columnNumber: 19
@@ -11401,13 +11424,13 @@ function Partner() {
               lineNumber: 493,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "form-field", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { htmlFor: "endDate", children: "End Date (Optional)" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "form-field", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { htmlFor: "endDate", children: "End Date (Optional)" }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 501,
                 columnNumber: 17
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-date-input-wrapper", onClick: () => openPicker(endDateRef), children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { ref: endDateRef, type: "date", id: "endDate", name: "endDate", min: startDate || minDate }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-date-input-wrapper", onClick: () => openPicker(endDateRef), children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { ref: endDateRef, type: "date", id: "endDate", name: "endDate", min: startDate || minDate }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 503,
                 columnNumber: 19
@@ -11426,19 +11449,19 @@ function Partner() {
             lineNumber: 492,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("fieldset", { className: "form-field ad-budget", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("legend", { children: "Estimated Budget" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("fieldset", { className: "form-field ad-budget", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("legend", { children: "Estimated Budget" }, void 0, !1, {
               fileName: "app/routes/partner.tsx",
               lineNumber: 509,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-chips", children: BUDGET_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("label", { className: "ad-chip", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { type: "radio", name: "budget", value: option.value, defaultChecked: option.value === BUDGET_OPTIONS[0].value }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-chips", children: BUDGET_OPTIONS.map((option) => /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("label", { className: "ad-chip", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { type: "radio", name: "budget", value: option.value, defaultChecked: option.value === BUDGET_OPTIONS[0].value }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 513,
                 columnNumber: 21
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("span", { children: option.label }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("span", { children: option.label }, void 0, !1, {
                 fileName: "app/routes/partner.tsx",
                 lineNumber: 514,
                 columnNumber: 21
@@ -11462,18 +11485,18 @@ function Partner() {
           lineNumber: 490,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("input", { type: "text", name: "nonce", className: "hp-field", tabIndex: -1, autoComplete: "off" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("input", { type: "text", name: "nonce", className: "hp-field", tabIndex: -1, autoComplete: "off" }, void 0, !1, {
           fileName: "app/routes/partner.tsx",
           lineNumber: 521,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", disabled: submitting, children: submitting ? "Submitting Request..." : "Submit New Campaign" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", disabled: submitting, children: submitting ? "Submitting Request..." : "Submit New Campaign" }, void 0, !1, {
           fileName: "app/routes/partner.tsx",
           lineNumber: 523,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "ad-form-section ad-form-submit", children: /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "subscribe-altcha", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-form-section ad-form-submit", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "subscribe-altcha", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
             fileName: "app/routes/partner.tsx",
             lineNumber: 529,
             columnNumber: 15
@@ -11493,17 +11516,17 @@ function Partner() {
         lineNumber: 410,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)("div", { className: "feed-legal", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "feed-legal", children: [
         "By submitting, you agree to our",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_react36.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_react37.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/partner.tsx",
           lineNumber: 536,
           columnNumber: 15
         }, this),
         " &",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_react36.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_react37.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/routes/partner.tsx",
           lineNumber: 537,
           columnNumber: 15
@@ -11513,7 +11536,7 @@ function Partner() {
         lineNumber: 534,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(import_react36.Link, { to: "/manager", className: "back-btn", children: "\u2190 Back to Ads Manager" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(import_react37.Link, { to: "/manager", className: "back-btn", children: "\u2190 Back to Ads Manager" }, void 0, !1, {
         fileName: "app/routes/partner.tsx",
         lineNumber: 540,
         columnNumber: 9
@@ -11523,7 +11546,7 @@ function Partner() {
       lineNumber: 405,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime25.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/partner.tsx",
       lineNumber: 545,
       columnNumber: 7
@@ -11541,15 +11564,15 @@ __export(about_exports, {
   default: () => About,
   meta: () => meta17
 });
-var import_react37 = require("react"), import_react38 = require("@remix-run/react");
-var import_jsx_dev_runtime26 = require("react/jsx-dev-runtime"), meta17 = () => ({
+var import_react38 = require("react"), import_react39 = require("@remix-run/react");
+var import_jsx_dev_runtime27 = require("react/jsx-dev-runtime"), meta17 = () => ({
   title: "About / thepoast",
   description: "Learn more about thepoast."
 });
 var BANNER_TRIGGER10 = 0.75;
 function useReachedEndOfPage5() {
-  let endRef = (0, import_react37.useRef)(null), [reached, setReached] = (0, import_react37.useState)(!1);
-  return (0, import_react37.useEffect)(() => {
+  let endRef = (0, import_react38.useRef)(null), [reached, setReached] = (0, import_react38.useState)(!1);
+  return (0, import_react38.useEffect)(() => {
     let element = endRef.current;
     if (!element)
       return;
@@ -11575,11 +11598,11 @@ function useReachedEndOfPage5() {
   };
 }
 function About() {
-  let { endRef, reached } = useReachedEndOfPage5(), [forced, setForced] = (0, import_react37.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react37.useState)(!1), footerRef = (0, import_react37.useRef)(null), previousReached = (0, import_react37.useRef)(!1), bannerVisible = reached || forced;
-  return (0, import_react37.useEffect)(() => {
+  let { endRef, reached } = useReachedEndOfPage5(), [forced, setForced] = (0, import_react38.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react38.useState)(!1), footerRef = (0, import_react38.useRef)(null), previousReached = (0, import_react38.useRef)(!1), bannerVisible = reached || forced;
+  return (0, import_react38.useEffect)(() => {
     previousReached.current && !reached && (setForced(!1), setExpandBanner(!1)), previousReached.current = reached;
-  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "feed-page ad-booking-page about-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
+  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { className: "feed-page ad-booking-page about-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
       FeedTopbar,
       {
         hidden: reached,
@@ -11600,8 +11623,8 @@ function About() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("main", { className: "ad-booking-card about-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "ad-badge", children: "About Us" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("main", { className: "ad-booking-card about-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { className: "ad-badge", children: "About Us" }, void 0, !1, {
         fileName: "app/routes/about.tsx",
         lineNumber: 148,
         columnNumber: 11
@@ -11610,12 +11633,12 @@ function About() {
         lineNumber: 147,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
         "section",
         {
           className: "about-section",
           "aria-labelledby": "about-what",
-          children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("p", { className: "about-text", children: "thepoast is a newsfeed you subscribe to." }, void 0, !1, {
+          children: /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("p", { className: "about-text", children: "thepoast is a newsfeed you subscribe to." }, void 0, !1, {
             fileName: "app/routes/about.tsx",
             lineNumber: 157,
             columnNumber: 11
@@ -11630,9 +11653,9 @@ function About() {
         },
         this
       ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { className: "about-cta", children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-          import_react38.Link,
+      /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { className: "about-cta", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
+          import_react39.Link,
           {
             to: "/",
             className: "about-btn",
@@ -11647,8 +11670,8 @@ function About() {
           },
           this
         ),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
-          import_react38.Link,
+        /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
+          import_react39.Link,
           {
             to: "/book",
             className: "back-btn",
@@ -11668,7 +11691,7 @@ function About() {
         lineNumber: 185,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
         "div",
         {
           ref: endRef,
@@ -11689,7 +11712,7 @@ function About() {
       lineNumber: 146,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/about.tsx",
       lineNumber: 209,
       columnNumber: 9
@@ -11698,7 +11721,7 @@ function About() {
       lineNumber: 208,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime26.jsxDEV)(
+    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
       FeedSubscribeBanner,
       {
         visible: bannerVisible,
@@ -11730,8 +11753,8 @@ __export(feeds_exports, {
   meta: () => meta18,
   shouldRevalidate: () => shouldRevalidate2
 });
-var import_react39 = require("react"), import_react40 = require("@remix-run/react"), import_node9 = require("@remix-run/node");
-var import_jsx_dev_runtime27 = require("react/jsx-dev-runtime"), meta18 = () => ({
+var import_react40 = require("react"), import_react41 = require("@remix-run/react"), import_node9 = require("@remix-run/node");
+var import_jsx_dev_runtime28 = require("react/jsx-dev-runtime"), meta18 = () => ({
   title: "Past feeds / thepoast",
   description: "See every feed we've ever posted."
 }), links10 = () => [
@@ -11825,8 +11848,8 @@ async function fetchIssue(id, signal) {
   throw lastError;
 }
 function useReachedEndOfPage6() {
-  let endRef = (0, import_react39.useRef)(null), [reached, setReached] = (0, import_react39.useState)(!1);
-  return (0, import_react39.useEffect)(() => {
+  let endRef = (0, import_react40.useRef)(null), [reached, setReached] = (0, import_react40.useState)(!1);
+  return (0, import_react40.useEffect)(() => {
     let element = endRef.current;
     if (!element)
       return;
@@ -11848,8 +11871,8 @@ function FeedCard2({
   feed,
   priority
 }) {
-  let ref = (0, import_react39.useRef)(null), sideBorders = useSideBorders(), [html, setHtml] = (0, import_react39.useState)(null), [failed, setFailed] = (0, import_react39.useState)(!1);
-  return (0, import_react39.useEffect)(() => {
+  let ref = (0, import_react40.useRef)(null), sideBorders = useSideBorders(), [html, setHtml] = (0, import_react40.useState)(null), [failed, setFailed] = (0, import_react40.useState)(!1);
+  return (0, import_react40.useEffect)(() => {
     if (html || failed)
       return;
     let controller = new AbortController(), load = () => {
@@ -11871,7 +11894,7 @@ function FeedCard2({
     return observer.observe(element), () => {
       controller.abort(), observer.disconnect();
     };
-  }, [feed.id, html, failed, priority]), /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("section", { className: "feed-archive-item", "data-feed-id": feed.id, children: /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { ref, children: html ? /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
+  }, [feed.id, html, failed, priority]), /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("section", { className: "feed-archive-item", "data-feed-id": feed.id, children: /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { ref, children: html ? /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(
     feed_embed_default,
     {
       id: feed.id,
@@ -11890,7 +11913,7 @@ function FeedCard2({
       columnNumber: 11
     },
     this
-  ) : failed ? /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
+  ) : failed ? /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(
     "a",
     {
       href: `/feeds/${feed.id}`,
@@ -11904,17 +11927,17 @@ function FeedCard2({
         ...sideBorders
       },
       children: [
-        /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("strong", { children: feed.subject }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("strong", { children: feed.subject }, void 0, !1, {
           fileName: "app/routes/feeds.tsx",
           lineNumber: 291,
           columnNumber: 13
         }, this),
-        feed.dateLabel && /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { style: { opacity: 0.6, marginTop: 6 }, children: feed.dateLabel }, void 0, !1, {
+        feed.dateLabel && /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { style: { opacity: 0.6, marginTop: 6 }, children: feed.dateLabel }, void 0, !1, {
           fileName: "app/routes/feeds.tsx",
           lineNumber: 292,
           columnNumber: 32
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { style: { opacity: 0.6, marginTop: 6 }, children: "Read this edition" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { style: { opacity: 0.6, marginTop: 6 }, children: "Read this edition" }, void 0, !1, {
           fileName: "app/routes/feeds.tsx",
           lineNumber: 293,
           columnNumber: 13
@@ -11929,7 +11952,7 @@ function FeedCard2({
       columnNumber: 11
     },
     this
-  ) : /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(
+  ) : /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(
     "div",
     {
       className: "feeds-skeleton feed-lazy-placeholder",
@@ -11959,11 +11982,11 @@ function FeedCard2({
   }, this);
 }
 function Feeds() {
-  let { feeds, degraded } = (0, import_react40.useLoaderData)(), { endRef, reached } = useReachedEndOfPage6(), [forced, setForced] = (0, import_react39.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react39.useState)(!1), footerRef = (0, import_react39.useRef)(null), previousReached = (0, import_react39.useRef)(!1), bannerVisible = reached || forced;
-  return (0, import_react39.useEffect)(() => {
+  let { feeds, degraded } = (0, import_react41.useLoaderData)(), { endRef, reached } = useReachedEndOfPage6(), [forced, setForced] = (0, import_react40.useState)(!1), [expandBanner, setExpandBanner] = (0, import_react40.useState)(!1), footerRef = (0, import_react40.useRef)(null), previousReached = (0, import_react40.useRef)(!1), bannerVisible = reached || forced;
+  return (0, import_react40.useEffect)(() => {
     previousReached.current && !reached && (setForced(!1), setExpandBanner(!1)), previousReached.current = reached;
-  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { className: "feed-page feeds-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: (event) => {
+  }, [reached]), /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { className: "feed-page feeds-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(FeedTopbar, { hidden: reached, onSubscribe: (event) => {
       var _a2;
       event.preventDefault(), setForced(!0), setExpandBanner(!0), (_a2 = footerRef.current) == null || _a2.scrollIntoView({ behavior: "smooth", block: "end" });
     } }, void 0, !1, {
@@ -11971,17 +11994,17 @@ function Feeds() {
       lineNumber: 338,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("main", { className: "feeds-stream", children: [
-      feeds.length === 0 ? /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { className: "feeds-empty", children: degraded ? "The archive is taking a moment. Please refresh shortly." : "No feeds yet." }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("main", { className: "feeds-stream", children: [
+      feeds.length === 0 ? /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { className: "feeds-empty", children: degraded ? "The archive is taking a moment. Please refresh shortly." : "No feeds yet." }, void 0, !1, {
         fileName: "app/routes/feeds.tsx",
         lineNumber: 342,
         columnNumber: 11
-      }, this) : feeds.map((feed, index) => /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(FeedCard2, { feed, priority: index === 0 }, feed.id, !1, {
+      }, this) : feeds.map((feed, index) => /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(FeedCard2, { feed, priority: index === 0 }, feed.id, !1, {
         fileName: "app/routes/feeds.tsx",
         lineNumber: 347,
         columnNumber: 13
       }, this)),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/feeds.tsx",
         lineNumber: 351,
         columnNumber: 9
@@ -11991,7 +12014,7 @@ function Feeds() {
       lineNumber: 340,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { ref: footerRef, children: /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(FeedFooter, { covered: bannerVisible }, void 0, !1, {
       fileName: "app/routes/feeds.tsx",
       lineNumber: 355,
       columnNumber: 9
@@ -12000,7 +12023,7 @@ function Feeds() {
       lineNumber: 354,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime27.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(FeedSubscribeBanner, { visible: bannerVisible, forceExpanded: expandBanner }, void 0, !1, {
       fileName: "app/routes/feeds.tsx",
       lineNumber: 358,
       columnNumber: 7
@@ -12020,12 +12043,12 @@ __export(routes_exports, {
   links: () => links11,
   meta: () => meta19
 });
-var import_react42 = require("react"), import_react43 = require("@remix-run/react");
+var import_react43 = require("react"), import_react44 = require("@remix-run/react");
 
 // app/components/featured-card.tsx
-var import_react41 = require("react"), import_jsx_dev_runtime28 = require("react/jsx-dev-runtime");
+var import_react42 = require("react"), import_jsx_dev_runtime29 = require("react/jsx-dev-runtime");
 function FeaturedCard({ id }) {
-  let frameRef = (0, import_react41.useRef)(null), observerRef = (0, import_react41.useRef)(), [height, setHeight] = (0, import_react41.useState)(400), [failed, setFailed] = (0, import_react41.useState)(!1), connect = () => {
+  let frameRef = (0, import_react42.useRef)(null), observerRef = (0, import_react42.useRef)(), [height, setHeight] = (0, import_react42.useState)(400), [failed, setFailed] = (0, import_react42.useState)(!1), connect = () => {
     var _a2, _b2;
     let doc = (_a2 = frameRef.current) == null ? void 0 : _a2.contentDocument;
     if (!(doc != null && doc.body) || doc.URL === "about:blank" || doc.readyState !== "complete")
@@ -12045,10 +12068,10 @@ function FeaturedCard({ id }) {
       a.target = "_blank", a.rel = "noopener noreferrer";
     }), (_b2 = observerRef.current) == null || _b2.disconnect(), observerRef.current = new ResizeObserver(() => setHeight(doc.body.scrollHeight)), observerRef.current.observe(doc.body);
   };
-  return (0, import_react41.useEffect)(() => (connect(), () => {
+  return (0, import_react42.useEffect)(() => (connect(), () => {
     var _a2;
     return (_a2 = observerRef.current) == null ? void 0 : _a2.disconnect();
-  }), []), failed ? null : /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)("div", { className: "feed-featured-card", children: /* @__PURE__ */ (0, import_jsx_dev_runtime28.jsxDEV)(
+  }), []), failed ? null : /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-featured-card", children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
     "iframe",
     {
       ref: frameRef,
@@ -12074,7 +12097,7 @@ function FeaturedCard({ id }) {
 }
 
 // app/routes/index.tsx
-var import_jsx_dev_runtime29 = require("react/jsx-dev-runtime"), meta19 = () => ({
+var import_jsx_dev_runtime30 = require("react/jsx-dev-runtime"), meta19 = () => ({
   title: "thepoast"
 }), links11 = () => [
   {
@@ -12089,8 +12112,8 @@ var import_jsx_dev_runtime29 = require("react/jsx-dev-runtime"), meta19 = () => 
   "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
 }), BANNER_TRIGGER12 = 0.85;
 function useReachedEndOfFeed6() {
-  let endRef = (0, import_react42.useRef)(null), [reached, setReached] = (0, import_react42.useState)(!1);
-  return (0, import_react42.useEffect)(() => {
+  let endRef = (0, import_react43.useRef)(null), [reached, setReached] = (0, import_react43.useState)(!1);
+  return (0, import_react43.useEffect)(() => {
     let el = endRef.current;
     if (!el)
       return;
@@ -12111,53 +12134,29 @@ function useReachedEndOfFeed6() {
   }, []), { endRef, reached };
 }
 function Index() {
-  let { endRef, reached } = useReachedEndOfFeed6(), [expanded, setExpanded] = (0, import_react42.useState)(!1), [forced, setForced] = (0, import_react42.useState)(!1), footerRef = (0, import_react42.useRef)(null), emailRef = (0, import_react42.useRef)(null), prevReached = (0, import_react42.useRef)(!1), bannerVisible = reached || forced;
-  (0, import_react42.useEffect)(() => {
+  let { endRef, reached } = useReachedEndOfFeed6(), [expanded, setExpanded] = (0, import_react43.useState)(!1), [forced, setForced] = (0, import_react43.useState)(!1), footerRef = (0, import_react43.useRef)(null), emailRef = (0, import_react43.useRef)(null), prevReached = (0, import_react43.useRef)(!1), bannerVisible = reached || forced;
+  return (0, import_react43.useEffect)(() => {
     prevReached.current && !reached && setForced(!1), prevReached.current = reached;
-  }, [reached]), (0, import_react42.useEffect)(() => {
+  }, [reached]), (0, import_react43.useEffect)(() => {
     var _a2;
     expanded && ((_a2 = emailRef.current) == null || _a2.focus({ preventScroll: !0 }));
-  }, [expanded]);
-  let handleTopbarSubscribe = (e) => {
-    var _a2;
-    e.preventDefault(), setExpanded(!0), setForced(!0), (_a2 = footerRef.current) == null || _a2.scrollIntoView({ behavior: "smooth", block: "end" });
-  };
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("header", { className: `feed-topbar${reached ? " is-hidden" : ""}`, children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { className: "feed-mark", to: "/", children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
-      "img",
-      {
-        src: "/img/tp3.png",
-        alt: "thepoast",
-        decoding: "async"
-      },
-      void 0,
-      !1,
-      {
-        fileName: "app/routes/index.tsx",
-        lineNumber: 132,
-        columnNumber: 11
-      },
-      this
-    ) }, void 0, !1, {
+  }, [expanded]), /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(FeedTabs, { hidden: reached }, void 0, !1, {
       fileName: "app/routes/index.tsx",
-      lineNumber: 131,
-      columnNumber: 9
-    }, this) }, void 0, !1, {
-      fileName: "app/routes/index.tsx",
-      lineNumber: 130,
+      lineNumber: 122,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("main", { className: "feed-stream", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("aside", { className: "feed-featured", "aria-label": "Featured story", children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(FeaturedCard, { id: 3 }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("main", { className: "feed-stream", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("aside", { className: "feed-featured", "aria-label": "Featured story", children: /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(FeaturedCard, { id: 3 }, void 0, !1, {
         fileName: "app/routes/index.tsx",
-        lineNumber: 149,
+        lineNumber: 126,
         columnNumber: 11
       }, this) }, void 0, !1, {
         fileName: "app/routes/index.tsx",
-        lineNumber: 148,
+        lineNumber: 125,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-embed loaded", children: /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
         feed_embed_default,
         {
           id: "live",
@@ -12172,70 +12171,70 @@ function Index() {
         !1,
         {
           fileName: "app/routes/index.tsx",
-          lineNumber: 153,
+          lineNumber: 130,
           columnNumber: 11
         },
         this
       ) }, void 0, !1, {
         fileName: "app/routes/index.tsx",
-        lineNumber: 152,
+        lineNumber: 129,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { ref: endRef, className: "feed-end-marker", "aria-hidden": "true" }, void 0, !1, {
         fileName: "app/routes/index.tsx",
-        lineNumber: 165,
+        lineNumber: 142,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
         "footer",
         {
           ref: footerRef,
           className: `feed-footer${bannerVisible ? " is-covered" : ""}`,
           children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-footer-links", children: [
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/about", children: "about" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-footer-links", children: [
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/about", children: "about" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 173,
+                lineNumber: 150,
                 columnNumber: 11
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/archive", children: "archive" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/archive", children: "archive" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 174,
+                lineNumber: 151,
                 columnNumber: 11
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/submit-post", children: "submit post" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 175,
+                lineNumber: 152,
                 columnNumber: 11
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 176,
+                lineNumber: 153,
                 columnNumber: 11
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 177,
+                lineNumber: 154,
                 columnNumber: 11
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/book", children: "advertise" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/book", children: "advertise" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 178,
+                lineNumber: 155,
                 columnNumber: 11
               }, this),
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/manager", children: "ads manager" }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 179,
+                lineNumber: 156,
                 columnNumber: 11
               }, this)
             ] }, void 0, !0, {
               fileName: "app/routes/index.tsx",
-              lineNumber: 172,
+              lineNumber: 149,
               columnNumber: 9
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
+            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("p", { className: "feed-copyright", children: "thepoast \xA9 2026" }, void 0, !1, {
               fileName: "app/routes/index.tsx",
-              lineNumber: 181,
+              lineNumber: 158,
               columnNumber: 9
             }, this)
           ]
@@ -12244,32 +12243,32 @@ function Index() {
         !0,
         {
           fileName: "app/routes/index.tsx",
-          lineNumber: 168,
+          lineNumber: 145,
           columnNumber: 7
         },
         this
       ),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
         "aside",
         {
           className: `feed-banner${bannerVisible ? " is-visible" : ""}`,
           "aria-label": "Subscribe to thepoast",
           "aria-hidden": !bannerVisible,
-          children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-banner-inner", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-banner-title", children: "Get thepoast for free" }, void 0, !1, {
+          children: /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-banner-inner", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-banner-title", children: "Get it in your inbox" }, void 0, !1, {
               fileName: "app/routes/index.tsx",
-              lineNumber: 191,
+              lineNumber: 168,
               columnNumber: 11
             }, this),
-            expanded ? /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+            expanded ? /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
               "form",
               {
                 method: "post",
                 action: "https://app.thepoast.com/subscription/form",
                 className: "feed-banner-form",
                 children: [
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-input-bar", children: [
-                    /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-input-bar", children: [
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
                       "input",
                       {
                         className: "feed-input email-input",
@@ -12283,57 +12282,57 @@ function Index() {
                       !1,
                       {
                         fileName: "app/routes/index.tsx",
-                        lineNumber: 208,
+                        lineNumber: 185,
                         columnNumber: 17
                       },
                       this
                     ),
-                    /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("button", { className: "feed-submit", type: "submit", children: "Subscribe" }, void 0, !1, {
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("button", { className: "feed-submit", type: "submit", children: "Subscribe" }, void 0, !1, {
                       fileName: "app/routes/index.tsx",
-                      lineNumber: 217,
+                      lineNumber: 194,
                       columnNumber: 17
                     }, this)
                   ] }, void 0, !0, {
                     fileName: "app/routes/index.tsx",
-                    lineNumber: 207,
+                    lineNumber: 184,
                     columnNumber: 15
                   }, this),
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-verify-row", children: [
-                    /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-altcha-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-verify-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-altcha-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
                       fileName: "app/routes/index.tsx",
-                      lineNumber: 226,
+                      lineNumber: 203,
                       columnNumber: 19
                     }, this) }, void 0, !1, {
                       fileName: "app/routes/index.tsx",
-                      lineNumber: 225,
+                      lineNumber: 202,
                       columnNumber: 17
                     }, this),
-                    /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-legal", children: [
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-legal", children: [
                       "By submitting, you agree to our",
                       " ",
-                      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
                         fileName: "app/routes/index.tsx",
-                        lineNumber: 231,
+                        lineNumber: 208,
                         columnNumber: 19
                       }, this),
                       " &",
                       " ",
-                      /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(import_react43.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
                         fileName: "app/routes/index.tsx",
-                        lineNumber: 232,
+                        lineNumber: 209,
                         columnNumber: 19
                       }, this)
                     ] }, void 0, !0, {
                       fileName: "app/routes/index.tsx",
-                      lineNumber: 229,
+                      lineNumber: 206,
                       columnNumber: 17
                     }, this)
                   ] }, void 0, !0, {
                     fileName: "app/routes/index.tsx",
-                    lineNumber: 224,
+                    lineNumber: 201,
                     columnNumber: 15
                   }, this),
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
                     "input",
                     {
                       id: "6d48f",
@@ -12345,14 +12344,14 @@ function Index() {
                     !1,
                     {
                       fileName: "app/routes/index.tsx",
-                      lineNumber: 236,
+                      lineNumber: 213,
                       columnNumber: 15
                     },
                     this
                   ),
-                  /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("input", { type: "hidden", name: "nonce" }, void 0, !1, {
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("input", { type: "hidden", name: "nonce" }, void 0, !1, {
                     fileName: "app/routes/index.tsx",
-                    lineNumber: 243,
+                    lineNumber: 220,
                     columnNumber: 15
                   }, this)
                 ]
@@ -12361,11 +12360,11 @@ function Index() {
               !0,
               {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 202,
+                lineNumber: 179,
                 columnNumber: 13
               },
               this
-            ) : /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)(
+            ) : /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
               "button",
               {
                 type: "button",
@@ -12377,14 +12376,14 @@ function Index() {
               !1,
               {
                 fileName: "app/routes/index.tsx",
-                lineNumber: 194,
+                lineNumber: 171,
                 columnNumber: 13
               },
               this
             )
           ] }, void 0, !0, {
             fileName: "app/routes/index.tsx",
-            lineNumber: 190,
+            lineNumber: 167,
             columnNumber: 9
           }, this)
         },
@@ -12392,19 +12391,19 @@ function Index() {
         !1,
         {
           fileName: "app/routes/index.tsx",
-          lineNumber: 185,
+          lineNumber: 162,
           columnNumber: 7
         },
         this
       )
     ] }, void 0, !0, {
       fileName: "app/routes/index.tsx",
-      lineNumber: 147,
+      lineNumber: 124,
       columnNumber: 7
     }, this)
   ] }, void 0, !0, {
     fileName: "app/routes/index.tsx",
-    lineNumber: 128,
+    lineNumber: 120,
     columnNumber: 5
   }, this);
 }
@@ -12417,8 +12416,8 @@ __export(book_exports, {
   headers: () => headers11,
   meta: () => meta20
 });
-var import_node10 = require("@remix-run/node"), import_react44 = require("@remix-run/react"), import_react45 = require("react");
-var import_jsx_dev_runtime30 = require("react/jsx-dev-runtime"), meta20 = () => ({
+var import_node10 = require("@remix-run/node"), import_react45 = require("@remix-run/react"), import_react46 = require("react");
+var import_jsx_dev_runtime31 = require("react/jsx-dev-runtime"), meta20 = () => ({
   title: "Book campaign / thepoast",
   description: "Book an ad campaign for your company or brand here."
 }), SHOW_ERROR_DETAILS = !0, headers11 = () => ({
@@ -12572,13 +12571,13 @@ async function action6({ request }) {
   return (0, import_node10.redirect)("/thank-you");
 }
 function Advertise() {
-  let actionData = (0, import_react44.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, [selectedPaymentMethod, setSelectedPaymentMethod] = (0, import_react45.useState)("Credit Card"), fieldError = (name) => errors[name] ? /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("span", { className: "ad-field-error", id: `${name}-error`, role: "alert", children: errors[name] }, void 0, !1, {
+  let actionData = (0, import_react45.useActionData)(), errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, [selectedPaymentMethod, setSelectedPaymentMethod] = (0, import_react46.useState)("Credit Card"), fieldError = (name) => errors[name] ? /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("span", { className: "ad-field-error", id: `${name}-error`, role: "alert", children: errors[name] }, void 0, !1, {
     fileName: "app/routes/book.tsx",
     lineNumber: 309,
     columnNumber: 7
   }, this) : null;
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
       FeedTopbar,
       {
         showSubscribe: !1,
@@ -12595,8 +12594,8 @@ function Advertise() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("main", { className: "ad-booking-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("span", { className: "ad-badge", children: "ADVERTISE with us" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("main", { className: "ad-booking-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("span", { className: "ad-badge", children: "ADVERTISE with us" }, void 0, !1, {
         fileName: "app/routes/book.tsx",
         lineNumber: 325,
         columnNumber: 11
@@ -12605,10 +12604,10 @@ function Advertise() {
         lineNumber: 324,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Form, { method: "post", className: "ad-booking-form", children: [
-        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react45.Form, { method: "post", className: "ad-booking-form", children: [
+        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: [
           actionData.error,
-          actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("code", { className: "ad-form-error-debug", children: actionData.debug }, void 0, !1, {
+          actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("code", { className: "ad-form-error-debug", children: actionData.debug }, void 0, !1, {
             fileName: "app/routes/book.tsx",
             lineNumber: 333,
             columnNumber: 17
@@ -12618,14 +12617,14 @@ function Advertise() {
           lineNumber: 330,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-group-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "company", children: "Company" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-group-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "company", children: "Company" }, void 0, !1, {
               fileName: "app/routes/book.tsx",
               lineNumber: 340,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -12652,13 +12651,13 @@ function Advertise() {
             lineNumber: 339,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "website", children: "Website" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "website", children: "Website" }, void 0, !1, {
               fileName: "app/routes/book.tsx",
               lineNumber: 355,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -12691,14 +12690,14 @@ function Advertise() {
           lineNumber: 338,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-group-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "firstName", children: "First Name" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-group-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "firstName", children: "First Name" }, void 0, !1, {
               fileName: "app/routes/book.tsx",
               lineNumber: 373,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -12725,13 +12724,13 @@ function Advertise() {
             lineNumber: 372,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "lastName", children: "Last Name" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "lastName", children: "Last Name" }, void 0, !1, {
               fileName: "app/routes/book.tsx",
               lineNumber: 388,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -12760,14 +12759,14 @@ function Advertise() {
           lineNumber: 371,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-group-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "email", children: "Business Email" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-group-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "email", children: "Business Email" }, void 0, !1, {
               fileName: "app/routes/book.tsx",
               lineNumber: 402,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
               "input",
               {
                 type: "email",
@@ -12795,13 +12794,13 @@ function Advertise() {
             lineNumber: 401,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "phone", children: "Phone Number" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "phone", children: "Phone Number" }, void 0, !1, {
               fileName: "app/routes/book.tsx",
               lineNumber: 418,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
               "input",
               {
                 type: "tel",
@@ -12833,13 +12832,13 @@ function Advertise() {
           lineNumber: 400,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field full-width", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { children: "Payment Method" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field full-width", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { children: "Payment Method" }, void 0, !1, {
             fileName: "app/routes/book.tsx",
             lineNumber: 434,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
             "input",
             {
               type: "hidden",
@@ -12855,7 +12854,7 @@ function Advertise() {
             },
             this
           ),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "pill-group", children: ["Credit Card", "Insertion Order"].map((method) => /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "pill-group", children: ["Credit Card", "Insertion Order"].map((method) => /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
             "button",
             {
               type: "button",
@@ -12882,13 +12881,13 @@ function Advertise() {
           lineNumber: 433,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "form-field full-width", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("label", { htmlFor: "notes", children: "How can we help you?" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field full-width", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "notes", children: "How can we help you?" }, void 0, !1, {
             fileName: "app/routes/book.tsx",
             lineNumber: 458,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
             "textarea",
             {
               id: "notes",
@@ -12911,7 +12910,7 @@ function Advertise() {
           lineNumber: 457,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
           "input",
           {
             type: "text",
@@ -12930,13 +12929,13 @@ function Advertise() {
           },
           this
         ),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", children: "Submit Booking Request" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", children: "Submit Booking Request" }, void 0, !1, {
           fileName: "app/routes/book.tsx",
           lineNumber: 477,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "subscribe-altcha", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "subscribe-altcha", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
             fileName: "app/routes/book.tsx",
             lineNumber: 482,
             columnNumber: 13
@@ -12952,17 +12951,17 @@ function Advertise() {
         lineNumber: 328,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)("div", { className: "feed-legal", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "feed-legal", children: [
         "By submitting, you agree to our",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react45.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/book.tsx",
           lineNumber: 489,
           columnNumber: 13
         }, this),
         " &",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react45.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/routes/book.tsx",
           lineNumber: 490,
           columnNumber: 13
@@ -12972,7 +12971,7 @@ function Advertise() {
         lineNumber: 487,
         columnNumber: 11
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(import_react44.Link, { to: "/manager", className: "back-btn", children: "\u2190 Back to Ads Manager" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react45.Link, { to: "/manager", className: "back-btn", children: "\u2190 Back to Ads Manager" }, void 0, !1, {
         fileName: "app/routes/book.tsx",
         lineNumber: 493,
         columnNumber: 9
@@ -12982,7 +12981,7 @@ function Advertise() {
       lineNumber: 323,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime30.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/book.tsx",
       lineNumber: 498,
       columnNumber: 7
@@ -13002,8 +13001,8 @@ __export(link_exports, {
   headers: () => headers12,
   meta: () => meta21
 });
-var import_node11 = require("@remix-run/node"), import_react46 = require("@remix-run/react"), import_react47 = require("react");
-var import_jsx_dev_runtime31 = require("react/jsx-dev-runtime"), meta21 = () => ({
+var import_node11 = require("@remix-run/node"), import_react47 = require("@remix-run/react"), import_react48 = require("react");
+var import_jsx_dev_runtime32 = require("react/jsx-dev-runtime"), meta21 = () => ({
   title: "Share your campaign / thepoast",
   description: "Already running ads on social? Share a link and we'll convert it to a thepoast campaign."
 }), headers12 = () => ({
@@ -13168,9 +13167,9 @@ var singleRowTextarea = {
   whiteSpace: "nowrap"
 };
 function Advertise2() {
-  let actionData = (0, import_react46.useActionData)(), isSubmitting = (0, import_react46.useNavigation)().state === "submitting", errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, values = actionData == null ? void 0 : actionData.values, [selectedPaymentMethod, setSelectedPaymentMethod] = (0, import_react47.useState)(
+  let actionData = (0, import_react47.useActionData)(), isSubmitting = (0, import_react47.useNavigation)().state === "submitting", errors = (actionData == null ? void 0 : actionData.fieldErrors) ?? {}, values = actionData == null ? void 0 : actionData.values, [selectedPaymentMethod, setSelectedPaymentMethod] = (0, import_react48.useState)(
     (values == null ? void 0 : values.paymentMethod) || PAYMENT_METHODS4[0]
-  ), fieldError = (name) => errors[name] ? /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("span", { className: "ad-field-error", id: `${name}-error`, role: "alert", children: errors[name] }, void 0, !1, {
+  ), fieldError = (name) => errors[name] ? /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("span", { className: "ad-field-error", id: `${name}-error`, role: "alert", children: errors[name] }, void 0, !1, {
     fileName: "app/routes/link.tsx",
     lineNumber: 346,
     columnNumber: 7
@@ -13178,8 +13177,8 @@ function Advertise2() {
     "aria-invalid": errors[name] ? !0 : void 0,
     "aria-describedby": errors[name] ? `${name}-error` : void 0
   });
-  return /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+  return /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-page ad-booking-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
       FeedTopbar,
       {
         showSubscribe: !1,
@@ -13199,8 +13198,8 @@ function Advertise2() {
       },
       this
     ),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("main", { className: "ad-booking-card", children: [
-      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("span", { className: "ad-badge", children: "Repurpose a campaign" }, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("main", { className: "ad-booking-card", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "ad-booking-header", children: /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("span", { className: "ad-badge", children: "Repurpose a campaign" }, void 0, !1, {
         fileName: "app/routes/link.tsx",
         lineNumber: 371,
         columnNumber: 11
@@ -13209,10 +13208,10 @@ function Advertise2() {
         lineNumber: 370,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react46.Form, { method: "post", className: "ad-booking-form", children: [
-        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(import_react47.Form, { method: "post", className: "ad-booking-form", children: [
+        (actionData == null ? void 0 : actionData.error) && /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "ad-form-error", role: "alert", children: [
           actionData.error,
-          actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("code", { className: "ad-form-error-debug", children: actionData.debug }, void 0, !1, {
+          actionData.debug && /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("code", { className: "ad-form-error-debug", children: actionData.debug }, void 0, !1, {
             fileName: "app/routes/link.tsx",
             lineNumber: 379,
             columnNumber: 17
@@ -13222,14 +13221,14 @@ function Advertise2() {
           lineNumber: 376,
           columnNumber: 13
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-group-row", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "firstName", children: "First Name" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "form-group-row", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("label", { htmlFor: "firstName", children: "First Name" }, void 0, !1, {
               fileName: "app/routes/link.tsx",
               lineNumber: 386,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -13257,13 +13256,13 @@ function Advertise2() {
             lineNumber: 385,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field", children: [
-            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "lastName", children: "Last Name" }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "form-field", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("label", { htmlFor: "lastName", children: "Last Name" }, void 0, !1, {
               fileName: "app/routes/link.tsx",
               lineNumber: 402,
               columnNumber: 15
             }, this),
-            /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+            /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
               "input",
               {
                 type: "text",
@@ -13296,13 +13295,13 @@ function Advertise2() {
           lineNumber: 384,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field full-width", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { id: "payment-label", children: "Payment Method" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "form-field full-width", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("label", { id: "payment-label", children: "Payment Method" }, void 0, !1, {
             fileName: "app/routes/link.tsx",
             lineNumber: 419,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
             "input",
             {
               type: "hidden",
@@ -13318,13 +13317,13 @@ function Advertise2() {
             },
             this
           ),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
             "div",
             {
               className: "pill-group",
               role: "group",
               "aria-labelledby": "payment-label",
-              children: PAYMENT_METHODS4.map((method) => /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+              children: PAYMENT_METHODS4.map((method) => /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
                 "button",
                 {
                   type: "button",
@@ -13358,13 +13357,13 @@ function Advertise2() {
           lineNumber: 418,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "form-field full-width", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("label", { htmlFor: "link", children: "Link to existing social media campaign" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "form-field full-width", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("label", { htmlFor: "link", children: "Link to existing social media campaign" }, void 0, !1, {
             fileName: "app/routes/link.tsx",
             lineNumber: 448,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
             "textarea",
             {
               id: "link",
@@ -13396,7 +13395,7 @@ function Advertise2() {
           lineNumber: 447,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
           "input",
           {
             type: "text",
@@ -13415,13 +13414,13 @@ function Advertise2() {
           },
           this
         ),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", disabled: isSubmitting, children: isSubmitting ? "Submitting\u2026" : "Repurpose a Campaign" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("button", { type: "submit", className: "ad-submit-btn", disabled: isSubmitting, children: isSubmitting ? "Submitting\u2026" : "Repurpose a Campaign" }, void 0, !1, {
           fileName: "app/routes/link.tsx",
           lineNumber: 477,
           columnNumber: 11
         }, this),
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "subscribe-altcha", children: [
-          /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "subscribe-altcha", children: [
+          /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
             fileName: "app/routes/link.tsx",
             lineNumber: 482,
             columnNumber: 13
@@ -13437,17 +13436,17 @@ function Advertise2() {
         lineNumber: 374,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)("div", { className: "feed-legal", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-legal", children: [
         "By submitting, you agree to our",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react46.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(import_react47.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
           fileName: "app/routes/link.tsx",
           lineNumber: 489,
           columnNumber: 11
         }, this),
         " &",
         " ",
-        /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react46.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(import_react47.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
           fileName: "app/routes/link.tsx",
           lineNumber: 490,
           columnNumber: 11
@@ -13457,7 +13456,7 @@ function Advertise2() {
         lineNumber: 487,
         columnNumber: 9
       }, this),
-      /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(import_react46.Link, { to: "/manager", className: "back-btn", children: "\u2190 Back to Ads Manager" }, void 0, !1, {
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(import_react47.Link, { to: "/manager", className: "back-btn", children: "\u2190 Back to Ads Manager" }, void 0, !1, {
         fileName: "app/routes/link.tsx",
         lineNumber: 493,
         columnNumber: 9
@@ -13467,7 +13466,7 @@ function Advertise2() {
       lineNumber: 369,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime31.jsxDEV)(FeedFooter, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(FeedFooter, {}, void 0, !1, {
       fileName: "app/routes/link.tsx",
       lineNumber: 498,
       columnNumber: 7
@@ -13537,8 +13536,76 @@ body {
   });
 }
 
+// app/routes/news.tsx
+var news_exports = {};
+__export(news_exports, {
+  default: () => News,
+  headers: () => headers13,
+  meta: () => meta22
+});
+var import_react49 = require("react");
+var import_jsx_dev_runtime33 = require("react/jsx-dev-runtime"), meta22 = () => ({
+  title: "Today's News"
+}), headers13 = () => ({
+  "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
+});
+function News() {
+  let frameRef = (0, import_react49.useRef)(null);
+  return (0, import_react49.useEffect)(() => {
+    let frame = frameRef.current;
+    if (!frame)
+      return;
+    let setup = () => {
+      let doc = frame.contentDocument;
+      if (!(doc != null && doc.head) || doc.URL === "about:blank" || doc.readyState !== "complete")
+        return;
+      doc.querySelectorAll("a[href]").forEach((link) => {
+        link.target = "_top";
+      });
+      let style = doc.createElement("style");
+      style.textContent = `
+        * { scrollbar-width: none !important; }
+        *::-webkit-scrollbar { display: none !important; }
+      `, doc.head.appendChild(style), frame.style.opacity = "1";
+    };
+    return frame.addEventListener("load", setup), setup(), () => frame.removeEventListener("load", setup);
+  }, []), /* @__PURE__ */ (0, import_jsx_dev_runtime33.jsxDEV)("div", { className: "feed-page news-page", children: [
+    /* @__PURE__ */ (0, import_jsx_dev_runtime33.jsxDEV)(FeedTabs, {}, void 0, !1, {
+      fileName: "app/routes/news.tsx",
+      lineNumber: 55,
+      columnNumber: 7
+    }, this),
+    /* @__PURE__ */ (0, import_jsx_dev_runtime33.jsxDEV)("main", { className: "feed-stream", children: /* @__PURE__ */ (0, import_jsx_dev_runtime33.jsxDEV)(
+      "iframe",
+      {
+        ref: frameRef,
+        className: "news-frame",
+        style: { opacity: 0 },
+        src: "/feeds/4",
+        title: "Today's news"
+      },
+      void 0,
+      !1,
+      {
+        fileName: "app/routes/news.tsx",
+        lineNumber: 57,
+        columnNumber: 9
+      },
+      this
+    ) }, void 0, !1, {
+      fileName: "app/routes/news.tsx",
+      lineNumber: 56,
+      columnNumber: 7
+    }, this)
+  ] }, void 0, !0, {
+    fileName: "app/routes/news.tsx",
+    lineNumber: 54,
+    columnNumber: 5
+  }, this);
+}
+
 // server-assets-manifest:@remix-run/dev/assets-manifest
-var assets_manifest_default = { entry: { module: "/build/entry.client-QH6ZIJBN.js", imports: ["/build/_shared/chunk-FZOAUUQ7.js", "/build/_shared/chunk-IU43IUTG.js"] }, routes: { root: { id: "root", parentId: void 0, path: "", index: void 0, caseSensitive: void 0, module: "/build/root-EAKQJRPL.js", imports: ["/build/_shared/chunk-645V5WQM.js", "/build/_shared/chunk-E7IGLXFW.js", "/build/_shared/chunk-JEI2726Q.js", "/build/_shared/chunk-4276AIGL.js", "/build/_shared/chunk-L2RKE2JW.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !0, hasErrorBoundary: !0 }, "routes/$": { id: "routes/$", parentId: "root", path: "*", index: void 0, caseSensitive: void 0, module: "/build/routes/$-IYAMDCPK.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/about": { id: "routes/about", parentId: "root", path: "about", index: void 0, caseSensitive: void 0, module: "/build/routes/about-4OTWLMGP.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/archive/feeds.$id": { id: "routes/archive/feeds.$id", parentId: "root", path: "archive/feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/archive/feeds.$id-3P5WQ7Y3.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/archive/index": { id: "routes/archive/index", parentId: "root", path: "archive", index: !0, caseSensitive: void 0, module: "/build/routes/archive/index-HQHLFHEC.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/book": { id: "routes/book", parentId: "root", path: "book", index: void 0, caseSensitive: void 0, module: "/build/routes/book-HANXRXD4.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company": { id: "routes/custom/$company", parentId: "root", path: "/:company", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company-Q3GTIOHI.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-FVSGAR6V.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.ad": { id: "routes/custom/$company.ad", parentId: "root", path: "custom/:company/ad", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.ad-QSIZ724S.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.book": { id: "routes/custom/$company.book", parentId: "root", path: "/:company/book", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.book-SAYHWBVV.js", imports: ["/build/_shared/chunk-FVSGAR6V.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.preview": { id: "routes/custom/$company.preview", parentId: "root", path: "/custom/:company/preview", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.preview-TIZV4EMJ.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.results": { id: "routes/custom/$company.results", parentId: "root", path: "custom/:company/results", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.results-KQHWBPUK.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.storyboard": { id: "routes/custom/$company.storyboard", parentId: "root", path: "/custom/:company/storyboard", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.storyboard-VACMWJ34.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds": { id: "routes/feeds", parentId: "root", path: "feeds", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds-RSPDDQA2.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.$id": { id: "routes/feeds.$id", parentId: "root", path: "feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.$id-N4BPATRC.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.full.$id": { id: "routes/feeds.full.$id", parentId: "root", path: "feeds/full/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.full.$id-PPNRNRLN.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.preview.$id": { id: "routes/feeds.preview.$id", parentId: "root", path: "feeds/preview/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.preview.$id-TSSBU4VE.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/get-started": { id: "routes/get-started", parentId: "root", path: "get-started", index: void 0, caseSensitive: void 0, module: "/build/routes/get-started-D65OEHJZ.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/index": { id: "routes/index", parentId: "root", path: void 0, index: !0, caseSensitive: void 0, module: "/build/routes/index-DVZFWGIZ.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/link": { id: "routes/link", parentId: "root", path: "link", index: void 0, caseSensitive: void 0, module: "/build/routes/link-HEKTPD6T.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/live": { id: "routes/live", parentId: "root", path: "live", index: void 0, caseSensitive: void 0, module: "/build/routes/live-Q6E2GHNA.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/manager": { id: "routes/manager", parentId: "root", path: "manager", index: void 0, caseSensitive: void 0, module: "/build/routes/manager-4WB5LTQF.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/media-kit": { id: "routes/media-kit", parentId: "root", path: "media-kit", index: void 0, caseSensitive: void 0, module: "/build/routes/media-kit-IPQSNBTE.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/partner": { id: "routes/partner", parentId: "root", path: "partner", index: void 0, caseSensitive: void 0, module: "/build/routes/partner-7BARIFNJ.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/privacy": { id: "routes/policies/privacy", parentId: "root", path: "policies/privacy", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/privacy-YRGECAYN.js", imports: ["/build/_shared/chunk-Q5HFBPI5.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/terms": { id: "routes/policies/terms", parentId: "root", path: "policies/terms", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/terms-CM5Y7UEF.js", imports: ["/build/_shared/chunk-Q5HFBPI5.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/submit-post": { id: "routes/submit-post", parentId: "root", path: "submit-post", index: void 0, caseSensitive: void 0, module: "/build/routes/submit-post-DK36OIPT.js", imports: ["/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/subscribe": { id: "routes/subscribe", parentId: "root", path: "subscribe", index: void 0, caseSensitive: void 0, module: "/build/routes/subscribe-2CWDQYZ7.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/thank-you": { id: "routes/thank-you", parentId: "root", path: "thank-you", index: void 0, caseSensitive: void 0, module: "/build/routes/thank-you-M5YLWS5F.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 } }, version: "afe7eecd", hmr: void 0, url: "/build/manifest-AFE7EECD.js" };
+var assets_manifest_default = { entry: { module: "/build/entry.client-7IJZBLRB.js", imports: ["/build/_shared/chunk-I5TPZFEA.js", "/build/_shared/chunk-IU43IUTG.js"] }, routes: { root: { id: "root", parentId: void 0, path: "", index: void 0, caseSensitive: void 0, module: "/build/root-ADJTAZ22.js", imports: ["/build/_shared/chunk-5Y3ZZZHV.js", "/build/_shared/chunk-YKJHW6KX.js", "/build/_shared/chunk-RRRMNQED.js", "/build/_shared/chunk-TOF5G7QT.js", "/build/_shared/chunk-6P5TTDZL.js", "/build/_shared/chunk-YJNIWICI.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !0, hasErrorBoundary: !0 }, "routes/$": { id: "routes/$", parentId: "root", path: "*", index: void 0, caseSensitive: void 0, module: "/build/routes/$-FK7FM4RA.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/about": { id: "routes/about", parentId: "root", path: "about", index: void 0, caseSensitive: void 0, module: "/build/routes/about-ZH546PMM.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/archive/feeds.$id": { id: "routes/archive/feeds.$id", parentId: "root", path: "archive/feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/archive/feeds.$id-EZTGE2VU.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/archive/index": { id: "routes/archive/index", parentId: "root", path: "archive", index: !0, caseSensitive: void 0, module: "/build/routes/archive/index-MWIUQZZD.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/book": { id: "routes/book", parentId: "root", path: "book", index: void 0, caseSensitive: void 0, module: "/build/routes/book-TP6R5WM5.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company": { id: "routes/custom/$company", parentId: "root", path: "/:company", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company-J6Y5Z4MO.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-DKUWIA4B.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.ad": { id: "routes/custom/$company.ad", parentId: "root", path: "custom/:company/ad", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.ad-QSIZ724S.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.book": { id: "routes/custom/$company.book", parentId: "root", path: "/:company/book", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.book-MGOQYWII.js", imports: ["/build/_shared/chunk-DKUWIA4B.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.preview": { id: "routes/custom/$company.preview", parentId: "root", path: "/custom/:company/preview", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.preview-TIZV4EMJ.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.results": { id: "routes/custom/$company.results", parentId: "root", path: "custom/:company/results", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.results-IJRG4DLK.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.storyboard": { id: "routes/custom/$company.storyboard", parentId: "root", path: "/custom/:company/storyboard", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.storyboard-VACMWJ34.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds": { id: "routes/feeds", parentId: "root", path: "feeds", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds-7I5GI4WK.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.$id": { id: "routes/feeds.$id", parentId: "root", path: "feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.$id-N4BPATRC.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.full.$id": { id: "routes/feeds.full.$id", parentId: "root", path: "feeds/full/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.full.$id-PPNRNRLN.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.preview.$id": { id: "routes/feeds.preview.$id", parentId: "root", path: "feeds/preview/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.preview.$id-TSSBU4VE.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/get-started": { id: "routes/get-started", parentId: "root", path: "get-started", index: void 0, caseSensitive: void 0, module: "/build/routes/get-started-FQY2YJKG.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/index": { id: "routes/index", parentId: "root", path: void 0, index: !0, caseSensitive: void 0, module: "/build/routes/index-4EIF63JX.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/link": { id: "routes/link", parentId: "root", path: "link", index: void 0, caseSensitive: void 0, module: "/build/routes/link-TTKVSXLD.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/live": { id: "routes/live", parentId: "root", path: "live", index: void 0, caseSensitive: void 0, module: "/build/routes/live-Q6E2GHNA.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/manager": { id: "routes/manager", parentId: "root", path: "manager", index: void 0, caseSensitive: void 0, module: "/build/routes/manager-2IEQFSDR.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/media-kit": { id: "routes/media-kit", parentId: "root", path: "media-kit", index: void 0, caseSensitive: void 0, module: "/build/routes/media-kit-MQFJXK7Y.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/news": { id: "routes/news", parentId: "root", path: "news", index: void 0, caseSensitive: void 0, module: "/build/routes/news-EQMRU2FR.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/partner": { id: "routes/partner", parentId: "root", path: "partner", index: void 0, caseSensitive: void 0, module: "/build/routes/partner-DE3LQUBX.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/privacy": { id: "routes/policies/privacy", parentId: "root", path: "policies/privacy", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/privacy-NC7ZAUBQ.js", imports: ["/build/_shared/chunk-3JRD4BSN.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/terms": { id: "routes/policies/terms", parentId: "root", path: "policies/terms", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/terms-2JPPB7EB.js", imports: ["/build/_shared/chunk-3JRD4BSN.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/submit-post": { id: "routes/submit-post", parentId: "root", path: "submit-post", index: void 0, caseSensitive: void 0, module: "/build/routes/submit-post-D25OH24U.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/subscribe": { id: "routes/subscribe", parentId: "root", path: "subscribe", index: void 0, caseSensitive: void 0, module: "/build/routes/subscribe-6FESLGUW.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/thank-you": { id: "routes/thank-you", parentId: "root", path: "thank-you", index: void 0, caseSensitive: void 0, module: "/build/routes/thank-you-7MYKZEF7.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 } }, version: "79bcfde3", hmr: void 0, url: "/build/manifest-79BCFDE3.js" };
 
 // server-entry-module:@remix-run/dev/server-build
 var assetsBuildDirectory = "public/build", future = { v2_dev: !1, unstable_postcss: !1, unstable_tailwind: !1, v2_errorBoundary: !1, v2_headers: !1, v2_meta: !1, v2_normalizeFormMethod: !1, v2_routeConvention: !1 }, publicPath = "/build/", entry = { module: entry_server_exports }, routes = {
@@ -13757,6 +13824,14 @@ var assetsBuildDirectory = "public/build", future = { v2_dev: !1, unstable_postc
     index: void 0,
     caseSensitive: void 0,
     module: live_exports
+  },
+  "routes/news": {
+    id: "routes/news",
+    parentId: "root",
+    path: "news",
+    index: void 0,
+    caseSensitive: void 0,
+    module: news_exports
   },
   "routes/$": {
     id: "routes/$",

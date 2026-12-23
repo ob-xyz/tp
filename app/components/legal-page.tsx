@@ -1,6 +1,6 @@
 import { Link } from "@remix-run/react";
 import { useEffect, useState, type ReactNode } from "react";
-import logo from "~/../public/img/tp3.png";
+import logo from "~/../public/img/tp.png";
 
 type TocItem = { id: string; label: string };
 
@@ -38,10 +38,6 @@ export default function LegalPage({
           Subscribe
         </Link>
       </div>
-
-      <Link to="/" className="logo" aria-label="The Poast home">
-        <img src={logo} alt="The Poast Logo" />
-      </Link>
 
       <main className="content-privacy2">
         <h2>

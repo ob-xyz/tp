@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState } from "react";
-import type { MouseEvent } from "react";
 import { Link } from "@remix-run/react";
 import type {
   HeadersFunction,
@@ -10,6 +9,7 @@ import type {
 import Altcha from "../components/altcha";
 import FeedEmbed from "../components/feed-embed";
 import FeaturedCard from "../components/featured-card";
+import FeedTabs from "../components/feed-tabs";
 
 export const meta: MetaFunction = () => {
   return {
@@ -116,33 +116,10 @@ export default function Index() {
     if (expanded) emailRef.current?.focus({ preventScroll: true });
   }, [expanded]);
 
-  // Top bar Subscribe: open the email form, raise the banner, glide to the end
-  const handleTopbarSubscribe = (e: MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault();
-    setExpanded(true);
-    setForced(true);
-    footerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  };
-
   return (
     <div className="feed-page">
-      {/* Sticky top bar hides while the bottom banner is up (both are CTAs) */}
-      <header className={`feed-topbar${reached ? " is-hidden" : ""}`}>
-        <Link className="feed-mark" to="/">
-          <img
-            src="/img/tp3.png"
-            alt="thepoast"
-            decoding="async"
-          />
-        </Link>
-
-        {/* <a
-          className="feed-subscribe"
-          onClick={handleTopbarSubscribe}
-        >
-          Subscribe
-        </a> */}
-      </header>
+      {/* Tabs hide while the bottom banner is up */}
+      <FeedTabs hidden={reached} />
 
       <main className="feed-stream">
         <aside className="feed-featured" aria-label="Featured story">
@@ -188,7 +165,7 @@ export default function Index() {
         aria-hidden={!bannerVisible}
       >
         <div className="feed-banner-inner">
-          <div className="feed-banner-title">Get thepoast in your inbox</div>
+          <div className="feed-banner-title">Get it in your inbox</div>
 
           {!expanded ? (
             <button

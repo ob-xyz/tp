@@ -1,15 +1,14 @@
-import { useEffect, useRef, useState, type MouseEvent } from "react";
-import { Link } from "@remix-run/react";
+import { useEffect, useRef, useState } from "react";
 import type {
   HeadersFunction,
   LinksFunction,
   MetaFunction
 } from "@remix-run/node";
 
-import FeedTopbar from "../components/feed-topbar";
+import FeedTabs from "../components/feed-tabs";
 import FeedFooter from "../components/feed-footer";
 import FeedSubscribeBanner from "../components/feed-subscribe-banner";
-import FeedEmbed, { getCachedHeight } from "../components/feed-embed";
+import FeedEmbed from "../components/feed-embed";
 
 export const meta: MetaFunction = () => ({
   title: "404 / thepoast",
@@ -77,36 +76,14 @@ function useReachedEndOfPage() {
 
 export default function NotFound() {
   const { endRef, reached } = useReachedEndOfPage();
-  const [forced, setForced] = useState(false);
-  const [expandBanner, setExpandBanner] = useState(false);
-  const footerRef = useRef<HTMLElement>(null);
-  const previousReached = useRef(false);
-
-  const bannerVisible = reached || forced;
-
-  useEffect(() => {
-    if (previousReached.current && !reached) {
-      setForced(false);
-      setExpandBanner(false);
-    }
-    previousReached.current = reached;
-  }, [reached]);
-
-  const handleTopbarSubscribe = (event: MouseEvent<HTMLAnchorElement>) => {
-    event.preventDefault();
-    setForced(true);
-    setExpandBanner(true);
-    footerRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  };
 
   return (
     <div className="feed-page">
-      <FeedTopbar 
-        hidden={reached} 
-        onSubscribe={handleTopbarSubscribe}
-        leftContent={
-          <div className="feed-status">
-            <span className="status-dot" />
+      <FeedTabs
+        hidden={reached}
+        status={
+          <div className="feed-status" role="status">
+            <span className="status-dot" aria-hidden="true" />
             404 Error
           </div>
         }
@@ -128,11 +105,9 @@ export default function NotFound() {
         <div ref={endRef} className="feed-end-marker" aria-hidden="true" />
       </main>
 
-      <div ref={footerRef}>
-        <FeedFooter covered={bannerVisible} />
-      </div>
+      <FeedFooter covered={reached} />
 
-      <FeedSubscribeBanner visible={bannerVisible} forceExpanded={expandBanner} />
+      <FeedSubscribeBanner visible={reached} forceExpanded={false} />
     </div>
   );
 }

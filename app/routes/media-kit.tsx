@@ -128,10 +128,6 @@ export default function MediaKit() {
         <Link className="feed-mark" to="/">
           <img src="/img/tp3.png" alt="thepoast" decoding="async" />
         </Link>
-
-        <Link className="feed-subscribe" to={PARTNER_PATH} prefetch="intent">
-          Get Started
-        </Link>
       </header>
 
       <main className="ad-booking-card mk-card">
