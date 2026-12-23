@@ -4,6 +4,7 @@ $feed-max-width: 600px;
   --feed-bg: #ffffff;
   --feed-topbar-bg: rgba(255, 255, 255, 0.8);
   --feed-tab-text: #0f1419;
+  --feed-tab-hover: rgba(15, 20, 25, 0.1);
   --feed-surface: #f7f9f9;
   --feed-hairline: rgba(0, 0, 0, 0.1);
   --feed-text: #0f1419;
@@ -42,6 +43,7 @@ $feed-max-width: 600px;
     --feed-surface: #0b0b0b;
     --feed-hairline: rgba(255, 255, 255, 0.08);
     --feed-tab-text: #ffffff;
+    --feed-tab-hover: rgba(231, 233, 234, 0.1);
     --feed-text: #e7e9ea;
     --feed-text-muted: #c7c7c7;
     --feed-accent: #f2d19f;
@@ -165,12 +167,20 @@ body:has(.feed-page) {
   .feed-tab {
     display: flex;
     justify-content: center;
+    align-items: stretch;
+    width: 100%;
     height: 2.75rem; // navbar height
     font-family: bold;
     font-size: 1rem;
     text-decoration: none;
+    cursor: pointer;
     -webkit-tap-highlight-color: transparent;
     transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background-color: var(--feed-tab-hover);
+    }
+
     &:focus-visible {
       outline: 2px solid var(--feed-tab-accent);
       outline-offset: -2px;
