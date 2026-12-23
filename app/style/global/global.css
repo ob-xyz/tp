@@ -141,8 +141,8 @@ body:has(.feed-page) {
   background: var(--feed-topbar-bg);
   backdrop-filter: blur(1px) saturate(180%);
   -webkit-backdrop-filter: blur(1px) saturate(180%);
-  border-left: 2px solid var(--feed-hairline);
-  border-right: 2px solid var(--feed-hairline);
+  border-left: 1px solid var(--feed-hairline);
+  border-right: 1px solid var(--feed-hairline);
   border-bottom: 1px solid var(--feed-hairline);
   box-sizing: border-box;
   overflow: hidden;
@@ -163,8 +163,8 @@ body:has(.feed-page) {
   margin-left: -0.25rem;
 }
 .feed-topbar .feed-mark img {
-  width: 6.5rem;
-  height: 1.35rem;
+  width: 6rem;
+  height: 1.25rem;
 }
 .feed-topbar .feed-subscribe {
   grid-column: 3;
