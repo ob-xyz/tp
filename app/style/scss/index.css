@@ -587,7 +587,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   }
 }
 /* ---------------------------------------------------------------------- */
-/*                        FEATURED CARD (CAMPAIGN #5)                      */
+/*                        FEATURED CARD                                   */
 /* ---------------------------------------------------------------------- */
 /* Small screens: sits at the top of the feed */
 .feed-stream {
@@ -610,7 +610,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   display: block;
   width: 100%;
   border: none;
-  margin-bottom: -1.5rem;
+  margin-bottom: -2rem;
 }
 
 /* Small screens: show only the top, so the live feed isn't pushed far down */
