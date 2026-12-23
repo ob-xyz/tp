@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-/** A whole campaign in a card, clickable through to the full page. */
+/** A whole campaign in a card. Each headline links straight to its story. */
 export default function FeaturedCard({ id }: { id: number }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const observerRef = useRef<ResizeObserver>();
@@ -27,6 +27,12 @@ export default function FeaturedCard({ id }: { id: number }) {
       style.setProperty("border-top-right-radius", "0", "important");
     });
 
+    // Open headline links in a new tab
+    doc.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((a) => {
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+    });
+
     // Keep the card as tall as its content, including late images and resizes
     observerRef.current?.disconnect();
     observerRef.current = new ResizeObserver(() => setHeight(doc.body.scrollHeight));
@@ -48,15 +54,7 @@ export default function FeaturedCard({ id }: { id: number }) {
         title="Featured issue"
         onLoad={connect}
         scrolling="no"
-        tabIndex={-1}
-        style={{ height }}
-      />
-
-      {/* Plain <a>: /feeds/:id returns raw HTML, so it needs a full page load */}
-      <a
-        className="feed-featured-link"
-        href={`/feeds/${id}`}
-        aria-label="Read the featured issue"
+        style={{ height, pointerEvents: "auto" }}
       />
     </div>
   );
