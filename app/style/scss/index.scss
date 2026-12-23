@@ -133,16 +133,17 @@ body:has(.feed-page) {
   border-right: 1px solid var(--feed-hairline);
   border-bottom: 1px solid var(--feed-hairline);
   box-sizing: border-box;
-  overflow: hidden;
+  overflow: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s;
 
-  img{
-    display:flex;
+  img {
+    display: flex;
     text-align: center;
     width: 8.5rem;
-    height:2rem;
-    margin:.75rem 9.25rem .75rem 0;
+    height: 2rem;
+    margin: 0.75rem 9.25rem 0.75rem 0;
   }
+
   /* Slides away once the footer CTA is on screen (class toggled in JS) */
   &.is-hidden {
     transform: translateY(-100%);
@@ -165,9 +166,10 @@ body:has(.feed-page) {
   }
 
   .feed-tab {
+    position: relative;
     display: flex;
     justify-content: center;
-    align-items: stretch;
+    align-items: center;
     width: 100%;
     height: 2.75rem; // navbar height
     font-family: bold;
@@ -190,14 +192,13 @@ body:has(.feed-page) {
   /* As wide as the word, so the underline matches it */
   .feed-tab-label {
     position: relative;
-    display: flex;
-    align-items: flex-end; // word sits low in the bar
-    padding-bottom: 0.75rem; // smaller = word sits lower
-    // set on the word itself so other styles can't darken it
+    display: inline-flex;
+    align-items: center;
+    height: 100%;
+    padding-top: 0.25rem;
     color: var(--feed-tab-text) !important;
     -webkit-text-fill-color: var(--feed-tab-text) !important;
     opacity: 1 !important;
-    padding-top:.5rem;
   }
 
   .feed-tab.is-active .feed-tab-label::after {
@@ -205,7 +206,7 @@ body:has(.feed-page) {
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 1px;
     height: 4px;
     border-radius: 999px;
     background: var(--feed-tab-accent);
@@ -665,28 +666,28 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 
 .feed-featured {
   padding: 0.75rem;
-  margin-top:-2.25rem;
+  margin-top: -2.25rem;
 }
 
 .feed-featured-card {
   position: relative;
   border: 1px solid var(--feed-hairline);
   border-radius: 16px;
-  overflow: hidden;  
+  overflow: hidden;
 }
 
 .feed-featured-card iframe {
   display: block;
   width: 100%;
   border: none;
-  margin-bottom:-1.5rem;
+  margin-bottom: -1.5rem;
 }
 
 /* Small screens: show only the top, so the live feed isn't pushed far down */
 @media (max-width: 1159px) {
-.feed-featured {
+  .feed-featured {
     max-height: 420px;
-    display:none;
+    display: none;
   }
 }
 
