@@ -53,7 +53,12 @@
   --feed-pulse-rgb: 239, 38, 38;
   --feed-focus: #3598db;
   /* The Poast logo gradient (red -> orange -> amber) */
-  --feed-brand-gradient: linear-gradient(45deg, #ee1216 0%, #fc6d04 55%, #ffa600 100%);
+  --feed-brand-gradient: linear-gradient(
+    45deg,
+    #ee1216 0%,
+    #fc6d04 55%,
+    #ffa600 100%
+  );
   --feed-brand-glow: rgba(252, 109, 4, 0.22);
 }
 
@@ -66,7 +71,7 @@
     --feed-tab-text: #ffffff;
     --feed-tab-hover: rgba(231, 233, 234, 0.1);
     --feed-text: #e7e9ea;
-    --feed-text-muted: #c7c7c7;
+    --feed-text-muted: #8e9196;
     --feed-accent: #f2d19f;
     --feed-live: #ff2b2b;
     --feed-btn-bg: #ffffff;
@@ -625,7 +630,8 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 
 .feed-featured {
   padding: 0.75rem;
-  margin-top: -2.25rem;
+  margin-top: -2rem;
+  margin-left: 0.5rem;
 }
 
 .feed-featured-card {
@@ -640,6 +646,54 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   width: 100%;
   border: none;
   margin-bottom: -2rem;
+}
+
+.feed-side-subscribe {
+  margin-top: 1rem;
+  padding: 1.25rem;
+  padding-left: 1rem;
+  border: 1px solid var(--feed-hairline);
+  border-radius: 16px;
+  background: transparent;
+  box-sizing: border-box;
+}
+
+.feed-side-subscribe-title {
+  margin: 0 0 0.25rem;
+  font-family: bold;
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: var(--feed-text);
+  line-height: 1.25;
+}
+
+.feed-side-subscribe-text {
+  margin: 0.5rem 0rem 1rem 0;
+  font-family: kl;
+  font-size: 1.1rem;
+  color: var(--feed-text);
+}
+
+.feed-side-subscribe-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 999px;
+  padding: 0.55rem 1.15rem;
+  background: var(--feed-tab-accent);
+  color: #fafafa;
+  font-family: bold;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+.feed-side-subscribe-btn:hover {
+  opacity: 0.9;
+}
+.feed-side-subscribe-btn:active {
+  transform: translateY(0);
 }
 
 /* Small screens: show only the top, so the live feed isn't pushed far down */
@@ -662,7 +716,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
     top: 0.75rem;
     left: calc(100% + 1rem);
     /* Fills the space beside the feed, up to 420px */
-    width: min(420px, 50vw - 265px);
+    width: min(420px, 50vw - 365px);
     padding: 0;
   }
 }

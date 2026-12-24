@@ -3,7 +3,7 @@ import { Link } from "@remix-run/react";
 import type {
   HeadersFunction,
   LinksFunction,
-  MetaFunction
+  MetaFunction,
 } from "@remix-run/node";
 
 import Altcha from "../components/altcha";
@@ -39,7 +39,7 @@ export const headers: HeadersFunction = () => ({
  * viewport. Lower it (e.g. 0.6) to trigger later, raise it (e.g. 1) to
  * trigger the moment the end of the feed appears.
  */
-const BANNER_TRIGGER = .85;
+const BANNER_TRIGGER = 0.85;
 
 /**
  * Watches an invisible marker placed right after the feed (i.e. right after
@@ -96,7 +96,7 @@ function useReachedEndOfFeed() {
 export default function Index() {
   const { endRef, reached } = useReachedEndOfFeed();
   const [expanded, setExpanded] = useState(false);
-  // True when the reader tapped the top bar's Subscribe (banner opens right away)
+  // True when the reader tapped Subscribe (banner opens right away)
   const [forced, setForced] = useState(false);
 
   const footerRef = useRef<HTMLElement>(null);
@@ -124,6 +124,23 @@ export default function Index() {
       <main className="feed-stream">
         <aside className="feed-featured" aria-label="Featured story">
           <FeaturedCard id={3} />
+
+          <div className="feed-side-subscribe">
+            <h3 className="feed-side-subscribe-title">Subscribe to thepoast</h3>
+            <p className="feed-side-subscribe-text">
+              Get our daily feed delivered to your inbox.
+            </p>
+            <button
+              type="button"
+              className="feed-side-subscribe-btn"
+              onClick={() => {
+                setForced(true);
+                setExpanded(true);
+              }}
+            >
+              Subscribe
+            </button>
+          </div>
         </aside>
 
         <div className="feed-embed loaded">
@@ -141,86 +158,86 @@ export default function Index() {
         {/* Marker for the end of the feed ("You're all caught up") */}
         <div ref={endRef} className="feed-end-marker" aria-hidden="true" />
 
-              {/* Fades out as the banner rises over it */}
-      <footer
-        ref={footerRef}
-        className={`feed-footer${bannerVisible ? " is-covered" : ""}`}
-      >
-        <div className="feed-footer-links">
-          <Link to="/archive">archive</Link>
-          <Link to="/submit-post">submit post</Link>
-          <Link to="/policies/privacy">privacy</Link>
-          <Link to="/policies/terms">terms</Link>
-          <Link to="/book">advertise</Link>
-          <Link to="/manager">ads manager</Link>
-        </div>
-        <p className="feed-copyright">thepoast © 2026</p>
-      </footer>
+        {/* Fades out as the banner rises over it */}
+        <footer
+          ref={footerRef}
+          className={`feed-footer${bannerVisible ? " is-covered" : ""}`}
+        >
+          <div className="feed-footer-links">
+            <Link to="/archive">archive</Link>
+            <Link to="/submit-post">submit post</Link>
+            <Link to="/policies/privacy">privacy</Link>
+            <Link to="/policies/terms">terms</Link>
+            <Link to="/book">advertise</Link>
+            <Link to="/manager">ads manager</Link>
+          </div>
+          <p className="feed-copyright">thepoast © 2026</p>
+        </footer>
 
-      {/* Bottom sheet banner, slides up after the end of the feed */}
-      <aside
-        className={`feed-banner${bannerVisible ? " is-visible" : ""}`}
-        aria-label="Subscribe to thepoast"
-        aria-hidden={!bannerVisible}
-      >
-        <div className="feed-banner-inner">
-          <div className="feed-banner-title">Get thepoast in your inbox</div>
+        {/* Bottom sheet banner, slides up after the end of the feed */}
+        <aside
+          className={`feed-banner${bannerVisible ? " is-visible" : ""}`}
+          aria-label="Subscribe to thepoast"
+          aria-hidden={!bannerVisible}
+        >
+          <div className="feed-banner-inner">
+            <div className="feed-banner-title">Get thepoast in your inbox</div>
 
-          {!expanded ? (
-            <button
-              type="button"
-              className="feed-banner-btn"
-              onClick={() => setExpanded(true)}
-            >
-              Subscribe
-            </button>
-          ) : (
-            <form
-              method="post"
-              action="https://app.thepoast.com/subscription/form"
-              className="feed-banner-form"
-            >
-              <div className="feed-input-bar">
+            {!expanded ? (
+              <button
+                type="button"
+                className="feed-banner-btn"
+                onClick={() => setExpanded(true)}
+              >
+                Subscribe
+              </button>
+            ) : (
+              <form
+                method="post"
+                action="https://app.thepoast.com/subscription/form"
+                className="feed-banner-form"
+              >
+                <div className="feed-input-bar">
+                  <input
+                    className="feed-input email-input"
+                    type="email"
+                    name="email"
+                    required
+                    ref={emailRef}
+                    placeholder="Email Address *"
+                  />
+
+                  <button className="feed-submit" type="submit">
+                    Subscribe
+                  </button>
+                </div>
+
+                {/* Fixed two-column row: the legal text never shifts when
+                    the checkbox flips to "Verified" */}
+                <div className="feed-verify-row">
+                  <div className="feed-altcha-wrap">
+                    <Altcha />
+                  </div>
+
+                  <div className="feed-legal">
+                    By submitting, you agree to our{" "}
+                    <Link to="/policies/terms">terms</Link> &amp;{" "}
+                    <Link to="/policies/privacy">privacy</Link>
+                  </div>
+                </div>
+
                 <input
-                  className="feed-input email-input"
-                  type="email"
-                  name="email"
-                  required
-                  ref={emailRef}
-                  placeholder="Email Address *"
+                  id="6d48f"
+                  type="hidden"
+                  name="l"
+                  value="6d48fffe-7d37-4c14-b317-3e4cda33a647"
                 />
 
-                <button className="feed-submit" type="submit">
-                  Subscribe
-                </button>
-              </div>
-
-              {/* Fixed two-column row: the legal text never shifts when
-                  the checkbox flips to "Verified" */}
-              <div className="feed-verify-row">
-                <div className="feed-altcha-wrap">
-                  <Altcha />
-                </div>
-
-                <div className="feed-legal">
-                  By submitting, you agree to our{" "}
-                  <Link to="/policies/terms">terms</Link> &amp;{" "}
-                  <Link to="/policies/privacy">privacy</Link>
-                </div>
-              </div>
-
-              <input
-                id="6d48f"
-                type="hidden"
-                name="l"
-                value="6d48fffe-7d37-4c14-b317-3e4cda33a647"
-              />
-
-              <input type="hidden" name="nonce" />
-            </form>
-          )}
-        </div>
-      </aside>
+                <input type="hidden" name="nonce" />
+              </form>
+            )}
+          </div>
+        </aside>
       </main>
     </div>
   );
