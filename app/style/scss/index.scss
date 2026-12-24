@@ -721,8 +721,8 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   border: none;
   border-radius: 999px;
   padding: 0.55rem 1.15rem;
-  background: var(--feed-tab-accent); // #16a3fe
-  color: #fafafa;
+  background: #fafafa; // #16a3fe var(--feed-tab-accent)
+  color: #000;
   font-family: bold;
   font-size: .95rem;
   font-weight: 700;
