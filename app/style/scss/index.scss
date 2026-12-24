@@ -29,7 +29,7 @@ $feed-max-width: 600px;
   --feed-skeleton-b: #e2e2e2;
 
   --feed-pulse-rgb: 239, 38, 38;
-  --feed-focus: #3598db;
+  --feed-focus: #e8e8e8;
 
   --feed-brand-gradient: linear-gradient(
     45deg,
@@ -447,7 +447,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 }
 
 .feed-banner-title {
-  font-family: bold;
+  font-family: Helvetica, sans-serif;
   font-weight: 900;
   font-size: 1.25rem;
   text-align: center;

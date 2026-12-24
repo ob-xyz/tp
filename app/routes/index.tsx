@@ -126,7 +126,7 @@ export default function Index() {
           <div className="feed-side-subscribe">
             <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
             <p className="feed-side-subscribe-text">
-              Get our daily feed delivered to your inbox.
+              Get thepoast's news feed delivered to your inbox.
             </p>
             <button
               type="button"
@@ -180,8 +180,11 @@ export default function Index() {
           aria-hidden={!bannerVisible}
         >
           <div className="feed-banner-inner">
-            <div className="feed-banner-title">Subscribe for free</div>
-
+            <div className="feed-banner-title">Subscribe for free
+                        <p className="feed-side-subscribe-text">
+              Get thepoast's news feed delivered to your inbox.
+            </p>
+</div>
             {!expanded ? (
               <button
                 type="button"
