@@ -126,7 +126,7 @@ export default function Index() {
           <FeaturedCard id={3} />
 
           <div className="feed-side-subscribe">
-            <h3 className="feed-side-subscribe-title">Subscribe to thepoast</h3>
+            <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
             <p className="feed-side-subscribe-text">
               Get our daily feed delivered to your inbox.
             </p>
@@ -181,7 +181,7 @@ export default function Index() {
           aria-hidden={!bannerVisible}
         >
           <div className="feed-banner-inner">
-            <div className="feed-banner-title">Get thepoast in your inbox</div>
+            <div className="feed-banner-title">Subscribe for free</div>
 
             {!expanded ? (
               <button
