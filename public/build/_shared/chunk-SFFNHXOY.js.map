@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": ["../../../app/components/feed-footer.tsx"],
-  "sourcesContent": ["import { Link } from \"@remix-run/react\";\n\ninterface FeedFooterProps {\n  covered?: boolean;\n}\n\nexport default function FeedFooter({\n  covered = false,\n}: FeedFooterProps) {\n  return (\n    <footer className={`feed-footer${covered ? \" is-covered\" : \"\"}`}>\n      <div className=\"feed-footer-links\">\n          <Link to=\"/archive\">archive</Link>\n          <Link to=\"/submit-post\">submit post</Link>\n          <Link to=\"/policies/privacy\">privacy</Link>\n          <Link to=\"/policies/terms\">terms</Link>\n          <Link to=\"/book\">advertise</Link>\n          <Link to=\"/manager\">ads manager</Link>\n      </div>\n\n      <p className=\"feed-copyright\">thepoast \u00A9 2026</p>\n    </footer>\n  );\n}"],
-  "mappings": ";;;;;;;;;AAYU;AANK,SAAR,WAA4B;AAAA,EACjC,UAAU;AACZ,GAAoB;AAClB,SACE,mDAAC,YAAO,WAAW,cAAc,UAAU,gBAAgB,MACzD;AAAA,uDAAC,SAAI,WAAU,qBACX;AAAA,yDAAC,QAAK,IAAG,YAAW,uBAApB;AAAA;AAAA;AAAA;AAAA,aAA2B;AAAA,MAC3B,mDAAC,QAAK,IAAG,gBAAe,2BAAxB;AAAA;AAAA;AAAA;AAAA,aAAmC;AAAA,MACnC,mDAAC,QAAK,IAAG,qBAAoB,uBAA7B;AAAA;AAAA;AAAA;AAAA,aAAoC;AAAA,MACpC,mDAAC,QAAK,IAAG,mBAAkB,qBAA3B;AAAA;AAAA;AAAA;AAAA,aAAgC;AAAA,MAChC,mDAAC,QAAK,IAAG,SAAQ,yBAAjB;AAAA;AAAA;AAAA;AAAA,aAA0B;AAAA,MAC1B,mDAAC,QAAK,IAAG,YAAW,2BAApB;AAAA;AAAA;AAAA;AAAA,aAA+B;AAAA,SANnC;AAAA;AAAA;AAAA;AAAA,WAOA;AAAA,IAEA,mDAAC,OAAE,WAAU,kBAAiB,kCAA9B;AAAA;AAAA;AAAA;AAAA,WAA6C;AAAA,OAV/C;AAAA;AAAA;AAAA;AAAA,SAWA;AAEJ;",
-  "names": []
-}
