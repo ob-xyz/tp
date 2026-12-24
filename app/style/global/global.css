@@ -34,11 +34,11 @@
   --feed-tab-hover: rgba(15, 20, 25, 0.1);
   --feed-surface: #f7f9f9;
   --feed-hairline: rgba(0, 0, 0, 0.1);
-  --feed-text: #0f1419;
+  --feed-text: ##E8E8E8;
   --feed-text-muted: #536471;
   --feed-accent: #b8842f;
   --feed-live: #ff2b2b;
-  --feed-tab-accent: #16a3fe;
+  --feed-tab-accent: #000;
   --feed-btn-bg: #0f1419;
   --feed-btn-text: #ffffff;
   --feed-input-bg: rgba(0, 0, 0, 0.03);
@@ -52,7 +52,6 @@
   --feed-skeleton-b: #e2e2e2;
   --feed-pulse-rgb: 239, 38, 38;
   --feed-focus: #3598db;
-  /* The Poast logo gradient (red -> orange -> amber) */
   --feed-brand-gradient: linear-gradient(
     45deg,
     #ee1216 0%,
@@ -74,6 +73,7 @@
     --feed-text-muted: #8e9196;
     --feed-accent: #f2d19f;
     --feed-live: #ff2b2b;
+    --feed-tab-accent: #e8e8e8;
     --feed-btn-bg: #ffffff;
     --feed-btn-text: #050505;
     --feed-input-bg: rgba(255, 255, 255, 0.03);
@@ -659,9 +659,8 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 
 .feed-side-subscribe-title {
   margin: 0 0 0.25rem;
-  font-family: bold;
-  font-size: 1.35rem;
-  font-weight: 800;
+  font-family: Helvetica, sans-serif;
+  font-size: 1.3rem;
   color: var(--feed-text);
   line-height: 1.25;
 }
@@ -680,7 +679,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   border: none;
   border-radius: 999px;
   padding: 0.55rem 1.15rem;
-  background: #fafafa;
+  background: #e8e8e8;
   color: #000;
   font-family: bold;
   font-size: 0.95rem;
