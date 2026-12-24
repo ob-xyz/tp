@@ -640,7 +640,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-side-subscribe-text {
   margin: 0.5rem 0rem 1rem 0;
   font-family: kl;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   color: var(--feed-text);
 }
 
