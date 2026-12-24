@@ -714,6 +714,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   height: 100%;
   border: none;
   color-scheme: light dark;
+  border: 1px solid var(--feed-hairline);
 }
 
 /*# sourceMappingURL=index.css.map */
