@@ -123,8 +123,6 @@ export default function Index() {
 
       <main className="feed-stream">
         <aside className="feed-featured" aria-label="Featured story">
-          <FeaturedCard id={3} />
-
           <div className="feed-side-subscribe">
             <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
             <p className="feed-side-subscribe-text">
@@ -141,6 +139,7 @@ export default function Index() {
               Subscribe
             </button>
           </div>
+          <FeaturedCard id={3} />
         </aside>
 
         <div className="feed-embed loaded">
