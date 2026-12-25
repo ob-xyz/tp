@@ -126,7 +126,7 @@ export default function Index() {
           <div className="feed-side-subscribe">
             <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
             <p className="feed-side-subscribe-text">
-              Get our feed delivered to your inbox.
+              Get thepoast in your inbox.
             </p>
             <button
               type="button"
@@ -182,7 +182,7 @@ export default function Index() {
           <div className="feed-banner-inner">
             <div className="feed-banner-title">Subscribe for free
                         <p className="feed-side-subscribe-text">
-              Get our feed delivered to your inbox.
+              Get thepoast in your inbox.
             </p>
 </div>
             {!expanded ? (
