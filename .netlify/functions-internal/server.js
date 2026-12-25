@@ -57,7 +57,7 @@ __export(root_exports, {
 var import_react9 = require("react"), import_react10 = require("@remix-run/react"), import_react_router_dom = require("react-router-dom");
 
 // app/style/global/global.css
-var global_default = "/build/_assets/global-GRFOBDYC.css";
+var global_default = "/build/_assets/global-M6NTWEZL.css";
 
 // app/routes/$.tsx
 var __exports = {};
@@ -11940,7 +11940,7 @@ function Index() {
             lineNumber: 127,
             columnNumber: 13
           }, this),
-          /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("p", { className: "feed-side-subscribe-text", children: "Get thepoast's news feed delivered to your inbox." }, void 0, !1, {
+          /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("p", { className: "feed-side-subscribe-text", children: "Get our feed delivered to your inbox." }, void 0, !1, {
             fileName: "app/routes/index.tsx",
             lineNumber: 128,
             columnNumber: 13
@@ -12075,7 +12075,7 @@ function Index() {
           children: /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-banner-inner", children: [
             /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("div", { className: "feed-banner-title", children: [
               "Subscribe for free",
-              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("p", { className: "feed-side-subscribe-text", children: "Get thepoast's news feed delivered to your inbox." }, void 0, !1, {
+              /* @__PURE__ */ (0, import_jsx_dev_runtime29.jsxDEV)("p", { className: "feed-side-subscribe-text", children: "Get our feed delivered to your inbox." }, void 0, !1, {
                 fileName: "app/routes/index.tsx",
                 lineNumber: 184,
                 columnNumber: 25
@@ -13366,17 +13366,30 @@ var news_exports = {};
 __export(news_exports, {
   default: () => News,
   headers: () => headers13,
+  links: () => links12,
   meta: () => meta21
 });
-var import_react47 = require("react");
+var import_react47 = require("react"), import_react48 = require("@remix-run/react");
 var import_jsx_dev_runtime32 = require("react/jsx-dev-runtime"), meta21 = () => ({
   title: "thepoast"
-}), headers13 = () => ({
+}), links12 = () => [
+  {
+    rel: "preconnect",
+    href: "https://img.thepoast.com"
+  },
+  {
+    rel: "dns-prefetch",
+    href: "https://img.thepoast.com"
+  }
+], headers13 = () => ({
   "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300"
 });
 function News() {
-  let frameRef = (0, import_react47.useRef)(null);
+  let frameRef = (0, import_react47.useRef)(null), emailRef = (0, import_react47.useRef)(null), [expanded, setExpanded] = (0, import_react47.useState)(!1), [forced, setForced] = (0, import_react47.useState)(!1), bannerVisible = forced;
   return (0, import_react47.useEffect)(() => {
+    var _a2;
+    expanded && ((_a2 = emailRef.current) == null || _a2.focus({ preventScroll: !0 }));
+  }, [expanded]), (0, import_react47.useEffect)(() => {
     let frame = frameRef.current;
     if (!frame)
       return;
@@ -13395,42 +13408,238 @@ function News() {
     };
     return frame.addEventListener("load", setup), setup(), () => frame.removeEventListener("load", setup);
   }, []), /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-page news-page", children: [
-    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(FeedTabs, {}, void 0, !1, {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(FeedTabs, { hidden: bannerVisible }, void 0, !1, {
       fileName: "app/routes/news.tsx",
-      lineNumber: 55,
+      lineNumber: 82,
       columnNumber: 7
     }, this),
-    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("main", { className: "feed-stream", children: /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
-      "iframe",
-      {
-        ref: frameRef,
-        className: "news-frame",
-        style: { opacity: 0 },
-        src: "/feeds/4",
-        title: "Today's news"
-      },
-      void 0,
-      !1,
-      {
+    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("main", { className: "feed-stream", children: [
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("aside", { className: "feed-featured", "aria-label": "Featured story", children: /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-side-subscribe", children: [
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("h3", { className: "feed-side-subscribe-title", children: "Subscribe for free" }, void 0, !1, {
+          fileName: "app/routes/news.tsx",
+          lineNumber: 87,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("p", { className: "feed-side-subscribe-text", children: "Get our feed delivered to your inbox." }, void 0, !1, {
+          fileName: "app/routes/news.tsx",
+          lineNumber: 88,
+          columnNumber: 13
+        }, this),
+        /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+          "button",
+          {
+            type: "button",
+            className: "feed-side-subscribe-btn",
+            onClick: () => {
+              setForced(!0), setExpanded(!0);
+            },
+            children: "Subscribe"
+          },
+          void 0,
+          !1,
+          {
+            fileName: "app/routes/news.tsx",
+            lineNumber: 91,
+            columnNumber: 13
+          },
+          this
+        )
+      ] }, void 0, !0, {
         fileName: "app/routes/news.tsx",
-        lineNumber: 57,
+        lineNumber: 86,
+        columnNumber: 11
+      }, this) }, void 0, !1, {
+        fileName: "app/routes/news.tsx",
+        lineNumber: 85,
         columnNumber: 9
-      },
-      this
-    ) }, void 0, !1, {
+      }, this),
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+        "iframe",
+        {
+          ref: frameRef,
+          className: "news-frame",
+          style: { opacity: 0 },
+          src: "/feeds/4",
+          title: "Today's news"
+        },
+        void 0,
+        !1,
+        {
+          fileName: "app/routes/news.tsx",
+          lineNumber: 104,
+          columnNumber: 9
+        },
+        this
+      ),
+      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+        "aside",
+        {
+          className: `feed-banner${bannerVisible ? " is-visible" : ""}`,
+          "aria-label": "Subscribe to thepoast",
+          "aria-hidden": !bannerVisible,
+          children: /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-banner-inner", children: [
+            /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-banner-title", children: [
+              "Subscribe for free",
+              /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("p", { className: "feed-side-subscribe-text", children: "Get our feed delivered to your inbox." }, void 0, !1, {
+                fileName: "app/routes/news.tsx",
+                lineNumber: 121,
+                columnNumber: 15
+              }, this)
+            ] }, void 0, !0, {
+              fileName: "app/routes/news.tsx",
+              lineNumber: 119,
+              columnNumber: 13
+            }, this),
+            expanded ? /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+              "form",
+              {
+                method: "post",
+                action: "https://app.thepoast.com/subscription/form",
+                className: "feed-banner-form",
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-input-bar", children: [
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+                      "input",
+                      {
+                        className: "feed-input email-input",
+                        type: "email",
+                        name: "email",
+                        required: !0,
+                        ref: emailRef,
+                        placeholder: "Email Address *"
+                      },
+                      void 0,
+                      !1,
+                      {
+                        fileName: "app/routes/news.tsx",
+                        lineNumber: 140,
+                        columnNumber: 19
+                      },
+                      this
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("button", { className: "feed-submit", type: "submit", children: "Subscribe" }, void 0, !1, {
+                      fileName: "app/routes/news.tsx",
+                      lineNumber: 149,
+                      columnNumber: 19
+                    }, this)
+                  ] }, void 0, !0, {
+                    fileName: "app/routes/news.tsx",
+                    lineNumber: 139,
+                    columnNumber: 17
+                  }, this),
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-verify-row", children: [
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-altcha-wrap", children: /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(AltchaWrapper, {}, void 0, !1, {
+                      fileName: "app/routes/news.tsx",
+                      lineNumber: 158,
+                      columnNumber: 21
+                    }, this) }, void 0, !1, {
+                      fileName: "app/routes/news.tsx",
+                      lineNumber: 157,
+                      columnNumber: 19
+                    }, this),
+                    /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("div", { className: "feed-legal", children: [
+                      "By submitting, you agree to our",
+                      " ",
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(import_react48.Link, { to: "/policies/terms", children: "terms" }, void 0, !1, {
+                        fileName: "app/routes/news.tsx",
+                        lineNumber: 163,
+                        columnNumber: 21
+                      }, this),
+                      " &",
+                      " ",
+                      /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(import_react48.Link, { to: "/policies/privacy", children: "privacy" }, void 0, !1, {
+                        fileName: "app/routes/news.tsx",
+                        lineNumber: 164,
+                        columnNumber: 21
+                      }, this)
+                    ] }, void 0, !0, {
+                      fileName: "app/routes/news.tsx",
+                      lineNumber: 161,
+                      columnNumber: 19
+                    }, this)
+                  ] }, void 0, !0, {
+                    fileName: "app/routes/news.tsx",
+                    lineNumber: 156,
+                    columnNumber: 17
+                  }, this),
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+                    "input",
+                    {
+                      id: "6d48f",
+                      type: "hidden",
+                      name: "l",
+                      value: "6d48fffe-7d37-4c14-b317-3e4cda33a647"
+                    },
+                    void 0,
+                    !1,
+                    {
+                      fileName: "app/routes/news.tsx",
+                      lineNumber: 168,
+                      columnNumber: 17
+                    },
+                    this
+                  ),
+                  /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)("input", { type: "hidden", name: "nonce" }, void 0, !1, {
+                    fileName: "app/routes/news.tsx",
+                    lineNumber: 175,
+                    columnNumber: 17
+                  }, this)
+                ]
+              },
+              void 0,
+              !0,
+              {
+                fileName: "app/routes/news.tsx",
+                lineNumber: 134,
+                columnNumber: 15
+              },
+              this
+            ) : /* @__PURE__ */ (0, import_jsx_dev_runtime32.jsxDEV)(
+              "button",
+              {
+                type: "button",
+                className: "feed-banner-btn",
+                onClick: () => setExpanded(!0),
+                children: "Subscribe"
+              },
+              void 0,
+              !1,
+              {
+                fileName: "app/routes/news.tsx",
+                lineNumber: 126,
+                columnNumber: 15
+              },
+              this
+            )
+          ] }, void 0, !0, {
+            fileName: "app/routes/news.tsx",
+            lineNumber: 118,
+            columnNumber: 11
+          }, this)
+        },
+        void 0,
+        !1,
+        {
+          fileName: "app/routes/news.tsx",
+          lineNumber: 113,
+          columnNumber: 9
+        },
+        this
+      )
+    ] }, void 0, !0, {
       fileName: "app/routes/news.tsx",
-      lineNumber: 56,
+      lineNumber: 84,
       columnNumber: 7
     }, this)
   ] }, void 0, !0, {
     fileName: "app/routes/news.tsx",
-    lineNumber: 54,
+    lineNumber: 81,
     columnNumber: 5
   }, this);
 }
 
 // server-assets-manifest:@remix-run/dev/assets-manifest
-var assets_manifest_default = { entry: { module: "/build/entry.client-7IJZBLRB.js", imports: ["/build/_shared/chunk-I5TPZFEA.js", "/build/_shared/chunk-IU43IUTG.js"] }, routes: { root: { id: "root", parentId: void 0, path: "", index: void 0, caseSensitive: void 0, module: "/build/root-3X7AG5F2.js", imports: ["/build/_shared/chunk-LUZFAWPO.js", "/build/_shared/chunk-2MQRIIJJ.js", "/build/_shared/chunk-RRRMNQED.js", "/build/_shared/chunk-TOF5G7QT.js", "/build/_shared/chunk-6P5TTDZL.js", "/build/_shared/chunk-SFFNHXOY.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !0, hasErrorBoundary: !0 }, "routes/$": { id: "routes/$", parentId: "root", path: "*", index: void 0, caseSensitive: void 0, module: "/build/routes/$-XOJO7CUW.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/archive/feeds.$id": { id: "routes/archive/feeds.$id", parentId: "root", path: "archive/feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/archive/feeds.$id-WKM5ZN3U.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/archive/index": { id: "routes/archive/index", parentId: "root", path: "archive", index: !0, caseSensitive: void 0, module: "/build/routes/archive/index-7LZHDA36.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/book": { id: "routes/book", parentId: "root", path: "book", index: void 0, caseSensitive: void 0, module: "/build/routes/book-LL7V5CGV.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company": { id: "routes/custom/$company", parentId: "root", path: "/:company", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company-NZEQPKLO.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-DKUWIA4B.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.ad": { id: "routes/custom/$company.ad", parentId: "root", path: "custom/:company/ad", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.ad-QSIZ724S.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.book": { id: "routes/custom/$company.book", parentId: "root", path: "/:company/book", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.book-45K3Q5UJ.js", imports: ["/build/_shared/chunk-DKUWIA4B.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.preview": { id: "routes/custom/$company.preview", parentId: "root", path: "/custom/:company/preview", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.preview-TIZV4EMJ.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.results": { id: "routes/custom/$company.results", parentId: "root", path: "custom/:company/results", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.results-MIRS3W4S.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.storyboard": { id: "routes/custom/$company.storyboard", parentId: "root", path: "/custom/:company/storyboard", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.storyboard-VACMWJ34.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds": { id: "routes/feeds", parentId: "root", path: "feeds", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds-MSMLESM7.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.$id": { id: "routes/feeds.$id", parentId: "root", path: "feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.$id-N4BPATRC.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.full.$id": { id: "routes/feeds.full.$id", parentId: "root", path: "feeds/full/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.full.$id-PPNRNRLN.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.preview.$id": { id: "routes/feeds.preview.$id", parentId: "root", path: "feeds/preview/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.preview.$id-TSSBU4VE.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/get-started": { id: "routes/get-started", parentId: "root", path: "get-started", index: void 0, caseSensitive: void 0, module: "/build/routes/get-started-RMCVMXI3.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/index": { id: "routes/index", parentId: "root", path: void 0, index: !0, caseSensitive: void 0, module: "/build/routes/index-66AM3XSD.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/link": { id: "routes/link", parentId: "root", path: "link", index: void 0, caseSensitive: void 0, module: "/build/routes/link-BJQIBQDE.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/live": { id: "routes/live", parentId: "root", path: "live", index: void 0, caseSensitive: void 0, module: "/build/routes/live-Q6E2GHNA.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/manager": { id: "routes/manager", parentId: "root", path: "manager", index: void 0, caseSensitive: void 0, module: "/build/routes/manager-BIH24P53.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/media-kit": { id: "routes/media-kit", parentId: "root", path: "media-kit", index: void 0, caseSensitive: void 0, module: "/build/routes/media-kit-TLNANQYG.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/news": { id: "routes/news", parentId: "root", path: "news", index: void 0, caseSensitive: void 0, module: "/build/routes/news-QOWHNMJB.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/partner": { id: "routes/partner", parentId: "root", path: "partner", index: void 0, caseSensitive: void 0, module: "/build/routes/partner-2ANHAVVS.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/privacy": { id: "routes/policies/privacy", parentId: "root", path: "policies/privacy", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/privacy-NC7ZAUBQ.js", imports: ["/build/_shared/chunk-3JRD4BSN.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/terms": { id: "routes/policies/terms", parentId: "root", path: "policies/terms", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/terms-2JPPB7EB.js", imports: ["/build/_shared/chunk-3JRD4BSN.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/submit-post": { id: "routes/submit-post", parentId: "root", path: "submit-post", index: void 0, caseSensitive: void 0, module: "/build/routes/submit-post-MMETHQ4Y.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/subscribe": { id: "routes/subscribe", parentId: "root", path: "subscribe", index: void 0, caseSensitive: void 0, module: "/build/routes/subscribe-JZ3GFDKC.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/thank-you": { id: "routes/thank-you", parentId: "root", path: "thank-you", index: void 0, caseSensitive: void 0, module: "/build/routes/thank-you-7MYKZEF7.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 } }, version: "86cfa98a", hmr: void 0, url: "/build/manifest-86CFA98A.js" };
+var assets_manifest_default = { entry: { module: "/build/entry.client-7IJZBLRB.js", imports: ["/build/_shared/chunk-I5TPZFEA.js", "/build/_shared/chunk-IU43IUTG.js"] }, routes: { root: { id: "root", parentId: void 0, path: "", index: void 0, caseSensitive: void 0, module: "/build/root-L2FFQCGQ.js", imports: ["/build/_shared/chunk-LUZFAWPO.js", "/build/_shared/chunk-2MQRIIJJ.js", "/build/_shared/chunk-RRRMNQED.js", "/build/_shared/chunk-TOF5G7QT.js", "/build/_shared/chunk-6P5TTDZL.js", "/build/_shared/chunk-SFFNHXOY.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !0, hasErrorBoundary: !0 }, "routes/$": { id: "routes/$", parentId: "root", path: "*", index: void 0, caseSensitive: void 0, module: "/build/routes/$-XOJO7CUW.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/archive/feeds.$id": { id: "routes/archive/feeds.$id", parentId: "root", path: "archive/feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/archive/feeds.$id-WKM5ZN3U.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/archive/index": { id: "routes/archive/index", parentId: "root", path: "archive", index: !0, caseSensitive: void 0, module: "/build/routes/archive/index-7LZHDA36.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/book": { id: "routes/book", parentId: "root", path: "book", index: void 0, caseSensitive: void 0, module: "/build/routes/book-LL7V5CGV.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company": { id: "routes/custom/$company", parentId: "root", path: "/:company", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company-NZEQPKLO.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-DKUWIA4B.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.ad": { id: "routes/custom/$company.ad", parentId: "root", path: "custom/:company/ad", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.ad-QSIZ724S.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.book": { id: "routes/custom/$company.book", parentId: "root", path: "/:company/book", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.book-45K3Q5UJ.js", imports: ["/build/_shared/chunk-DKUWIA4B.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.preview": { id: "routes/custom/$company.preview", parentId: "root", path: "/custom/:company/preview", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.preview-TIZV4EMJ.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/custom/$company.results": { id: "routes/custom/$company.results", parentId: "root", path: "custom/:company/results", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.results-MIRS3W4S.js", imports: ["/build/_shared/chunk-QJSLQVZS.js", "/build/_shared/chunk-UF6GVZKP.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !0, hasCatchBoundary: !0, hasErrorBoundary: !1 }, "routes/custom/$company.storyboard": { id: "routes/custom/$company.storyboard", parentId: "root", path: "/custom/:company/storyboard", index: void 0, caseSensitive: void 0, module: "/build/routes/custom/$company.storyboard-VACMWJ34.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds": { id: "routes/feeds", parentId: "root", path: "feeds", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds-MSMLESM7.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.$id": { id: "routes/feeds.$id", parentId: "root", path: "feeds/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.$id-N4BPATRC.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.full.$id": { id: "routes/feeds.full.$id", parentId: "root", path: "feeds/full/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.full.$id-PPNRNRLN.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/feeds.preview.$id": { id: "routes/feeds.preview.$id", parentId: "root", path: "feeds/preview/:id", index: void 0, caseSensitive: void 0, module: "/build/routes/feeds.preview.$id-TSSBU4VE.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/get-started": { id: "routes/get-started", parentId: "root", path: "get-started", index: void 0, caseSensitive: void 0, module: "/build/routes/get-started-RMCVMXI3.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/index": { id: "routes/index", parentId: "root", path: void 0, index: !0, caseSensitive: void 0, module: "/build/routes/index-MPJW6IIB.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/link": { id: "routes/link", parentId: "root", path: "link", index: void 0, caseSensitive: void 0, module: "/build/routes/link-BJQIBQDE.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/live": { id: "routes/live", parentId: "root", path: "live", index: void 0, caseSensitive: void 0, module: "/build/routes/live-Q6E2GHNA.js", imports: void 0, hasAction: !1, hasLoader: !0, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/manager": { id: "routes/manager", parentId: "root", path: "manager", index: void 0, caseSensitive: void 0, module: "/build/routes/manager-BIH24P53.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/media-kit": { id: "routes/media-kit", parentId: "root", path: "media-kit", index: void 0, caseSensitive: void 0, module: "/build/routes/media-kit-TLNANQYG.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/news": { id: "routes/news", parentId: "root", path: "news", index: void 0, caseSensitive: void 0, module: "/build/routes/news-OOUUFUYX.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/partner": { id: "routes/partner", parentId: "root", path: "partner", index: void 0, caseSensitive: void 0, module: "/build/routes/partner-2ANHAVVS.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/privacy": { id: "routes/policies/privacy", parentId: "root", path: "policies/privacy", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/privacy-NC7ZAUBQ.js", imports: ["/build/_shared/chunk-3JRD4BSN.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/policies/terms": { id: "routes/policies/terms", parentId: "root", path: "policies/terms", index: void 0, caseSensitive: void 0, module: "/build/routes/policies/terms-2JPPB7EB.js", imports: ["/build/_shared/chunk-3JRD4BSN.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/submit-post": { id: "routes/submit-post", parentId: "root", path: "submit-post", index: void 0, caseSensitive: void 0, module: "/build/routes/submit-post-MMETHQ4Y.js", imports: ["/build/_shared/chunk-BB74JWGC.js", "/build/_shared/chunk-3K2JK6MY.js"], hasAction: !0, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/subscribe": { id: "routes/subscribe", parentId: "root", path: "subscribe", index: void 0, caseSensitive: void 0, module: "/build/routes/subscribe-JZ3GFDKC.js", imports: ["/build/_shared/chunk-BB74JWGC.js"], hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 }, "routes/thank-you": { id: "routes/thank-you", parentId: "root", path: "thank-you", index: void 0, caseSensitive: void 0, module: "/build/routes/thank-you-7MYKZEF7.js", imports: void 0, hasAction: !1, hasLoader: !1, hasCatchBoundary: !1, hasErrorBoundary: !1 } }, version: "c5a52052", hmr: void 0, url: "/build/manifest-C5A52052.js" };
 
 // server-entry-module:@remix-run/dev/server-build
 var assetsBuildDirectory = "public/build", future = { v2_dev: !1, unstable_postcss: !1, unstable_tailwind: !1, v2_errorBoundary: !1, v2_headers: !1, v2_meta: !1, v2_normalizeFormMethod: !1, v2_routeConvention: !1 }, publicPath = "/build/", entry = { module: entry_server_exports }, routes = {

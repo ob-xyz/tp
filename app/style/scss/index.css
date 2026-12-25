@@ -5,7 +5,7 @@
   --feed-tab-hover: rgba(15, 20, 25, 0.1);
   --feed-surface: #f7f9f9;
   --feed-hairline: rgba(0, 0, 0, 0.1);
-  --feed-text: ##E8E8E8;
+  --feed-text: #0f1419;
   --feed-text-muted: #536471;
   --feed-accent: #b8842f;
   --feed-live: #ff2b2b;
@@ -64,6 +64,7 @@ html:has(.feed-page),
 body:has(.feed-page) {
   background: var(--feed-bg);
   scroll-behavior: smooth !important;
+  scrollbar-gutter: stable;
 }
 
 .feed-page {
@@ -246,6 +247,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /*                              THE FEED ITSELF                            */
 /* ---------------------------------------------------------------------- */
 .feed-stream {
+  position: relative;
   width: 100%;
   max-width: 600px;
   box-sizing: border-box;
@@ -368,7 +370,6 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   justify-content: center;
   pointer-events: none;
   margin-right: 5rem;
-  /* Hidden state: parked below the screen */
   transform: translateY(100%);
   visibility: hidden;
   transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s 0.35s;
@@ -437,8 +438,6 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* Checkbox on the left, legal text on the right. The left column is a
-     fixed width so "I'm not a robot" -> "Verified" can't push the text. */
 }
 .feed-banner-form .feed-input-bar {
   display: flex;
@@ -449,11 +448,9 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   border-radius: 999px;
   padding: 0.25rem 0.35rem 0.25rem 0;
   position: relative;
-  border: 2px solid var(--feed-focus); /* idle: blue */
+  border: 2px solid var(--feed-focus);
   box-shadow: 0 0 12px var(--feed-focus);
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
-  /* Focused: Poast gradient ring (hidden until focus) */
-  /* Focused: blue fades out, Poast gradient takes over */
 }
 .feed-banner-form .feed-input-bar::before {
   content: "";
@@ -483,7 +480,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   border: none;
   outline: none;
   color: var(--feed-input-text);
-  font-size: 16px; /* prevents iOS zoom-on-focus */
+  font-size: 16px;
   padding: 0.5rem 1.1rem;
   min-width: 0;
 }
@@ -594,11 +591,6 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /* ---------------------------------------------------------------------- */
 /*                        FEATURED CARD                                   */
 /* ---------------------------------------------------------------------- */
-/* Small screens: sits at the top of the feed */
-.feed-stream {
-  position: relative;
-}
-
 .feed-featured {
   padding: 0.75rem;
 }
@@ -637,7 +629,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 }
 
 .feed-side-subscribe-text {
-  margin: 0.5rem 0rem 1rem 0;
+  margin: 0.5rem 0 1rem 0;
   font-family: kl;
   font-size: 1.05rem;
   color: var(--feed-text);
@@ -665,7 +657,6 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   transform: translateY(0);
 }
 
-/* Small screens: show only the top, so the live feed isn't pushed far down */
 @media (max-width: 1159px) {
   .feed-featured {
     max-height: 420px;
@@ -678,13 +669,11 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   z-index: 1;
 }
 
-/* Wide screens: full-length right-hand column that scrolls with the page */
 @media (min-width: 1160px) {
   .feed-featured {
     position: absolute;
     top: 0.75rem;
     left: calc(100% + 1.5rem);
-    /* Fills the space beside the feed, up to 420px */
     width: min(420px, 50vw - 365px);
     padding: 0;
   }
@@ -701,19 +690,21 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 }
 .feed-page.news-page .feed-topbar {
   flex-shrink: 0;
+  border-bottom-color: transparent !important;
 }
 .feed-page.news-page .feed-stream {
   flex: 1;
   min-height: 0;
+  align-items: start;
 }
 
 .news-frame {
   display: block;
   width: 100%;
   height: 100%;
-  border: none;
-  color-scheme: light dark;
   border: 1px solid var(--feed-hairline);
+  color-scheme: light dark;
+  align-self: start;
 }
 
 /*# sourceMappingURL=index.css.map */
