@@ -482,9 +482,6 @@ export default function BookPage() {
                   );
                 })}
               </div>
-              <p className="bk-hint bk-hint-credit">
-                {formatPrice(creditApplied)} Ad Credit applied automatically.
-              </p>
               <FieldError message={errors.package} />
             </div>
 
@@ -552,7 +549,7 @@ export default function BookPage() {
             </div>
 
             {/* NOTES */}
-            <div className="bk-group">
+            {/* <div className="bk-group">
               <textarea
                 id="bk-notes"
                 name="notes"
@@ -562,7 +559,7 @@ export default function BookPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
               />
-            </div>
+            </div> */}
           </div>
 
           <div className="bk-altcha">

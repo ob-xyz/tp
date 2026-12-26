@@ -142,11 +142,19 @@ body:has(.feed-page) {
   overflow: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s;
 
+  /* Image version (no tabs): span the whole bar and center.
+     Works whether the img is a direct child or inside a link/div. */
+  > img,
+  > :has(img) {
+    grid-column: 1 / -1;
+    justify-self: center;
+  }
+
   img {
-    display: flex;
+    display: block;
     width: 1.5rem;
     height: 1.5rem;
-    margin: 0.75rem 15.75rem 0.75rem 0;
+    margin: 0.75rem auto;
   }
 
   /* Slides away once the footer CTA is on screen (class toggled in JS) */

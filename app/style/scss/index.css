@@ -127,15 +127,22 @@ body:has(.feed-page) {
   box-sizing: border-box;
   overflow: visible;
   transition: transform 0.25s ease, opacity 0.25s ease, visibility 0s;
+  /* Image version (no tabs): span the whole bar and center.
+     Works whether the img is a direct child or inside a link/div. */
   /* Slides away once the footer CTA is on screen (class toggled in JS) */
   /* Error page: status on the left, the tabs share what's left */
   /* As wide as the word, so the underline matches it */
 }
+.feed-topbar > img,
+.feed-topbar > :has(img) {
+  grid-column: 1/-1;
+  justify-self: center;
+}
 .feed-topbar img {
-  display: flex;
+  display: block;
   width: 1.5rem;
   height: 1.5rem;
-  margin: 0.75rem 15.75rem 0.75rem 0;
+  margin: 0.75rem auto;
 }
 .feed-topbar.is-hidden {
   transform: translateY(-100%);
