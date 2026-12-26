@@ -586,7 +586,7 @@ export default function AdvertiserBookPage() {
 
               {/* CAMPAIGN */}
               <div className="bk-group">
-                <span className="bk-label" id="bk-pkg-label">Campaign</span>
+                <span className="bk-label" id="bk-pkg-label">Book Campaign</span>
                 <div className="bk-pkgs" role="radiogroup" aria-labelledby="bk-pkg-label">
                   {PACKAGES.map((p) => {
                     const active = p.id === packageId;
