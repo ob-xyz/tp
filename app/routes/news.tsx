@@ -119,7 +119,7 @@ export default function News() {
             <div className="feed-banner-title">
               Subscribe for free
               <p className="feed-side-subscribe-text">
-                Get our feed delivered to your inbox.
+Get thepoast in your inbox.
               </p>
             </div>
             {!expanded ? (
