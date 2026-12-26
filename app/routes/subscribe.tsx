@@ -26,9 +26,9 @@ export default function Subscribe() {
 
       <main className="subscribe-card-wrap">
         <div className="subscribe-card">
-          <h1 className="subscribe-title">Get it in your inbox.</h1>
+          <h1 className="subscribe-title">Get it for free.</h1>
           <p className="subscribe-sub">
-            Today's top posts. In your inbox.
+            Curated conversations. In your inbox.
           </p>
 
           <form
