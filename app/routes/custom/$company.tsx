@@ -241,9 +241,11 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
         >
           <div className="feed-banner-inner">
             <div className="feed-banner-title">
-              Better business performance, fueled by email
+              Reach people ready to buy
             </div>
-
+            <p className="feed-banner-text">
+            With 6,500 daily readers, 90% of whom trust our email news feed to discover new products and brands, thepoast Ads can help turn their interest into sales for your business.
+            </p>
             <button
               type="button"
               className="feed-banner-btn"

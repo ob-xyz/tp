@@ -457,9 +457,21 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-banner-title {
   font-family: Helvetica, sans-serif;
   font-weight: 900;
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   text-align: center;
   color: var(--feed-text);
+}
+
+.feed-banner-text {
+  margin: -0.5rem 3.5rem 1rem 3.5rem;
+  font-family: kl;
+  font-size: 1.2rem;
+  text-align: center;
+  color: var(--feed-text);
+
+  @media (max-width: 640px) {
+    margin: -0.5rem 1rem 1rem 1rem;
+  }
 }
 
 .feed-banner-btn {
@@ -700,7 +712,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-side-subscribe-title {
   margin: 0 0 0.25rem;
   font-family: Helvetica, sans-serif;
-  font-size: 1.3rem;
+  font-size: 1.35rem;
   color: var(--feed-text);
   line-height: 1.25;
 }

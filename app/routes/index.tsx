@@ -179,7 +179,7 @@ export default function Index() {
         >
           <div className="feed-banner-inner">
             <div className="feed-banner-title">Subscribe for free
-                        <p className="feed-side-subscribe-text">
+            <p className="feed-side-subscribe-text">
               Get thepoast in your inbox.
             </p>
           </div>

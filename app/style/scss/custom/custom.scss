@@ -235,6 +235,10 @@ $bp-sm: 480px;
       padding: 1.75rem 1.25rem;
       border-radius: 24px;
     }
+
+  @media (max-width: 640px) {
+    margin: -.75rem 0 1.5rem;
+  }
   }
 
   .bk-title {
@@ -1155,8 +1159,8 @@ $bp-sm: 480px;
   box-sizing: border-box;
   font-family: $font-bold;
   background: var(--feed-bg);  // so posts don't show through while scrolling
-  border-left: 2px solid var(--feed-hairline);
-  border-right: 2px solid var(--feed-hairline);
+  border-left: 1px solid var(--feed-hairline);
+  border-right: 1px solid var(--feed-hairline);
   transition: top 0.25s ease, transform 0.25s ease, opacity 0.25s ease,
   visibility 0s;
 
