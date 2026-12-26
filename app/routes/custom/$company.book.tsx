@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import {
   Link,
@@ -19,7 +19,6 @@ import type {
 } from "@remix-run/node";
 
 import { hasResults } from "~/data/ad-results";
-import FeedEmbed from "~/components/feed-embed";
 import Altcha from "~/components/altcha";
 import MediaKit from "~/components/media-kit";
 import NotFound from "~/routes/$"; // your existing custom 404 page
@@ -30,9 +29,6 @@ import { CAMPAIGN_MAP } from "~/data/campaigns";
 const BANNER_TRIGGER = 0.85;
 const AD_CREDIT_AMOUNT = 300;
 const MIN_SPEND_FOR_CREDIT = 300;
-
-const STEPS = ["Preview", "Schedule", "Confirm"] as const;
-const CATEGORIES = ["Best Fit", "Technology", "Business"] as const;
 
 // Campaign packages. Prices are authoritative on the server (see action()).
 const PACKAGES = [
@@ -64,13 +60,12 @@ const PACKAGES = [
     recommended: false,
   },
 ] as const;
-const MAX_WEEKS = Math.max(...PACKAGES.map((p) => p.weeks));
 const PAYMENT_METHODS = ["Credit Card", "Insertion Order"] as const;
 
 const CREDIT_TERMS: { q: string; a: string }[] = [
   {
     q: "How does the $300 Ad Credit work?",
-    a: "Your $300 Ad Credit is automatically applied at checkout to any campaign package of $300 or more—bringing our Weekly campaign (2 ads) from $600 down to $100, Monthly from $2,000 down to $1,500, or Quarterly from $4,800 down to $4,300.",
+    a: "Your $300 Ad Credit is automatically applied at checkout to any campaign package of $300 or more—bringing our Weekly campaign (2 ads) from $600 down to $300, Monthly from $2,000 down to $1,700, or Quarterly from $4,800 down to $4,500.",
   },
   {
     q: "Is this a recurring discount?",
@@ -82,23 +77,20 @@ const CREDIT_TERMS: { q: string; a: string }[] = [
   },
   {
     q: "What's included?",
-    a: "Full placement access across your selected campaign package (starting with 2 placements in the Weekly package). Choose Best Fit, Technology, or Business.",
+    a: "Full placement access across your selected campaign package (starting with 2 placements in the Weekly package).",
   },
   {
     q: "Any catches?",
-    a: "Your start date is a target and depends on availability. Ads must follow our advertising guidelines, and we may adjust or end this offer at any time.",
+    a: "Scheduling depends on availability. Ads must follow our advertising guidelines, and we may adjust or end this offer at any time.",
   },
 ];
 
-type Category = (typeof CATEGORIES)[number];
 type PackageId = (typeof PACKAGES)[number]["id"];
 type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
 type FieldName =
   | "company"
-  | "startDate"
   | "package"
-  | "categories"
   | "paymentMethod"
   | "notes"
   | "altcha";
@@ -111,10 +103,8 @@ type ActionData = {
 
 type CampaignLead = {
   company: string;
-  startDate: string;
   package: string;
-  categories: string[];
-  placements: { week: number; date: string; category: string; ads: number }[];
+  placementCount: number;
   subtotalPrice: number;
   creditApplied: number;
   totalPrice: number;
@@ -125,23 +115,6 @@ type CampaignLead = {
 
 const str = (value: FormDataEntryValue | null, max: number): string =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
-
-function formatDate(value: string): string {
-  const [y, m, d] = value.split("-").map(Number);
-  if (!y || !m || !d) return value;
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
-}
-
-function addDays(value: string, days: number): string {
-  const [y, m, d] = value.split("-").map(Number);
-  if (!y || !m || !d) return value;
-  return new Date(Date.UTC(y, m - 1, d + days)).toISOString().slice(0, 10);
-}
 
 function formatPrice(amount: number): string {
   return `$${amount.toLocaleString("en-US")}`;
@@ -205,16 +178,11 @@ async function saveCampaignBooking(lead: CampaignLead, companySlug: string) {
   const { listId } = listmonkConfig();
   const now = new Date().toISOString();
 
-  const totalPlacements = lead.placements.reduce((sum, p) => sum + p.ads, 0);
-
   const bookingRequest = {
     submitted_at: now,
     company: lead.company,
-    start_date: lead.startDate,
     package: lead.package,
-    placement_count: totalPlacements,
-    placement: lead.categories,
-    placements: lead.placements,
+    placement_count: lead.placementCount,
     subtotal_price: lead.subtotalPrice,
     credit_applied: lead.creditApplied,
     total_price: lead.totalPrice,
@@ -227,11 +195,8 @@ async function saveCampaignBooking(lead: CampaignLead, companySlug: string) {
     subscriber_type: "advertiser",
     source: `${companySlug}-booking-flow`,
     company: lead.company,
-    start_date: lead.startDate,
     package: lead.package,
-    placement_count: totalPlacements,
-    placement: lead.categories,
-    placements: lead.placements,
+    placement_count: lead.placementCount,
     subtotal_price: lead.subtotalPrice,
     credit_applied: lead.creditApplied,
     total_price: lead.totalPrice,
@@ -279,7 +244,13 @@ async function saveCampaignBooking(lead: CampaignLead, companySlug: string) {
     throw new Error("Listmonk said the email exists but lookup returned nothing");
   }
 
-  const existingAttribs = existing.attribs ?? {};
+  // Drop schedule fields from earlier bookings so they don't look current.
+  const {
+    start_date: _startDate,
+    placement: _placement,
+    placements: _placements,
+    ...existingAttribs
+  } = existing.attribs ?? {};
   const history = Array.isArray(existingAttribs.ad_requests)
     ? existingAttribs.ad_requests
     : [];
@@ -346,9 +317,7 @@ export async function action({ request, params }: ActionFunctionArgs) {
   }
 
   const company = str(formData.get("company"), 200);
-  const startDate = str(formData.get("startDate"), 50);
   const packageId = str(formData.get("package"), 50);
-  const categories = formData.getAll("categories").map((v) => str(v, 50));
   const paymentMethod = str(formData.get("paymentMethod"), 50);
   const creditParam = str(formData.get("credit"), 20);
   const hasCredit = creditParam === String(AD_CREDIT_AMOUNT) || creditParam === "1";
@@ -358,19 +327,9 @@ export async function action({ request, params }: ActionFunctionArgs) {
   const fieldErrors: ActionData["fieldErrors"] = {};
 
   if (!company) fieldErrors.company = "Company name is required.";
-  if (!startDate) fieldErrors.startDate = "Please select a target start date.";
 
   const pkg = PACKAGES.find((p) => p.id === packageId);
-  if (!pkg) {
-    fieldErrors.package = "Please select a campaign.";
-  } else {
-    const validCategories = categories.every((c) =>
-      (CATEGORIES as readonly string[]).includes(c)
-    );
-    if (categories.length !== pkg.weeks || !validCategories) {
-      fieldErrors.categories = "Please select a category for every week.";
-    }
-  }
+  if (!pkg) fieldErrors.package = "Please select a campaign.";
   if (!(PAYMENT_METHODS as readonly string[]).includes(paymentMethod)) {
     fieldErrors.paymentMethod = "Please select a payment method.";
   }
@@ -394,21 +353,12 @@ export async function action({ request, params }: ActionFunctionArgs) {
     hasCredit
   );
 
-  const placements = categories.map((category, i) => ({
-    week: i + 1,
-    date: addDays(startDate, i * 7),
-    category,
-    ads: 2,
-  }));
-
   try {
     await saveCampaignBooking(
       {
         company,
-        startDate,
         package: pkg.id,
-        categories,
-        placements,
+        placementCount: pkg.placements,
         subtotalPrice,
         creditApplied,
         totalPrice,
@@ -507,44 +457,6 @@ function useReachedEndOfFeed() {
 /* Small UI pieces                                                     */
 /* ------------------------------------------------------------------ */
 
-function CalendarIcon() {
-  return (
-    <svg
-      className="bk-date-icon"
-      width="20"
-      height="20"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <rect x="3" y="4.5" width="18" height="16.5" rx="3" />
-      <path d="M3 9.5h18M8 2.5v4M16 2.5v4" />
-    </svg>
-  );
-}
-
-function CheckIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="3"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M5 12.5l4.5 4.5L19 7.5" />
-    </svg>
-  );
-}
-
 function Segmented<T extends string>({
   label,
   options,
@@ -601,131 +513,29 @@ export default function AdvertiserBookPage() {
   const { endRef, reached } = useReachedEndOfFeed();
   const navigation = useNavigation();
 
-  // ?credit=500 (or legacy ?free=1) opens step 2 on Weekly ($600) with $500 Ad Credit applied
+  // ?credit=300 (or legacy ?free=1) preselects Weekly with the $300 Ad Credit applied
   const [searchParams] = useSearchParams();
   const hasCredit =
     searchParams.get("credit") === String(AD_CREDIT_AMOUNT) ||
     searchParams.get("free") === "1";
 
-  const [step, setStep] = useState<1 | 2 | 3>(hasCredit ? 2 : 1);
-
   // Form State
-  const [startDate, setStartDate] = useState("");
   const [packageId, setPackageId] = useState<PackageId>(hasCredit ? "Weekly" : "Monthly");
-  const [categories, setCategories] = useState<Category[]>(
-    Array(MAX_WEEKS).fill("Best Fit")
-  );
-  const [customize, setCustomize] = useState(false);
   const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Credit Card");
   const [notes, setNotes] = useState("");
-  const [stepError, setStepError] = useState("");
-  const [minDate, setMinDate] = useState("");
-  const [isEditingCreative, setIsEditingCreative] = useState(false);
   const [kitOpen, setKitOpen] = useState(false);
 
   const isSubmitting = navigation.state === "submitting";
 
-  useEffect(() => {
-    const d = new Date();
-    const pad = (n: number) => String(n).padStart(2, "0");
-    setMinDate(`${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`);
-  }, []);
-
-  const openPicker = (input: HTMLInputElement) => {
-    try {
-      input.showPicker();
-    } catch {}
-  };
-
-  const goToReview = () => {
-    if (!startDate) {
-      setStepError("Please select a target start date before proceeding.");
-      return;
-    }
-    if (minDate && startDate < minDate) {
-      setStepError("Please choose a start date that isn't in the past.");
-      return;
-    }
-    setStepError("");
-    setStep(3);
-  };
-
   const pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0];
-  const isMultiWeek = pkg.weeks > 1;
-  const showWeekly = customize && isMultiWeek;
-  const activeCategories = categories.slice(0, pkg.weeks);
   const { subtotalPrice, creditApplied, totalPrice } = calculateCreditPricing(
     pkg.price,
     hasCredit
   );
 
-  const setAllCategories = (next: Category) =>
-    setCategories(Array(MAX_WEEKS).fill(next));
-  const setWeekCategory = (index: number, next: Category) =>
-    setCategories((prev) => prev.map((c, i) => (i === index ? next : c)));
-  const toggleCustomize = () => {
-    // Collapsing back to one category resets every week to the first week's pick
-    if (customize) setAllCategories(categories[0]);
-    setCustomize(!customize);
-  };
-  const handlePackageChange = (next: PackageId) => {
-    setPackageId(next);
-    if (next === "Weekly") {
-      setCustomize(false);
-      setAllCategories(categories[0]);
-    }
-  };
-
-  const summaryRows: {
-    label: string;
-    value: string;
-    total?: boolean;
-    credit?: boolean;
-  }[] = [
-    {
-      label: "Campaign",
-      value: pkg.id,
-    },
-    {
-      label: "Placements",
-      value: `${pkg.placements} total`,
-    },
-    {
-      label: isMultiWeek ? "First Week" : "Target Date",
-      value: startDate ? formatDate(startDate) : "Earliest Available",
-    },
-    ...(isMultiWeek && startDate
-      ? [
-          {
-            label: "Final Week",
-            value: formatDate(addDays(startDate, (pkg.weeks - 1) * 7)),
-          },
-        ]
-      : []),
-    { label: "Payment Method", value: paymentMethod },
-    ...(creditApplied > 0
-      ? [
-          { label: "Subtotal", value: formatPrice(subtotalPrice) },
-          {
-            label: "Ad Credit",
-            value: `-${formatPrice(creditApplied)}`,
-            credit: true,
-          },
-        ]
-      : []),
-    { label: "Total", value: formatPrice(totalPrice), total: true },
-  ];
-
   const serverFieldMessages = Object.entries(errors)
     .filter(([key, message]) => key !== "altcha" && message)
     .map(([, message]) => message as string);
-
-  const submitLabel = isSubmitting
-    ? "Submitting..."
-    : paymentMethod === "Insertion Order"
-    ? "Lock In Insertion Order →"
-    : "Proceed with Credit Card →";
-
 
   return (
     <div className="feed-page bk">
@@ -741,85 +551,36 @@ export default function AdvertiserBookPage() {
 
       <main className="feed-stream bk-main">
 
-        {/* Stepper */}
-        <ol className="bk-steps" aria-label="Progress">
-          {STEPS.map((label, i) => {
-            const n = (i + 1) as 1 | 2 | 3;
-            const state = step === n ? "current" : step > n ? "done" : "todo";
-            return (
-              <Fragment key={label}>
-                {i > 0 && (
-                  <li
-                    className={`bk-step-line${step >= n ? " is-done" : ""}`}
-                    aria-hidden="true"
-                  />
+        <Form method="post" className="bk-card">
+            {actionData?.error && (
+              <div className="bk-alert" role="alert">
+                {actionData.error}
+                {serverFieldMessages.length > 0 && (
+                  <ul>
+                    {serverFieldMessages.map((message) => (
+                      <li key={message}>{message}</li>
+                    ))}
+                  </ul>
                 )}
-                <li
-                  className={`bk-step is-${state}`}
-                  aria-current={state === "current" ? "step" : undefined}
-                >
-                  <button
-                    type="button"
-                    className="bk-step-btn"
-                    disabled={state !== "done"}
-                    onClick={() => setStep(n)}
-                  >
-                    <span className="bk-step-dot">
-                      {state === "done" ? <CheckIcon /> : n}
-                    </span>
-                    <span className="bk-step-label">{label}</span>
-                  </button>
-                </li>
-              </Fragment>
-            );
-          })}
-        </ol>
+                {actionData.debug && <code>{actionData.debug}</code>}
+              </div>
+            )}
 
-        {/* STEP 1: PREVIEW CREATIVE */}
-        {step === 1 && (
-          <div className="bk-card">
-            <h1 className="bk-label" style={{ marginBottom: "0.5rem" }}>We'll run this ad</h1>
-
-            <div className="feed-embed loaded bk-preview">
-              <FeedEmbed
-                id={`${company}-ad-storyboard`}
-                src={`/custom/${company}/storyboard`}
-                title={`${companyName} Target Ad Unit`}
-                interactive
-                bordered={false}
-                fallbackHeight={350}
-              />
-            </div>
-
-            <button
-              type="button"
-              className="bk-btn bk-btn-primary bk-btn-block"
-              onClick={() => setStep(2)}
-            >
-              Looks Great — Select Send Date →
-            </button>
-            <div style={{ textAlign: "center", marginBottom: "1.25rem" }}>
-              {!isEditingCreative ? (
-                <button
-                  type="button"
-                  onClick={() => setIsEditingCreative(true)}
-                  className="back-btn"
-                >
-                  Want to book a different ad?
-                </button>
-              ) : (
-                <div style={{ marginTop: "1rem", padding: "0.75rem", background: "#161616", borderRadius: "12px", border: "1px solid #2a2a2a", fontSize: "0.85rem", color: "#fafafa" }}>
-                  No problem! Add a link to the ad you want to run in the final step.
-                </div>
-              )}
-            </div>
-          </div>
-        )}
-
-        {/* STEP 2: SCHEDULE & PLACEMENT */}
-        {step === 2 && (
-          <>
-          <div className="bk-card">
+            <input type="hidden" name="company" value={companyName} />
+            <input type="hidden" name="package" value={packageId} />
+            <input type="hidden" name="paymentMethod" value={paymentMethod} />
+            {hasCredit && (
+              <input type="hidden" name="credit" value={String(AD_CREDIT_AMOUNT)} />
+            )}
+            <input
+              type="text"
+              name="nonce"
+              className="hp-field"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ display: "none" }}
+            />
 
             <div className="bk-fields">
 
@@ -837,7 +598,7 @@ export default function AdvertiserBookPage() {
                         role="radio"
                         aria-checked={active}
                         className={`bk-pkg${active ? " is-active" : ""}`}
-                        onClick={() => handlePackageChange(p.id)}
+                        onClick={() => setPackageId(p.id)}
                       >
                         {p.recommended && <span className="bk-pkg-badge">Recommended</span>}
                         <span className="bk-pkg-main">
@@ -865,100 +626,13 @@ export default function AdvertiserBookPage() {
                     );
                   })}
                 </div>
-                {creditApplied > 0 && (
-                  <p className="bk-hint bk-hint-credit">
-                    {formatPrice(creditApplied)} Ad Credit applied automatically.
-                  </p>
-                )}
                 {errors.package && (
                   <span className="bk-error" role="alert">{errors.package}</span>
                 )}
               </div>
 
-              {/* CATEGORY */}
-              <div className="bk-group">
-                <span className="bk-label">Select Category</span>
-                {!showWeekly ? (
-                  <Segmented
-                    label="Category"
-                    options={CATEGORIES}
-                    value={categories[0]}
-                    onChange={setAllCategories}
-                  />
-                ) : (
-                  <div className="bk-weeks">
-                    {activeCategories.map((c, i) => (
-                      <div className="bk-week" key={i}>
-                        <span className="bk-week-label">
-                          Week {i + 1}
-                          {startDate ? ` · ${formatDate(addDays(startDate, i * 7))}` : ""}
-                        </span>
-                        <Segmented
-                          compact
-                          label={`Week ${i + 1} category`}
-                          options={CATEGORIES}
-                          value={c}
-                          onChange={(next) => setWeekCategory(i, next)}
-                        />
-                      </div>
-                    ))}
-                  </div>
-                )}
-                {isMultiWeek && (
-                  <div style={{ textAlign: "center" }}>
-                    <button type="button" className="back-btn" onClick={toggleCustomize}>
-                      {showWeekly
-                        ? "Use one category for every week"
-                        : "Choose a category for each week"}
-                    </button>
-                  </div>
-                )}
-                {errors.categories && (
-                  <span className="bk-error" role="alert">{errors.categories}</span>
-                )}
-              </div>
-
-              {/* TARGET START DATE */}
-              <div className="bk-group">
-                <span className="bk-label" id="bk-date-label">
-                  {isMultiWeek ? "First Placement Date" : "Target Start Date"}
-                </span>
-
-                <label className="bk-date">
-                  <span className={`bk-date-text${startDate ? "" : " is-empty"}`}>
-                    {startDate ? formatDate(startDate) : "Select launch date"}
-                  </span>
-                  <CalendarIcon />
-                  <input
-                    type="date"
-                    className="bk-date-input"
-                    aria-labelledby="bk-date-label"
-                    value={startDate}
-                    min={minDate || undefined}
-                    onClick={(e) => openPicker(e.currentTarget)}
-                    onChange={(e) => {
-                      setStartDate(e.target.value);
-                      setStepError("");
-                    }}
-                  />
-                </label>
-
-                {isMultiWeek && (
-                  <p className="bk-hint">
-                    Your first week starts on this date (2 ads per week).
-                  </p>
-                )}
-
-                {(stepError || errors.startDate) && (
-                  <span className="bk-error" role="alert">
-                    {stepError || errors.startDate}
-                  </span>
-                )}
-              </div>
-
               {/* PAYMENT METHOD */}
               <div className="bk-group">
-                <span className="bk-label">Payment Method</span>
                 <Segmented
                   label="Payment method"
                   options={PAYMENT_METHODS}
@@ -967,135 +641,22 @@ export default function AdvertiserBookPage() {
                 />
               </div>
 
-            </div>
-
-            <div className="bk-actions">
-              <button
-                type="button"
-                className="bk-btn bk-btn-secondary"
-                onClick={() => setStep(1)}
-              >
-                ← Back
-              </button>
-
-              <button
-                type="button"
-                className="bk-btn bk-btn-primary"
-                onClick={goToReview}
-              >
-                Review Order →
-              </button>
-            </div>
-          </div>
-
-          {hasCredit && (
-            <section className="bk-terms" aria-labelledby="bk-terms-title">
-              <h2 className="bk-label" id="bk-terms-title">
-                $300 Ad Credit · Terms
-              </h2>
-              <dl className="bk-terms-list">
-                {CREDIT_TERMS.map((item) => (
-                  <div key={item.q} className="bk-terms-item">
-                    <dt>{item.q}</dt>
-                    <dd>{item.a}</dd>
-                  </div>
-                ))}
-              </dl>
-              <p className="bk-terms-foot">
-                Full details in our <Link to="/policies/terms">terms</Link>.
-              </p>
-            </section>
-          )}
-          </>
-        )}
-
-        {/* STEP 3: FINAL REVIEW & SUBMIT */}
-        {step === 3 && (
-          <Form method="post" className="bk-card">
-            {actionData?.error && (
-              <div className="bk-alert" role="alert">
-                {actionData.error}
-                {serverFieldMessages.length > 0 && (
-                  <ul>
-                    {serverFieldMessages.map((message) => (
-                      <li key={message}>{message}</li>
-                    ))}
-                  </ul>
-                )}
-                {actionData.debug && <code>{actionData.debug}</code>}
-              </div>
-            )}
-
-            <input type="hidden" name="company" value={companyName} />
-            <input type="hidden" name="startDate" value={startDate} />
-            <input type="hidden" name="package" value={packageId} />
-            {activeCategories.map((c, i) => (
-              <input key={i} type="hidden" name="categories" value={c} />
-            ))}
-            <input type="hidden" name="paymentMethod" value={paymentMethod} />
-            {hasCredit && (
-              <input type="hidden" name="credit" value={String(AD_CREDIT_AMOUNT)} />
-            )}
-            <input
-              type="text"
-              name="nonce"
-              className="hp-field"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              style={{ display: "none" }}
-            />
-
-            {/* Quick Preview Thumbnail Header on Step 3 */}
-            <div style={{ marginBottom: "1.5rem" }}>
-              <span className="bk-label" style={{ marginBottom: "0.5rem", textAlign: "center" }}>We'll run {companyName}'s Ad</span>
-              <div className="feed-embed loaded bk-preview" style={{ maxHeight: "220px", overflow: "hidden", marginBottom: 0 }}>
-                <FeedEmbed
-                  id={`${company}-ad-thumbnail`}
-                  src={`/custom/${company}/storyboard`}
-                  title={`${companyName} Target Ad Unit`}
-                  interactive={false}
-                  bordered={false}
-                  fallbackHeight={220}
+              {/* NOTES */}
+              {/* <div className="bk-group">
+                <label className="bk-label" htmlFor="bk-notes">
+                  Additional Notes (Optional)
+                </label>
+                <textarea
+                  id="bk-notes"
+                  name="notes"
+                  className="bk-textarea"
+                  rows={3}
+                  placeholder="Fix the ad copy, drop a UTM tracking link, or link a new ad"
+                  value={notes}
+                  onChange={(e) => setNotes(e.target.value)}
                 />
-              </div>
-            </div>
+              </div> */}
 
-            <dl className="bk-summary">
-              {summaryRows.map((row) => (
-                <div
-                  key={row.label}
-                  className={`bk-row${row.total ? " is-total" : ""}${
-                    row.credit ? " is-credit" : ""
-                  }`}
-                >
-                  <dt>{row.label}</dt>
-                  <dd
-                    style={
-                      row.total
-                        ? { fontSize: "1.35rem", fontWeight: 700 }
-                        : undefined
-                    }
-                  >
-                    {row.value}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="bk-group" style={{ marginBottom: "1.5rem" }}>
-              <label className="bk-label" htmlFor="bk-notes">
-                Additional Notes (Optional)
-              </label>
-              <textarea
-                id="bk-notes"
-                name="notes"
-                className="bk-textarea"
-                rows={3}
-                placeholder="Fix the ad copy, drop a UTM tracking link, or link a new ad"
-                value={notes}
-                onChange={(e) => setNotes(e.target.value)}
-              />
             </div>
 
             <div className="bk-altcha">
@@ -1107,41 +668,46 @@ export default function AdvertiserBookPage() {
               </span>
             )}
 
-            <div className="bk-actions">
-              <button
-                type="button"
-                className="bk-btn bk-btn-secondary"
-                onClick={() => setStep(2)}
-              >
-                ← Back
-              </button>
-
-              <button
-                type="submit"
-                className="bk-btn bk-btn-primary"
-                disabled={isSubmitting}
-              >
-                {submitLabel}
-              </button>
-            </div>
+            <button
+              type="submit"
+              className="bk-btn bk-btn-primary bk-btn-block"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Submitting..." : "Submit"}
+            </button>
 
             {creditApplied > 0 && (
-              <p className="bk-note" style={{ margin: "0 0 1.25rem" }}>
-                Includes {formatPrice(creditApplied)} one-time Ad Credit ({formatPrice(subtotalPrice)} − {formatPrice(creditApplied)} = {formatPrice(totalPrice)}). Subsequent campaigns are billed at standard rates.
+              <p className="bk-note" style={{ margin: "0.75rem 0 0" }}>
+                Includes {formatPrice(creditApplied)} one-time Ad Credit ({formatPrice(subtotalPrice)} − {formatPrice(creditApplied)} = {formatPrice(totalPrice)}). Subsequent campaigns are billed at our standard rate.
               </p>
             )}
+        </Form>
 
-          </Form>
+        {hasCredit && (
+          <section className="bk-terms" aria-labelledby="bk-terms-title">
+            <h2 className="bk-label" id="bk-terms-title">
+              $300 Ad Credit · Terms
+            </h2>
+            <dl className="bk-terms-list">
+              {CREDIT_TERMS.map((item) => (
+                <div key={item.q} className="bk-terms-item">
+                  <dt>{item.q}</dt>
+                  <dd>{item.a}</dd>
+                </div>
+              ))}
+            </dl>
+            <p className="bk-terms-foot">
+              Full details in our <Link to="/policies/terms">terms</Link>.
+            </p>
+          </section>
         )}
 
         <div ref={endRef} className="feed-end-marker" aria-hidden="true" />
-        {step === 1 && (
-          <div style={{ textAlign: "center" }}>
-            <Link to={`/${company}`} className="back-btn" style={{ marginTop: "0" }}>
-              ← Back to Sample
-            </Link>
-          </div>
-        )}
+        <div style={{ textAlign: "center" }}>
+          <Link to={`/${company}`} className="back-btn" style={{ marginTop: "0" }}>
+            ← Back to Sample
+          </Link>
+        </div>
       </main>
 
       <footer className="feed-footer">
