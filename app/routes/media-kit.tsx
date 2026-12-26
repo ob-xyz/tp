@@ -226,11 +226,9 @@ export default function MediaKit() {
       <footer className={`feed-footer${reached ? " is-covered" : ""}`}>
         <div className="feed-footer-links">
           <Link to="/archive">archive</Link>
-          <Link to="/submit-post">submit post</Link>
           <Link to="/policies/privacy">privacy</Link>
           <Link to="/policies/terms">terms</Link>
           <Link to="/book">advertise</Link>
-          <Link to="/manager">ads manager</Link>
         </div>
         <p className="feed-copyright">thepoast © 2026</p>
       </footer>
