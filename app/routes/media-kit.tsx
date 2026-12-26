@@ -71,7 +71,7 @@ const CAMPAIGNS = [
   },
 ];
 
-const PARTNER_PATH = "/partner";
+const PARTNER_PATH = "/book";
 const BANNER_TRIGGER = 0.75;
 
 function useReachedEndOfPage() {
@@ -121,7 +121,7 @@ export default function MediaKit() {
 
   return (
     <div className="feed-page ad-booking-page mk-page">
-      {/* Warm the /partner route so Get Started feels instant */}
+      {/* Warm the /book route so Get Started feels instant */}
       <PrefetchPageLinks page={PARTNER_PATH} />
 
       <header className={`feed-topbar${reached ? " is-hidden" : ""}`}>
