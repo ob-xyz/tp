@@ -592,7 +592,7 @@ export default function BookPage() {
         </Form>
 
         <section className="bk-terms" aria-labelledby="bk-terms-title">
-          <h2 className="bk-label" id="bk-terms-title">$300 Ad Credit · Terms</h2>
+          <h2 className="bk-label" id="bk-terms-title">Ad Credit · Terms</h2>
           <dl className="bk-terms-list">
             {CREDIT_TERMS.map((item) => (
               <div key={item.q} className="bk-terms-item">
