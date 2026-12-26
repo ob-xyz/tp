@@ -162,10 +162,9 @@ body:has(.feed-page) {
 }
 .feed-topbar img {
   display: flex;
-  text-align: center;
-  width: 5.5rem;
-  height: 1.25rem;
-  margin: 0.75rem 9.25rem 0.75rem 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0.75rem 15.75rem 0.75rem 0;
 }
 .feed-topbar.is-hidden {
   transform: translateY(-100%);
