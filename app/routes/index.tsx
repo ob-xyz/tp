@@ -182,7 +182,7 @@ export default function Index() {
                         <p className="feed-side-subscribe-text">
               Get thepoast in your inbox.
             </p>
-</div>
+          </div>
             {!expanded ? (
               <button
                 type="button"

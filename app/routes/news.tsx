@@ -86,7 +86,7 @@ export default function News() {
           <div className="feed-side-subscribe">
             <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
             <p className="feed-side-subscribe-text">
-              Get our feed delivered to your inbox.
+Get thepoast in your inbox.
             </p>
             <button
               type="button"
