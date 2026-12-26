@@ -569,7 +569,6 @@ $bp-sm: 480px;
     line-height: 1.4;
     outline: none;
     resize: vertical;
-
     &::placeholder {
       color: #5a5a5f;
     }
@@ -1376,5 +1375,51 @@ body:has(.feed-topbar.is-hidden) .mk-promo-wrap {
     font-family: $font-bold;
     font-size: 0.74rem;
     line-height: 1.2;
+  }
+}
+
+// ---------- Text inputs (generic /book page) ----------
+
+.bk .bk-input {
+  @include field-surface;
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 0 1.1rem;
+  border-radius: 16px;
+  color: $text;
+  font-family: inherit;
+  font-size: 1rem; // 16px stops iOS zooming on focus
+  text-align: center;
+  color-scheme: dark;
+  outline: none;
+
+  &::placeholder {
+    color: #5a5a5f;
+  }
+
+  &:focus {
+    @include focus-glow;
+  }
+
+  // Keep browser autofill from turning the field white
+  &:-webkit-autofill {
+    -webkit-text-fill-color: $text;
+    -webkit-box-shadow: 0 0 0 100px $field inset;
+  }
+}
+
+
+// ---------- Altcha: the card is always dark, so keep the widget dark too ----------
+
+.bk .bk-altcha altcha-widget {
+  color-scheme: dark;
+  color: $text;
+  --altcha-color-text: #{$text};
+  --altcha-color-base-content: #{$text};
+
+  label {
+    color: $text !important;
   }
 }

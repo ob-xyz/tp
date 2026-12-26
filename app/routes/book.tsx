@@ -1,36 +1,84 @@
+import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
+import { Link, useActionData, Form, useNavigation } from "@remix-run/react";
+import { json, redirect } from "@remix-run/node";
 import type {
   ActionFunctionArgs,
   HeadersFunction,
-  MetaFunction
+  LinksFunction,
+  MetaFunction,
 } from "@remix-run/node";
-import { json, redirect } from "@remix-run/node";
-import { Link, Form, useActionData } from "@remix-run/react";
-import { useState } from "react";
 
-import FeedTopbar from "~/components/feed-topbar";
-import FeedFooter from "~/components/feed-footer";
 import Altcha from "~/components/altcha";
+import bookStyles from "../style/scss/custom/custom.css";
 
-export const meta: MetaFunction = () => {
-  return {
-    title: "Book campaign / thepoast",
-    description: "Book an ad campaign for your company or brand here.",
-  };
-};
+const BANNER_TRIGGER = 0.85;
+const AD_CREDIT_AMOUNT = 300;
+const MIN_SPEND_FOR_CREDIT = 300;
+// Set to true to reject Gmail, Yahoo and other free inboxes
+const REQUIRE_BUSINESS_DOMAIN = false;
+const FREE_DOMAINS = [
+  "gmail.com",
+  "yahoo.com",
+  "hotmail.com",
+  "outlook.com",
+  "icloud.com",
+  "aol.com",
+  "proton.me",
+  "protonmail.com",
+];
 
-const SHOW_ERROR_DETAILS = true;
+// Campaign packages. Prices are authoritative on the server (see action()).
+const PACKAGES = [
+  {
+    id: "Weekly",
+    label: "Weekly campaign",
+    detail: "2 ads · 1 week",
+    price: 600,
+    placements: 2,
+    recommended: false,
+  },
+  {
+    id: "Monthly",
+    label: "Monthly campaign",
+    detail: "8 ads · 4 weeks",
+    price: 2000,
+    placements: 8,
+    recommended: true,
+  },
+] as const;
+const PAYMENT_METHODS = ["Credit Card", "Insertion Order"] as const;
 
-export const headers: HeadersFunction = () => ({
-  "Cache-Control": "public, max-age=60, s-maxage=120, stale-while-revalidate=600",
-});
+const CREDIT_TERMS: { q: string; a: string }[] = [
+  {
+    q: "How does the $300 Ad Credit work?",
+    a: "Your $300 Ad Credit is automatically applied to your booking, bringing our Weekly campaign (2 ads) from $600 down to $300, or Monthly (8 ads) from $2,000 down to $1,700.",
+  },
+  {
+    q: "Is this a recurring discount?",
+    a: "No. This is a one-time promotional credit applied to your initial campaign booking. Subsequent campaigns or renewals are billed at standard rates.",
+  },
+  {
+    q: "Who qualifies?",
+    a: "New advertisers booking an eligible campaign of $300 or more. Limit one $300 Ad Credit per company; cannot be combined with other offers or redeemed for cash.",
+  },
+  {
+    q: "What's included?",
+    a: "Full placement access across your selected campaign package (starting with 2 placements in the Weekly package).",
+  },
+  {
+    q: "Any catches?",
+    a: "Run dates depend on availability and are confirmed after you submit. Ads must follow our advertising guidelines, and we may adjust or end this offer at any time.",
+  },
+];
+
+type PackageId = (typeof PACKAGES)[number]["id"];
+type PaymentMethod = (typeof PAYMENT_METHODS)[number];
 
 type FieldName =
   | "company"
-  | "website"
-  | "name"
   | "email"
-  | "phone"
-  | "notes"
+  | "package"
   | "paymentMethod"
   | "altcha";
 
@@ -40,40 +88,36 @@ type ActionData = {
   fieldErrors?: Partial<Record<FieldName, string>>;
 };
 
-type Lead = {
+type CampaignLead = {
   company: string;
-  website: string;
-  firstName: string;
-  lastName: string;
   email: string;
-  phone: string;
-  notes: string;
+  package: string;
+  placementCount: number;
+  subtotalPrice: number;
+  creditApplied: number;
+  totalPrice: number;
   paymentMethod: string;
+  notes: string;
 };
 
 const str = (value: FormDataEntryValue | null, max: number): string =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
-const EMAIL_RE = /^[^\s@'"\\]+@[^\s@'"\\]+\.[^\s@'"\\]+$/;
-
-function normalizeWebsite(raw: string): string | null {
-  if (!raw) return null;
-  const withProtocol = /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
-  try {
-    const url = new URL(withProtocol);
-    if (!url.hostname.includes(".")) return null;
-    return url.toString();
-  } catch {
-    return null;
-  }
+function formatPrice(amount: number): string {
+  return `$${amount.toLocaleString("en-US")}`;
 }
 
-function buildSubscriberName(
-  firstName: string,
-  lastName: string,
-  company: string,
-): string {
-  return `${firstName} ${lastName}`.trim() || company;
+function calculateCreditPricing(basePrice: number) {
+  const creditApplied =
+    basePrice >= MIN_SPEND_FOR_CREDIT
+      ? Math.min(basePrice, AD_CREDIT_AMOUNT)
+      : 0;
+
+  return {
+    subtotalPrice: basePrice,
+    creditApplied,
+    totalPrice: basePrice - creditApplied,
+  };
 }
 
 function listmonkConfig() {
@@ -111,54 +155,58 @@ async function listmonk(path: string, init: RequestInit = {}) {
 
 function explainListmonkFailure(step: string, status: number, body: string) {
   let hint = "";
-  if (status === 401) {
-    hint = "Listmonk rejected credentials.";
-  } else if (status === 403) {
-    hint = "API user lacks permission.";
-  } else if (status === 404) {
-    hint = "Listmonk URL/path not found.";
-  } else if (status === 400) {
-    hint = "Listmonk rejected data. Check list ID.";
-  }
+  if (status === 401) hint = "Listmonk rejected credentials.";
+  else if (status === 403) hint = "API user lacks permission.";
+  else if (status === 404) hint = "Listmonk URL/path not found.";
+  else if (status === 400) hint = "Listmonk rejected data. Check list ID.";
   return `Listmonk ${step} failed (HTTP ${status}). ${hint} Response: ${body.slice(0, 300)}`;
 }
 
-async function saveAdvertiserLead(lead: Lead) {
+// One lead record per contact email. We use a thepoast alias as the record's
+// address (the real one is stored in attribs.contact_email), so this public
+// form can never edit an existing newsletter subscriber.
+function leadAddress(email: string): string {
+  let hash = 0;
+  for (let i = 0; i < email.length; i++) {
+    hash = (hash * 31 + email.charCodeAt(i)) >>> 0;
+  }
+  const slug = email.replace(/[^a-z0-9]+/g, "-").slice(0, 40);
+  return `campaign+${slug}-${hash.toString(36)}@thepoast.com`;
+}
+
+async function saveCampaignBooking(lead: CampaignLead) {
   const { listId } = listmonkConfig();
   const now = new Date().toISOString();
 
-  const bookingRequest = {
-    submitted_at: now,
+  const details = {
     company: lead.company,
-    website: lead.website,
-    first_name: lead.firstName,
-    last_name: lead.lastName,
-    phone: lead.phone,
-    notes: lead.notes,
+    contact_email: lead.email,
+    start_date: "TBD",
+    package: lead.package,
+    placement_count: lead.placementCount,
+    subtotal_price: lead.subtotalPrice,
+    credit_applied: lead.creditApplied,
+    total_price: lead.totalPrice,
     payment_method: lead.paymentMethod,
+    notes: lead.notes,
   };
+  const bookingRequest = { submitted_at: now, ...details };
 
   const attribs = {
     subscriber_type: "advertiser",
-    source: "advertise-form",
-    company: lead.company,
-    website: lead.website,
-    contact_name: `${lead.firstName} ${lead.lastName}`.trim(),
-    first_name: lead.firstName,
-    last_name: lead.lastName,
-    phone: lead.phone,
-    notes: lead.notes,
-    payment_method: lead.paymentMethod,
+    source: "book-page",
+    ...details,
     last_submitted_at: now,
     ad_requests: [bookingRequest],
   };
 
-  const name = buildSubscriberName(lead.firstName, lead.lastName, lead.company);
+  const email = leadAddress(lead.email);
+  const name = `${lead.company} Campaign Lead`;
 
   const createRes = await listmonk("/api/subscribers", {
     method: "POST",
     body: JSON.stringify({
-      email: lead.email,
+      email,
       name,
       status: "enabled",
       lists: [listId],
@@ -175,7 +223,7 @@ async function saveAdvertiserLead(lead: Lead) {
     );
   }
 
-  const query = `subscribers.email = '${lead.email.replace(/'/g, "''")}'`;
+  const query = `subscribers.email = '${email.replace(/'/g, "''")}'`;
   const findRes = await listmonk(
     `/api/subscribers?per_page=1&query=${encodeURIComponent(query)}`
   );
@@ -225,42 +273,50 @@ async function saveAdvertiserLead(lead: Lead) {
   }
 }
 
+/* ------------------------------------------------------------------ */
+/* Route exports                                                       */
+/* ------------------------------------------------------------------ */
+
 export async function action({ request }: ActionFunctionArgs) {
   const formData = await request.formData();
 
+  // Honeypot
   if (str(formData.get("nonce"), 200)) {
     return redirect("/thank-you");
   }
 
   const company = str(formData.get("company"), 200);
-  const websiteRaw = str(formData.get("website"), 300);
-  const firstName = str(formData.get("firstName"), 100);
-  const lastName = str(formData.get("lastName"), 100);
   const email = str(formData.get("email"), 254).toLowerCase();
-  const phone = str(formData.get("phone"), 50);
-  const notes = str(formData.get("notes"), 5000);
+  const packageId = str(formData.get("package"), 50);
   const paymentMethod = str(formData.get("paymentMethod"), 50);
+  const notes = str(formData.get("notes"), 5000);
   const altcha = str(formData.get("altcha"), 20000);
 
   const fieldErrors: ActionData["fieldErrors"] = {};
 
-  if (!company) fieldErrors.company = "Please enter your company.";
-  if (!firstName) fieldErrors.name = "Please enter your first name.";
-  if (!lastName) fieldErrors.name = "Please enter your last name.";
-  if (!EMAIL_RE.test(email)) fieldErrors.email = "Please enter a valid work email.";
+  if (!company) fieldErrors.company = "Company name is required.";
 
-  const website = normalizeWebsite(websiteRaw);
-  if (!website) fieldErrors.website = "Please enter a valid website.";
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    fieldErrors.email = "Please enter a valid business email.";
+  } else if (
+    REQUIRE_BUSINESS_DOMAIN &&
+    FREE_DOMAINS.includes(email.split("@")[1])
+  ) {
+    fieldErrors.email = "Please use your company email address.";
+  }
 
-  if (!["Credit Card", "Insertion Order"].includes(paymentMethod)) {
-    fieldErrors.paymentMethod = "Please choose a payment method.";
+  const pkg = PACKAGES.find((p) => p.id === packageId);
+  if (!pkg) fieldErrors.package = "Please select a campaign.";
+
+  if (!(PAYMENT_METHODS as readonly string[]).includes(paymentMethod)) {
+    fieldErrors.paymentMethod = "Please select a payment method.";
   }
 
   if (process.env.ALTCHA_REQUIRED !== "false" && !altcha) {
-    fieldErrors.altcha = "Please complete the verification and try again.";
+    fieldErrors.altcha = "Please complete the verification check.";
   }
 
-  if (Object.keys(fieldErrors).length > 0) {
+  if (Object.keys(fieldErrors).length > 0 || !pkg) {
     return json<ActionData>(
       { error: "Please fix the highlighted fields.", fieldErrors },
       { status: 400 }
@@ -268,27 +324,22 @@ export async function action({ request }: ActionFunctionArgs) {
   }
 
   try {
-    await saveAdvertiserLead({
+    await saveCampaignBooking({
       company,
-      website: website as string,
-      firstName,
-      lastName,
       email,
-      phone,
-      notes,
+      package: pkg.id,
+      placementCount: pkg.placements,
+      ...calculateCreditPricing(pkg.price),
       paymentMethod,
+      notes,
     });
   } catch (err) {
-    console.error("[book] failed to save advertiser lead:", err);
-    const cause = (err as { cause?: { code?: string; message?: string } })?.cause;
-    const reason =
-      (err instanceof Error ? err.message : String(err)) +
-      (cause ? ` [${cause.code || cause.message}]` : "");
-
+    console.error("[book] failed to save campaign booking lead:", err);
+    const reason = err instanceof Error ? err.message : String(err);
     return json<ActionData>(
       {
-        error: "Something went wrong sending your request. Please try again in a moment.",
-        debug: SHOW_ERROR_DETAILS || process.env.BOOK_DEBUG === "true" ? reason : undefined,
+        error: "Something went wrong submitting your booking. Please try again.",
+        debug: process.env.NODE_ENV !== "production" ? reason : undefined,
       },
       { status: 500 }
     );
@@ -297,205 +348,281 @@ export async function action({ request }: ActionFunctionArgs) {
   return redirect("/thank-you");
 }
 
-export default function Advertise() {
+export const meta: MetaFunction = () => ({
+  title: "Book a campaign",
+  description: "Book your thepoast ad campaign with a $300 Ad Credit.",
+  "og:title": "Book a campaign",
+  "og:description": "Book your thepoast ad campaign with a $300 Ad Credit.",
+});
+
+export const links: LinksFunction = () => [
+  { rel: "stylesheet", href: bookStyles },
+];
+
+export const headers: HeadersFunction = () => ({
+  "Cache-Control": "public, max-age=30, s-maxage=60, stale-while-revalidate=300",
+});
+
+/* ------------------------------------------------------------------ */
+/* UI                                                                  */
+/* ------------------------------------------------------------------ */
+
+function useReachedEndOfFeed() {
+  const endRef = useRef<HTMLDivElement>(null);
+  const [reached, setReached] = useState(false);
+
+  useEffect(() => {
+    const el = endRef.current;
+    if (!el) return;
+
+    let frame = 0;
+    const check = () => {
+      frame = 0;
+      const top = el.getBoundingClientRect().top;
+      setReached(window.scrollY > 0 && top <= window.innerHeight * BANNER_TRIGGER);
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(check);
+    };
+
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    check();
+
+    return () => {
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
+
+  return { endRef, reached };
+}
+
+function FieldError({ message }: { message?: string }) {
+  return message ? (
+    <span className="bk-error" role="alert">{message}</span>
+  ) : null;
+}
+
+export default function BookPage() {
   const actionData = useActionData<ActionData>();
-  const errors = actionData?.fieldErrors ?? {};
+  const errors: Partial<Record<FieldName, string>> = actionData?.fieldErrors ?? {};
+  const { endRef, reached } = useReachedEndOfFeed();
+  const navigation = useNavigation();
+  const isSubmitting = navigation.state === "submitting";
 
-  const [selectedPaymentMethod, setSelectedPaymentMethod] =
-    useState("Credit Card");
+  const [company, setCompany] = useState("");
+  const [email, setEmail] = useState("");
+  const [packageId, setPackageId] = useState<PackageId>("Weekly");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("Credit Card");
+  const [notes, setNotes] = useState("");
 
-  const fieldError = (name: FieldName) =>
-    errors[name] ? (
-      <span className="ad-field-error" id={`${name}-error`} role="alert">
-        {errors[name]}
-      </span>
-    ) : null;
+  const pkg = PACKAGES.find((p) => p.id === packageId) ?? PACKAGES[0];
+  const { subtotalPrice, creditApplied, totalPrice } = calculateCreditPricing(
+    pkg.price
+  );
 
   return (
-    <div className="feed-page ad-booking-page">
-    <FeedTopbar 
-      showSubscribe={false} 
-      onSubscribe={(e) => { 
-        e.preventDefault(); 
-        window.scrollTo({ top: document.body.scrollHeight, behavior: "smooth" }); 
-      }} 
-    />
-      <main className="ad-booking-card">
-        <div className="ad-booking-header">
-          <span className="ad-badge">ADVERTISE with us</span>
-        </div>
+    <div className="feed-page bk">
+      <header
+        className={`feed-topbar${reached ? " is-hidden" : ""}`}
+        style={{ borderLeft: "none", borderRight: "none" }}
+      >
+        <Link className="feed-mark" to="/">
+          <img src="/img/tp3.png" alt="thepoast" decoding="async" />
+        </Link>
+      </header>
 
-        <Form method="post" className="ad-booking-form">
-          {actionData?.error && (
-            <div className="ad-form-error" role="alert">
-              {actionData.error}
-              {actionData.debug && (
-                <code className="ad-form-error-debug">{actionData.debug}</code>
-              )}
-            </div>
-          )}
-
-          <div className="form-group-row">
-            <div className="form-field">
-              <label htmlFor="company">Company</label>
-              <input
-                type="text"
-                id="company"
-                name="company"
-                required
-                autoComplete="organization"
-                placeholder="Company *"
-                aria-invalid={errors.company ? true : undefined}
-                aria-describedby={errors.company ? "company-error" : undefined}
-              />
-              {fieldError("company")}
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="website">Website</label>
-              <input
-                type="text"
-                id="website"
-                name="website"
-                required
-                autoComplete="url"
-                inputMode="url"
-                placeholder="https://"
-                aria-invalid={errors.website ? true : undefined}
-                aria-describedby={errors.website ? "website-error" : undefined}
-              />
-              {fieldError("website")}
-            </div>
-          </div>
-
-          <div className="form-group-row">
-            <div className="form-field">
-              <label htmlFor="firstName">First Name</label>
-              <input
-                type="text"
-                id="firstName"
-                name="firstName"
-                required
-                autoComplete="given-name"
-                placeholder="First Name *"
-                aria-invalid={errors.name ? true : undefined}
-                aria-describedby={errors.name ? "name-error" : undefined}
-              />
-              {fieldError("name")}
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="lastName">Last Name</label>
-              <input
-                type="text"
-                id="lastName"
-                name="lastName"
-                required
-                autoComplete="family-name"
-                placeholder="Last Name *"
-              />
-            </div>
-          </div>
-
-          <div className="form-group-row">
-            <div className="form-field">
-              <label htmlFor="email">Business Email</label>
-              <input
-                type="email"
-                id="email"
-                name="email"
-                required
-                autoComplete="email"
-                inputMode="email"
-                placeholder="Business Email *"
-                aria-invalid={errors.email ? true : undefined}
-                aria-describedby={errors.email ? "email-error" : undefined}
-              />
-              {fieldError("email")}
-            </div>
-
-            <div className="form-field">
-              <label htmlFor="phone">Phone Number</label>
-              <input
-                type="tel"
-                id="phone"
-                name="phone"
-                autoComplete="tel"
-                inputMode="tel"
-                placeholder="Phone Number *"
-                aria-invalid={errors.phone ? true : undefined}
-                aria-describedby={errors.phone ? "phone-error" : undefined}
-              />
-              {fieldError("phone")}
-            </div>
-          </div>
-
-          <div className="form-field full-width">
-            <label>Payment Method</label>
-            <input
-              type="hidden"
-              name="paymentMethod"
-              value={selectedPaymentMethod}
-            />
-            <div className="pill-group">
-              {["Credit Card", "Insertion Order"].map((method) => (
-                <button
-                  type="button"
-                  key={method}
-                  className={`pill-btn ${
-                    selectedPaymentMethod === method ? "active" : ""
-                  }`}
-                  onClick={() => setSelectedPaymentMethod(method)}
-                >
-                  {method}
-                </button>
-              ))}
-            </div>
-            {fieldError("paymentMethod")}
-          </div>
-
-          <div className="form-field full-width">
-            <label htmlFor="notes">How can we help you?</label>
-            <textarea
-              id="notes"
-              name="notes"
-              rows={4}
-              maxLength={5000}
-              placeholder="I'm looking for help with ads..."
-            />
-          </div>
-
+      <main className="feed-stream bk-main">
+        <Form method="post" className="bk-card">
+          <input type="hidden" name="package" value={packageId} />
+          <input type="hidden" name="paymentMethod" value={paymentMethod} />
           <input
             type="text"
             name="nonce"
-            className="hp-field"
             tabIndex={-1}
             autoComplete="off"
             aria-hidden="true"
+            style={{ display: "none" }}
           />
 
-          <button type="submit" className="ad-submit-btn">
-            Submit Booking Request
+          <div className="bk-fields">
+            {/* CAMPAIGN */}
+            <div className="bk-group">
+              <span className="bk-label" id="bk-pkg-label">Campaign</span>
+              <div className="bk-pkgs" role="radiogroup" aria-labelledby="bk-pkg-label">
+                {PACKAGES.map((p) => {
+                  const active = p.id === packageId;
+                  const pricing = calculateCreditPricing(p.price);
+                  return (
+                    <button
+                      type="button"
+                      key={p.id}
+                      role="radio"
+                      aria-checked={active}
+                      className={`bk-pkg${active ? " is-active" : ""}`}
+                      onClick={() => setPackageId(p.id)}
+                    >
+                      {p.recommended && <span className="bk-pkg-badge">Recommended</span>}
+                      <span className="bk-pkg-main">
+                        <span className="bk-pkg-name">{p.label}</span>
+                        <span className="bk-pkg-detail">{p.detail}</span>
+                      </span>
+                      <span className="bk-pkg-side">
+                        <span className="bk-pkg-price">
+                          <span className="bk-pkg-orig">{formatPrice(p.price)}</span>{" "}
+                          {formatPrice(pricing.totalPrice)}
+                        </span>
+                        <span className="bk-pkg-save">
+                          {formatPrice(pricing.creditApplied)} Ad Credit
+                        </span>
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+              <p className="bk-hint bk-hint-credit">
+                {formatPrice(creditApplied)} Ad Credit applied automatically.
+              </p>
+              <FieldError message={errors.package} />
+            </div>
+
+            {/* COMPANY */}
+            {/* <div className="bk-group">
+              <input
+                id="bk-company"
+                name="company"
+                type="text"
+                className="bk-input"
+                autoComplete="organization"
+                placeholder="Company *"
+                maxLength={200}
+                required
+                value={company}
+                onChange={(e) => setCompany(e.target.value)}
+              />
+              <FieldError message={errors.company} />
+            </div> */}
+
+            {/* EMAIL */}
+            <div className="bk-group">
+              <input
+                id="bk-email"
+                name="email"
+                type="email"
+                className="bk-input"
+                autoComplete="email"
+                placeholder="Business Email *"
+                maxLength={254}
+                required
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+              />
+              <FieldError message={errors.email} />
+            </div>
+
+            {/* PAYMENT METHOD */}
+            <div className="bk-group">
+              <div
+                className="bk-seg is-2"
+                role="group"
+                aria-label="Payment method"
+                style={
+                  {
+                    "--bk-i": PAYMENT_METHODS.indexOf(paymentMethod),
+                    "--bk-n": PAYMENT_METHODS.length,
+                  } as CSSProperties
+                }
+              >
+                <span className="bk-seg-thumb" aria-hidden="true" />
+                {PAYMENT_METHODS.map((method) => (
+                  <button
+                    type="button"
+                    key={method}
+                    aria-pressed={method === paymentMethod}
+                    className={`bk-seg-btn${method === paymentMethod ? " is-active" : ""}`}
+                    onClick={() => setPaymentMethod(method)}
+                  >
+                    {method}
+                  </button>
+                ))}
+              </div>
+              <FieldError message={errors.paymentMethod} />
+            </div>
+
+            {/* NOTES */}
+            <div className="bk-group">
+              <textarea
+                id="bk-notes"
+                name="notes"
+                className="bk-textarea"
+                rows={3}
+                placeholder="Submit UTM link or send us a link to an existing campaign..."
+                value={notes}
+                onChange={(e) => setNotes(e.target.value)}
+              />
+            </div>
+          </div>
+
+          <div className="bk-altcha">
+            <Altcha />
+          </div>
+          {errors.altcha && (
+            <div style={{ marginBottom: "1.25rem" }}>
+              <FieldError message={errors.altcha} />
+            </div>
+          )}
+
+          {actionData?.error && (
+            <div className="bk-alert" role="alert">
+              {actionData.error}
+              {actionData.debug && <code>{actionData.debug}</code>}
+            </div>
+          )}
+
+          <button
+            type="submit"
+            className="bk-btn bk-btn-primary bk-btn-block"
+            disabled={isSubmitting}
+          >
+            {isSubmitting ? "Submitting..." : "Submit"}
           </button>
 
-          <div className="subscribe-altcha">
-            <Altcha />
-            {fieldError("altcha")}
-          </div>
+          <p className="bk-note" style={{ margin: "1rem 0 0" }}>
+            Includes {formatPrice(creditApplied)} ad credit. Subsequent campaigns billed at our standard rate.
+          </p>
         </Form>
 
-          <div className="feed-legal" >
-            By submitting, you agree to our{" "}
-            <Link to="/policies/terms">terms</Link> &amp;{" "}
-            <Link to="/policies/privacy">privacy</Link>
-          </div>
+        <section className="bk-terms" aria-labelledby="bk-terms-title">
+          <h2 className="bk-label" id="bk-terms-title">$300 Ad Credit · Terms</h2>
+          <dl className="bk-terms-list">
+            {CREDIT_TERMS.map((item) => (
+              <div key={item.q} className="bk-terms-item">
+                <dt>{item.q}</dt>
+                <dd>{item.a}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="bk-terms-foot">
+            Full details in our <Link to="/policies/terms">terms</Link>.
+          </p>
+        </section>
 
-        <Link to="/manager" className="back-btn">
-          ← Back to Ads Manager
-        </Link>
+        <div ref={endRef} className="feed-end-marker" aria-hidden="true" />
       </main>
 
-      <FeedFooter />
+      <footer className="feed-footer">
+        <div className="feed-footer-links">
+          <Link to="/archive">archive</Link>
+          <Link to="/submit-post">submit post</Link>
+          <Link to="/policies/privacy">privacy</Link>
+          <Link to="/policies/terms">terms</Link>
+          <Link to="/book">advertise</Link>
+          <Link to="/manager">ads manager</Link>
+        </div>
+        <p className="feed-copyright">thepoast © 2026</p>
+      </footer>
     </div>
   );
 }
