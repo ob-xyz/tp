@@ -474,9 +474,9 @@ export default function BookPage() {
                           <span className="bk-pkg-orig">{formatPrice(p.price)}</span>{" "}
                           {formatPrice(pricing.totalPrice)}
                         </span>
-                        <span className="bk-pkg-save">
+                        {/* <span className="bk-pkg-save">
                           {formatPrice(pricing.creditApplied)} Ad Credit
-                        </span>
+                        </span> */}
                       </span>
                     </button>
                   );
