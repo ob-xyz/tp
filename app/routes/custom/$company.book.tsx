@@ -614,9 +614,9 @@ export default function AdvertiserBookPage() {
                                 </span>{" "}
                                 {formatPrice(pkgPricing.totalPrice)}
                               </span>
-                              <span className="bk-pkg-save">
+                              {/* <span className="bk-pkg-save">
                                 {formatPrice(pkgPricing.creditApplied)} Ad Credit
-                              </span>
+                              </span> */}
                             </>
                           ) : (
                             <span className="bk-pkg-price">{formatPrice(p.price)}</span>
