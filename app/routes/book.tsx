@@ -201,7 +201,7 @@ async function saveCampaignBooking(lead: CampaignLead) {
   };
 
   const email = leadAddress(lead.email);
-  const name = `${lead.company} Campaign Lead`;
+  const name = `${lead.company || lead.email} Campaign Lead`;
 
   const createRes = await listmonk("/api/subscribers", {
     method: "POST",
@@ -273,6 +273,32 @@ async function saveCampaignBooking(lead: CampaignLead) {
   }
 }
 
+// Checks an ALTCHA proof-of-work solution (v1 payload format).
+async function verifyAltcha(payload: string, key: string): Promise<boolean> {
+  const { createHash, createHmac } = await import("node:crypto");
+  try {
+    const data = JSON.parse(Buffer.from(payload, "base64").toString("utf8"));
+    const algorithm = ({
+      "SHA-1": "sha1",
+      "SHA-256": "sha256",
+      "SHA-512": "sha512",
+    } as Record<string, string>)[data.algorithm];
+    if (!algorithm) return false;
+
+    const expires = new URLSearchParams(String(data.salt).split("?")[1]).get("expires");
+    if (expires && Number(expires) * 1000 < Date.now()) return false;
+
+    const challenge = createHash(algorithm)
+      .update(`${data.salt}${data.number}`)
+      .digest("hex");
+    const signature = createHmac(algorithm, key).update(challenge).digest("hex");
+
+    return data.challenge === challenge && data.signature === signature;
+  } catch {
+    return false;
+  }
+}
+
 /* ------------------------------------------------------------------ */
 /* Route exports                                                       */
 /* ------------------------------------------------------------------ */
@@ -294,8 +320,6 @@ export async function action({ request }: ActionFunctionArgs) {
 
   const fieldErrors: ActionData["fieldErrors"] = {};
 
-  if (!company) fieldErrors.company = "Company name is required.";
-
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
     fieldErrors.email = "Please enter a valid business email.";
   } else if (
@@ -314,6 +338,12 @@ export async function action({ request }: ActionFunctionArgs) {
 
   if (process.env.ALTCHA_REQUIRED !== "false" && !altcha) {
     fieldErrors.altcha = "Please complete the verification check.";
+  } else if (
+    process.env.ALTCHA_REQUIRED !== "false" &&
+    process.env.ALTCHA_HMAC_KEY &&
+    !(await verifyAltcha(altcha, process.env.ALTCHA_HMAC_KEY))
+  ) {
+    fieldErrors.altcha = "Verification failed. Please reload and try again.";
   }
 
   if (Object.keys(fieldErrors).length > 0 || !pkg) {
