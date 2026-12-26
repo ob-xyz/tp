@@ -541,8 +541,9 @@ export default function Partner() {
           ← Back to Ads Manager
         </Link>
       </main>
-
-      <FeedFooter />
+      <footer className="feed-footer">
+        <p className="feed-copyright">thepoast © 2026</p>
+      </footer>
     </div>
   );
 }

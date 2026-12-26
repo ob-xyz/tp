@@ -353,9 +353,7 @@ export default function Feeds() {
 
       <div ref={footerRef}>
         <FeedFooter covered={bannerVisible} />
+      </div>       
       </div>
-
-      <FeedSubscribeBanner visible={bannerVisible} forceExpanded={expandBanner} />
-    </div>
   );
 }

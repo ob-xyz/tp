@@ -73,9 +73,10 @@ export default function Subscribe() {
             ← Back to thepoast
           </Link>
         </div>
-      </main>
-
-      <FeedFooter />
+      </main>       
+      <footer className="feed-footer">
+        <p className="feed-copyright">thepoast © 2026</p>
+      </footer>
     </div>
   );
 }

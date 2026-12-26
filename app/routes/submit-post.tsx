@@ -322,8 +322,6 @@ export default function Tips() {
       <div ref={footerRef}>
         <FeedFooter covered={bannerVisible} />
       </div>
-
-      <FeedSubscribeBanner visible={bannerVisible} forceExpanded={expandBanner} />
-    </div>
+   </div>
   );
 }

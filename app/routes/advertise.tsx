@@ -493,9 +493,10 @@ export default function Advertise() {
         <Link to="/manager" className="back-btn">
           ← Back to Ads Manager
         </Link>
-      </main>
-
-      <FeedFooter />
+      </main>       
+      <footer className="feed-footer">
+        <p className="feed-copyright">thepoast © 2026</p>
+      </footer>
     </div>
   );
 }

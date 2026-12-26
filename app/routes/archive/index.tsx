@@ -466,11 +466,10 @@ export default function Today() {
         )}
 
         <div ref={endRef} className="feed-end-marker" aria-hidden="true" />
-      </main>
-
-      <div ref={footerRef}>
-        <FeedFooter covered={bannerVisible} />
-      </div>
+      </main>       
+      <footer className="feed-footer">
+        <p className="feed-copyright">thepoast © 2026</p>
+      </footer>
 
       <FeedSubscribeBanner visible={bannerVisible} forceExpanded={expandBanner} />
     </div>
