@@ -26,9 +26,9 @@ export default function Subscribe() {
 
       <main className="subscribe-card-wrap">
         <div className="subscribe-card">
-          <h1 className="subscribe-title">Get it for free.</h1>
+          <h1 className="subscribe-title">Subscribe for free</h1>
           <p className="subscribe-sub">
-            Curated conversations. In your inbox.
+Join 20,000+ readers. Free, every day.<br></br>Curated by a human, unfortunately.
           </p>
 
           <form
