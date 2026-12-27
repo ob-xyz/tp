@@ -7,6 +7,7 @@ import type {
 } from "@remix-run/node";
 
 import Altcha from "../components/altcha";
+// import FeaturedCard from "../components/featured-card";
 import FeedTabs from "../components/feed-tabs";
 
 export const meta: MetaFunction = () => {
@@ -99,6 +100,7 @@ Join 20,000+ readers. Free, every day. Curated by a human, unfortunately.
               Subscribe
             </button>
           </div>
+          {/* <FeaturedCard id={5} /> */}
         </aside>
 
         <iframe
