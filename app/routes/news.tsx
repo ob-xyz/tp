@@ -80,7 +80,7 @@ export default function News() {
 
   return (
     <div className="feed-page news-page">
-      <FeedTabs hidden={bannerVisible} />
+      <FeedTabs />
 
       <main className="feed-stream">
         <aside className="feed-featured" aria-label="Featured story">
