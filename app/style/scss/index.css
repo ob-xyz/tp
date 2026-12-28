@@ -10,6 +10,8 @@
   --feed-accent: #b8842f;
   --feed-live: #ff2b2b;
   --feed-tab-accent: #000;
+  --feed-tab-muted: #6b747c;
+  --feed-tab-line: rgba(0, 0, 0, 0.12);
   --feed-btn-bg: #0f1419;
   --feed-btn-text: #ffffff;
   --feed-input-bg: rgba(0, 0, 0, 0.03);
@@ -44,7 +46,9 @@
     --feed-text-muted: #8e9196;
     --feed-accent: #f2d19f;
     --feed-live: #ff2b2b;
-    --feed-tab-accent: #e8e8e8;
+    --feed-tab-accent: #ffffff;
+    --feed-tab-muted: #777777;
+    --feed-tab-line: rgba(255, 255, 255, 0.18);
     --feed-btn-bg: #ffffff;
     --feed-btn-text: #050505;
     --feed-input-bg: rgba(255, 255, 255, 0.03);
@@ -132,6 +136,8 @@ body:has(.feed-page) {
   /* Slides away once the footer CTA is on screen (class toggled in JS) */
   /* Error page: status on the left, the tabs share what's left */
   /* As wide as the word, so the underline matches it */
+  /* Gray out the word on the inactive tab */
+  /* Thin line across each tab: gray, or white on the active one */
 }
 .feed-topbar > img,
 .feed-topbar > :has(img) {
@@ -191,14 +197,20 @@ body:has(.feed-page) {
   -webkit-text-fill-color: var(--feed-tab-text) !important;
   opacity: 1 !important;
 }
-.feed-topbar .feed-tab.is-active .feed-tab-label::after {
+.feed-topbar .feed-tab:not(.is-active) .feed-tab-label {
+  color: var(--feed-tab-muted) !important;
+  -webkit-text-fill-color: var(--feed-tab-muted) !important;
+}
+.feed-topbar .feed-tab::after {
   content: "";
   position: absolute;
   left: 0;
   right: 0;
-  bottom: 1px;
-  height: 4px;
-  border-radius: 999px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--feed-tab-line);
+}
+.feed-topbar .feed-tab.is-active::after {
   background: var(--feed-tab-accent);
 }
 
@@ -715,6 +727,12 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   flex: 1;
   min-height: 0;
   align-items: start;
+  margin-top: calc(-3rem - 1px);
+}
+@media (min-width: 1160px) {
+  .feed-page.news-page .feed-featured {
+    top: calc(3.75rem + 1px);
+  }
 }
 
 .news-frame {

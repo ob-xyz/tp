@@ -12,6 +12,8 @@ $feed-max-width: 600px;
   --feed-accent: #b8842f;
   --feed-live: #ff2b2b;
   --feed-tab-accent: #000;
+  --feed-tab-muted: #6b747c;
+  --feed-tab-line: rgba(0, 0, 0, 0.12);
 
   --feed-btn-bg: #0f1419;
   --feed-btn-text: #ffffff;
@@ -52,7 +54,9 @@ $feed-max-width: 600px;
     --feed-text-muted: #8e9196;
     --feed-accent: #f2d19f;
     --feed-live: #ff2b2b;
-    --feed-tab-accent: #e8e8e8;
+    --feed-tab-accent: #ffffff;
+    --feed-tab-muted: #777777;
+    --feed-tab-line: rgba(255, 255, 255, 0.18);
 
     --feed-btn-bg: #ffffff;
     --feed-btn-text: #050505;
@@ -214,14 +218,24 @@ body:has(.feed-page) {
     opacity: 1 !important;
   }
 
-  .feed-tab.is-active .feed-tab-label::after {
+  /* Gray out the word on the inactive tab */
+  .feed-tab:not(.is-active) .feed-tab-label {
+    color: var(--feed-tab-muted) !important;
+    -webkit-text-fill-color: var(--feed-tab-muted) !important;
+  }
+
+  /* Thin line across each tab: gray, or white on the active one */
+  .feed-tab::after {
     content: "";
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 1px;
-    height: 4px;
-    border-radius: 999px;
+    bottom: -1px; // sits on top of the topbar's border
+    height: 2px;
+    background: var(--feed-tab-line);
+  }
+
+  .feed-tab.is-active::after {
     background: var(--feed-tab-accent);
   }
 }
@@ -791,6 +805,15 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
     flex: 1;
     min-height: 0;
     align-items: start;
+    // Run under the 3rem topbar so the news shows through it
+    margin-top: calc(-3rem - 1px);
+  }
+
+  // Keep the desktop sidebar where it was
+  @media (min-width: 1160px) {
+    .feed-featured {
+      top: calc(3.75rem + 1px);
+    }
   }
 }
 

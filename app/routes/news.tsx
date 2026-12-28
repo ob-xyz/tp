@@ -66,6 +66,8 @@ export default function News() {
       style.textContent = `
         * { scrollbar-width: none !important; }
         *::-webkit-scrollbar { display: none !important; }
+        /* Start below the topbar, then scroll up behind its glass */
+        body { padding-top: 3rem !important; }
       `;
       doc.head.appendChild(style);
 
