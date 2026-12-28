@@ -16,7 +16,7 @@ $feed-max-width: 600px;
   --feed-tab-line: rgba(0, 0, 0, 0.12);
 
   --feed-btn-bg: #0f1419;
-  --feed-btn-text: #ffffff;
+  --feed-btn-text: #f4f5f7;
 
   --feed-input-bg: rgba(0, 0, 0, 0.03);
   --feed-input-border: rgba(0, 0, 0, 0.15);
@@ -31,7 +31,7 @@ $feed-max-width: 600px;
   --feed-skeleton-b: #e2e2e2;
 
   --feed-pulse-rgb: 239, 38, 38;
-  --feed-focus: #e8e8e8;
+  --feed-focus: #f4f5f7;
 
   --feed-brand-gradient: linear-gradient(
     45deg,
@@ -48,22 +48,22 @@ $feed-max-width: 600px;
     --feed-topbar-bg: rgba(5, 5, 5, 0.65);
     --feed-surface: #0b0b0b;
     --feed-hairline: rgba(255, 255, 255, 0.08);
-    --feed-tab-text: #ffffff;
+    --feed-tab-text: #f4f5f7;
     --feed-tab-hover: rgba(231, 233, 234, 0.1);
     --feed-text: #e7e9ea;
     --feed-text-muted: #8e9196;
     --feed-accent: #f2d19f;
     --feed-live: #ff2b2b;
-    --feed-tab-accent: #ffffff;
+    --feed-tab-accent: #f4f5f7;
     --feed-tab-muted: #777777;
     --feed-tab-line: rgba(255, 255, 255, 0.18);
 
-    --feed-btn-bg: #ffffff;
+    --feed-btn-bg: #f4f5f7;
     --feed-btn-text: #050505;
 
     --feed-input-bg: rgba(255, 255, 255, 0.03);
     --feed-input-border: rgba(255, 255, 255, 0.12);
-    --feed-input-text: #ffffff;
+    --feed-input-text: #f4f5f7;
     --feed-input-placeholder: rgba(255, 255, 255, 0.35);
 
     --feed-heading: rgba(255, 255, 255, 0.6);
@@ -502,7 +502,6 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   transition: transform 0.15s ease, opacity 0.2s ease;
   &:hover {
     opacity: 0.85;
-    transform: translateY(-1px);
   }
 
   &:active {
@@ -585,7 +584,6 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 
       &:hover {
         opacity: 0.85;
-        transform: translateY(-1px);
       }
 
       &:active {
