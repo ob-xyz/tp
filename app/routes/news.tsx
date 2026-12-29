@@ -80,6 +80,25 @@ export default function News() {
     return () => frame.removeEventListener("load", setup);
   }, []);
 
+  // Wheel/trackpad scrolling outside the iframe (sides, tabs, banner) scrolls the news
+  useEffect(() => {
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey) return; // leave pinch / ctrl+wheel zoom alone
+
+      // Some mice report lines or pages instead of pixels
+      const unit =
+        e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? window.innerHeight : 1;
+
+      frameRef.current?.contentWindow?.scrollBy({
+        top: e.deltaY * unit,
+        behavior: "instant", // smooth scrolling would lag behind a trackpad
+      });
+    };
+
+    window.addEventListener("wheel", onWheel, { passive: true });
+    return () => window.removeEventListener("wheel", onWheel);
+  }, []);
+
   return (
     <div className="feed-page news-page">
       <FeedTabs />
