@@ -244,7 +244,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
               Reach people ready to buy
             </div>
             <p className="feed-banner-text">
-            With 6,500 daily readers, 90% of whom trust our email news feed to discover new products and brands, thepoast Ads can help turn their interest into sales for your business.
+            With 20,000+ readers, 90% of whom trust us to discover new products and brands, thepoast Ads can help turn their interest into sales for your business.
             </p>
             <button
               type="button"
