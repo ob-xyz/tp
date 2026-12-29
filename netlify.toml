@@ -15,7 +15,7 @@
 
   [[redirects]]
   from = "/backup"
-  to = "https://app.thepoast.com/campaign/5f419da8-9611-4d8a-b21e-449b2ba81372/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
+  to = "https://app.thepoast.com/campaign/b80e7e1c-c9b6-4eee-9809-602e24a0a2f8/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
   status = 200
   force = true
 
