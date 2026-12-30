@@ -39,7 +39,7 @@
   --feed-accent: #b8842f;
   --feed-live: #ff2b2b;
   --feed-tab-accent: #000;
-  --feed-tab-muted: #6b747c;
+  --feed-tab-muted: #8a8d91;
   --feed-tab-line: rgba(0, 0, 0, 0.12);
   --feed-btn-bg: #0f1419;
   --feed-btn-text: #f4f5f7;
@@ -72,11 +72,11 @@
     --feed-tab-text: #f4f5f7;
     --feed-tab-hover: rgba(231, 233, 234, 0.1);
     --feed-text: #e7e9ea;
-    --feed-text-muted: #8e9196;
+    --feed-text-muted: #8a8d91;
     --feed-accent: #f2d19f;
     --feed-live: #ff2b2b;
     --feed-tab-accent: #f4f5f7;
-    --feed-tab-muted: #777777;
+    --feed-tab-muted: #8a8d91;
     --feed-tab-line: rgba(255, 255, 255, 0.18);
     --feed-btn-bg: #f4f5f7;
     --feed-btn-text: #050505;
@@ -84,7 +84,7 @@
     --feed-input-border: rgba(255, 255, 255, 0.12);
     --feed-input-text: #f4f5f7;
     --feed-input-placeholder: rgba(255, 255, 255, 0.35);
-    --feed-heading: rgba(255, 255, 255, 0.6);
+    --feed-heading: #8a8d91;
     --feed-legal: rgba(255, 255, 255, 0.3);
     --feed-legal-link: rgba(255, 255, 255, 0.5);
     --feed-skeleton-a: #0a0a0a;
