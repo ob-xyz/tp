@@ -8,12 +8,18 @@
   port = 3000
 
 [[redirects]]
+  from = "/test"
+  to = "https://app.thepoast.com/campaign/326965e9-08ca-45d8-8949-df43df3bdbfe/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
+  status = 200
+  force = true
+
+[[redirects]]
   from = "/now"
   to = "https://app.thepoast.com/campaign/bb3d0d27-6689-4162-8844-207a9c597182/644045f5-a135-42b3-bb76-6d9557c055d9"
   status = 200
   force = true
 
-  [[redirects]]
+[[redirects]]
   from = "/backup"
   to = "https://app.thepoast.com/campaign/b80e7e1c-c9b6-4eee-9809-602e24a0a2f8/b40a21cd-3a39-4d7a-9844-290d8b956ae0"
   status = 200
