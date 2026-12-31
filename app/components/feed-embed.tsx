@@ -14,7 +14,7 @@ const SIDE_BORDER_STYLE: CSSProperties = {
   boxSizing: "border-box",
   borderLeft: "1px solid var(--feed-hairline)",
   borderRight: "1px solid var(--feed-hairline)",
-  borderTop: "none",
+  border: "none",
 };
 
 export function useSideBorders(): CSSProperties {
