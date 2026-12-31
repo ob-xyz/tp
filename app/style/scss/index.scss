@@ -1,4 +1,4 @@
-$feed-max-width: 600px;
+$feed-max-width: 540px;
 
 :root {
   --feed-bg: #ffffff;
@@ -86,7 +86,7 @@ body:has(.feed-page) {
 }
 
 .feed-page {
-  padding-right: 8rem !important;
+  padding-right: 12rem !important;
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
@@ -427,7 +427,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /* ---------------------------------------------------------------------- */
 
 .feed-banner {
-  padding-right: 8rem !important;
+  padding-right: 12rem !important;
   position: fixed;
   left: 0;
   right: 0;

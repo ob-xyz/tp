@@ -72,7 +72,7 @@ body:has(.feed-page) {
 }
 
 .feed-page {
-  padding-right: 8rem !important;
+  padding-right: 12rem !important;
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
@@ -118,7 +118,7 @@ body:has(.feed-page) {
   top: 0;
   z-index: 40;
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 0;
@@ -267,7 +267,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-stream {
   position: relative;
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   box-sizing: border-box;
 }
 
@@ -330,7 +330,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-footer {
   width: 100%;
   /* Keep the links close to the feed instead of spanning the whole window */
-  max-width: 600px;
+  max-width: 540px;
   padding: 0 1rem;
   /* Space at the very end so the banner never covers "You're all caught up" */
   padding-bottom: calc(12rem + env(safe-area-inset-bottom, 0px));
@@ -378,7 +378,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /*                            SUBSCRIBE BANNER                             */
 /* ---------------------------------------------------------------------- */
 .feed-banner {
-  padding-right: 8rem !important;
+  padding-right: 12rem !important;
   position: fixed;
   left: 0;
   right: 0;
@@ -406,7 +406,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-banner-inner {
   pointer-events: auto;
   width: 100%;
-  max-width: 600px;
+  max-width: 540px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
