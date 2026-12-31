@@ -72,7 +72,7 @@ body:has(.feed-page) {
 }
 
 .feed-page {
-  padding-right: 12rem !important;
+  padding-right: 14rem !important;
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
@@ -378,7 +378,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /*                            SUBSCRIBE BANNER                             */
 /* ---------------------------------------------------------------------- */
 .feed-banner {
-  padding-right: 12rem !important;
+  padding-right: 14rem !important;
   position: fixed;
   left: 0;
   right: 0;
