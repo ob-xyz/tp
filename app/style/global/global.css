@@ -101,7 +101,7 @@ body:has(.feed-page) {
 }
 
 .feed-page {
-  padding-right: 14rem !important;
+  padding-right: 15rem !important;
   min-height: 100vh;
   min-height: 100dvh;
   width: 100%;
@@ -147,7 +147,7 @@ body:has(.feed-page) {
   top: 0;
   z-index: 40;
   width: 100%;
-  max-width: 540px;
+  max-width: 480px;
   display: grid;
   grid-template-columns: 1fr 1fr;
   padding: 0;
@@ -297,7 +297,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-stream {
   position: relative;
   width: 100%;
-  max-width: 540px;
+  max-width: 480px;
   box-sizing: border-box;
 }
 
@@ -360,7 +360,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-footer {
   width: 100%;
   /* Keep the links close to the feed instead of spanning the whole window */
-  max-width: 540px;
+  max-width: 480px;
   padding: 0 1rem;
   /* Space at the very end so the banner never covers "You're all caught up" */
   padding-bottom: calc(12rem + env(safe-area-inset-bottom, 0px));
@@ -408,7 +408,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /*                            SUBSCRIBE BANNER                             */
 /* ---------------------------------------------------------------------- */
 .feed-banner {
-  padding-right: 14rem !important;
+  padding-right: 15rem !important;
   position: fixed;
   left: 0;
   right: 0;
@@ -436,7 +436,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 .feed-banner-inner {
   pointer-events: auto;
   width: 100%;
-  max-width: 540px;
+  max-width: 480px;
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
@@ -652,12 +652,13 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 /* ---------------------------------------------------------------------- */
 .feed-featured {
   padding: 0.75rem;
+  margin-left: 0.5rem;
 }
 
 .feed-featured-card {
   position: relative;
   border: 2px solid var(--feed-hairline);
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -665,7 +666,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   display: block;
   width: 100%;
   border: none;
-  margin-bottom: -2rem;
+  margin-bottom: -0.75rem;
 }
 
 .feed-side-subscribe {
@@ -674,7 +675,7 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   padding: 1.25rem;
   padding-left: 1rem;
   border: 2px solid var(--feed-hairline);
-  border-radius: 16px;
+  border-radius: 12px;
   background: transparent;
   box-sizing: border-box;
 }
