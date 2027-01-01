@@ -1,7 +1,7 @@
 // app/routes/custom/$company.ad.tsx
 //
 // Resource route (no default export): serves "the ad as it ran" for the results
-// dashboard, e.g.  /custom/fin/ad?run=2026-10-20
+// dashboard, e.g.  /custom/fin/ad?run=2027-10-20
 //
 // Works exactly like $company.storyboard.tsx: loads the FULL campaign HTML and
 // uses CSS to show only `.storyboard:nth-of-type(post)`. So `post` in

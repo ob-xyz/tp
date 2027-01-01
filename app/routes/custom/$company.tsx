@@ -231,7 +231,7 @@ function SamplePage({ company, companyName }: { company: string; companyName: st
             <Link to="/policies/terms">terms</Link>
             <Link to="/book">advertise</Link>
           </div>
-          <p className="feed-copyright">thepoast © 2026</p>
+          <p className="feed-copyright">thepoast © 2027</p>
         </footer>
 
         <aside

@@ -75,7 +75,7 @@ Join 20,000+ readers. Free, every day.<br></br>Curated by a human, unfortunately
         </div>
       </main>       
       <footer className="feed-footer">
-        <p className="feed-copyright">thepoast © 2026</p>
+        <p className="feed-copyright">thepoast © 2027</p>
       </footer>
     </div>
   );

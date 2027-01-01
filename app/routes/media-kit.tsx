@@ -224,7 +224,7 @@ export default function MediaKit() {
       </main>
 
       <footer className={`feed-footer${reached ? " is-covered" : ""}`}>
-        <p className="feed-copyright">thepoast © 2026</p>
+        <p className="feed-copyright">thepoast © 2027</p>
       </footer>
 
       <aside

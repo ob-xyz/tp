@@ -854,7 +854,7 @@ export default function AdResultsPage() {
         <div ref={endRef} className="feed-end-marker" aria-hidden="true" />
       </main>       
       <footer className="feed-footer">
-        <p className="feed-copyright">thepoast © 2026</p>
+        <p className="feed-copyright">thepoast © 2027</p>
       </footer>
     </div>
   );

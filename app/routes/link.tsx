@@ -495,7 +495,7 @@ export default function Advertise() {
         </Link>
       </main>       
       <footer className="feed-footer">
-        <p className="feed-copyright">thepoast © 2026</p>
+        <p className="feed-copyright">thepoast © 2027</p>
       </footer>
     </div>
   );
