@@ -126,7 +126,7 @@ export default function Index() {
           <div className="feed-side-subscribe">
             <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
             <p className="feed-side-subscribe-text">
-Join 20,000+ readers. Free, every day. Curated by a human, unfortunately.
+Join over 20,000 people using thepoast to get caught up. Free, every day. Curated by a human, unfortunately.
             </p>
             <button
               type="button"
@@ -180,7 +180,7 @@ Join 20,000+ readers. Free, every day. Curated by a human, unfortunately.
           <div className="feed-banner-inner">
             <div className="feed-banner-title">Subscribe for free
             <p className="feed-side-subscribe-text">
-Join 20,000+ readers. Free, every day.<br></br>Curated by a human, unfortunately.
+Join over 20,000 people using thepoast to get caught up. Free, every day. Curated by a human, unfortunately.
             </p>
           </div>
             {!expanded ? (
