@@ -6,7 +6,7 @@ $feed-max-width: 480px;
   --feed-tab-text: #0f1419;
   --feed-tab-hover: rgba(15, 20, 25, 0.1);
   --feed-surface: #f7f9f9;
-  --feed-hairline: rgba(0, 0, 0, 0.1);
+  --feed-hairline: #000;
   --feed-text: #0f1419;
   --feed-text-muted: #536471;
   --feed-accent: #b8842f;
@@ -47,7 +47,7 @@ $feed-max-width: 480px;
     --feed-bg: #050505;
     --feed-topbar-bg: rgba(5, 5, 5, 0.65);
     --feed-surface: #0b0b0b;
-    --feed-hairline: rgba(255, 255, 255, 0.08);
+    --feed-hairline: #8a8d91;
     --feed-tab-text: #f4f5f7;
     --feed-tab-hover: rgba(231, 233, 234, 0.1);
     --feed-text: #e7e9ea;
@@ -700,9 +700,12 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
 
 .feed-featured-card {
   position: relative;
-  border: 1px solid var(--feed-hairline);
+  border: 2px solid var(--feed-hairline);
   border-radius: 12px;
   overflow: hidden;
+  @media (prefers-color-scheme: light) {
+      border: 1px solid var(--feed-hairline);
+  }
 }
 
 .feed-featured-card iframe {
@@ -717,10 +720,13 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   margin-top: -3rem;
   padding: 1.25rem;
   padding-left: 1rem;
-  border: 1px solid var(--feed-hairline);
+  border: 2px solid var(--feed-hairline);
   border-radius: 12px;
   background: transparent;
   box-sizing: border-box;
+  @media (prefers-color-scheme: light) {
+      border: 1px solid var(--feed-hairline);
+  }
 }
 
 .feed-side-subscribe-title {
