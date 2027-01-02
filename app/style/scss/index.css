@@ -690,6 +690,12 @@ body:has(.ad-booking-card, .tips-page) .feed-topbar {
   cursor: pointer;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
+@media (prefers-color-scheme: dark) {
+  .feed-side-subscribe-btn {
+    background: #3c3c3d;
+    color: #fff;
+  }
+}
 .feed-side-subscribe-btn:hover {
   opacity: 0.9;
 }

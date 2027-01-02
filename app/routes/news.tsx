@@ -106,7 +106,7 @@ export default function News() {
       <main className="feed-stream">
         <aside className="feed-featured" aria-label="Featured story">
           <div className="feed-side-subscribe">
-            <h3 className="feed-side-subscribe-title">Subscribe for free</h3>
+            <h3 className="feed-side-subscribe-title">Subscribe for Free</h3>
             <p className="feed-side-subscribe-text">
 Join 20,000+ people. Get it in your inbox.
             </p>
